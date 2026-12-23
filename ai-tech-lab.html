@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tech Lab</title>
+<meta name="description" content="Interactive learning lab by Nicole Reid, Ph.D. Visit four stations, make one decision at each about using AI at work, and see the research behind every answer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Tech Lab | Nicole Reid, Ph.D.">
+<meta property="og:description" content="Four stations, one decision at each, and the research behind every answer.">
+<meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/ai-tech-lab.html">
+<meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-tech-lab.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { font-family: system-ui, 'Helvetica Neue', Arial, sans-serif; background: #f4f6f8; color: #17212b; padding: 16px; }
+  .ail-wrap { max-width: 1000px; margin: 0 auto; }
+
+  /* ---------- SCENE ---------- */
+  .ail-scene { position: relative; height: 460px; border-radius: 14px; overflow: hidden; overflow: clip;
+    background: radial-gradient(ellipse at 60% 20%, #1d4f73 0%, #0d2436 55%, #07131d 100%);
+    box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .ail-title { position: absolute; top: 14px; left: 18px; z-index: 6; color: #cfe9ff; font-size: 13px;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: bold; }
+  .ail-title b { color: #c9a6ff; }
+  .ail-floor { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%;
+    background-image: linear-gradient(rgba(77,208,255,.35) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(77,208,255,.35) 1px, transparent 1px);
+    background-size: 48px 48px; transform: perspective(380px) rotateX(62deg); transform-origin: top center;
+    animation: ail-floor 4s linear infinite; }
+  .ail-fade { position: absolute; left: 0; right: 0; top: 55%; height: 16%;
+    background: linear-gradient(#0d2436, rgba(13,36,54,0)); }
+  .ail-horizon { position: absolute; left: 0; right: 0; top: 55%; height: 2px; background: #4dd0ff;
+    box-shadow: 0 0 14px #4dd0ff; opacity: .7; }
+  .ail-scan { position: absolute; left: 0; right: 0; height: 2px; background: rgba(77,208,255,.35);
+    animation: ail-scanmove 6s linear infinite; z-index: 1; }
+
+  .ail-screen { position: absolute; top: 9%; width: 17%; height: 24%; padding: 8px; overflow: hidden;
+    border: 1px solid rgba(77,208,255,.6); border-radius: 6px; background: rgba(10,40,60,.6);
+    box-shadow: 0 0 18px rgba(77,208,255,.25); }
+  .ail-s1 { left: 35%; } .ail-s2 { left: 55%; } .ail-s3 { left: 75%; }
+  .ail-bars { display: flex; align-items: flex-end; gap: 4px; height: 100%; }
+  .ail-bars i { flex: 1; height: 55%; background: linear-gradient(#4dd0ff, #0F6B8A); border-radius: 2px 2px 0 0;
+    animation: ail-bar 2.4s ease-in-out infinite; }
+  .ail-bars i:nth-child(2) { animation-delay: -.4s; } .ail-bars i:nth-child(3) { animation-delay: -.9s; }
+  .ail-bars i:nth-child(4) { animation-delay: -1.3s; } .ail-bars i:nth-child(5) { animation-delay: -.2s; }
+  .ail-bars i:nth-child(6) { animation-delay: -1.7s; } .ail-bars i:nth-child(7) { animation-delay: -.7s; }
+  .ail-codewrap { animation: ail-scroll 6s linear infinite; }
+  .ail-codewrap span { display: block; height: 6px; margin: 6px 0; border-radius: 3px; background: rgba(77,208,255,.7); }
+  .ail-codewrap span:nth-child(3n) { background: rgba(201,166,255,.8); width: 55%; }
+  .ail-codewrap span:nth-child(3n+1) { width: 85%; }
+  .ail-codewrap span:nth-child(3n+2) { width: 40%; margin-left: 12%; }
+  .ail-screen svg { width: 100%; height: 100%; }
+  .ail-wave { fill: none; stroke: #4dd0ff; stroke-width: 2; stroke-dasharray: 40 10; animation: ail-dash 2s linear infinite; }
+  .ail-wave2 { fill: none; stroke: #c9a6ff; stroke-width: 1.5; opacity: .8; stroke-dasharray: 20 8; animation: ail-dash 3s linear infinite reverse; }
+
+  .ail-dot { position: absolute; bottom: -10px; border-radius: 50%; background: #4dd0ff;
+    box-shadow: 0 0 6px #4dd0ff; opacity: 0; animation-name: ail-rise; animation-timing-function: linear;
+    animation-iteration-count: infinite; z-index: 1; }
+
+  /* ---------- STATIONS ---------- */
+  .ail-station { position: absolute; left: var(--x); bottom: 7%; width: 16%; height: 46%; background: none; border: 0;
+    cursor: pointer; color: #e8f6ff; font-family: inherit; z-index: 4; border-radius: 10px; }
+  .ail-beam { position: absolute; left: 22%; right: 22%; top: 18%; bottom: 14%;
+    background: linear-gradient(to top, rgba(77,208,255,.45), rgba(77,208,255,0));
+    clip-path: polygon(25% 100%, 75% 100%, 100% 0, 0 0); animation: ail-pulse 3s ease-in-out infinite; }
+  .ail-base { position: absolute; left: 12%; right: 12%; bottom: 8%; height: 12%; border-radius: 50%;
+    border: 2px solid #4dd0ff; box-shadow: 0 0 16px #4dd0ff, inset 0 0 12px #4dd0ff; transition: all .2s; }
+  .ail-holo { position: absolute; left: 22%; width: 56%; top: 4%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center; animation: ail-float 3s ease-in-out infinite; }
+  .ail-ring { position: absolute; inset: 0; border: 2px dashed rgba(201,166,255,.85); border-radius: 50%;
+    animation: ail-spin 8s linear infinite; }
+  .ail-holo svg { width: 46%; height: 46%; filter: drop-shadow(0 0 6px #4dd0ff); }
+  .ail-slabel { position: absolute; bottom: -4px; left: 0; right: 0; text-align: center; font-size: 13px;
+    font-weight: bold; letter-spacing: .5px; text-shadow: 0 0 6px #000; }
+  .ail-station:hover .ail-base, .ail-station:focus-visible .ail-base { border-color: #c9a6ff; box-shadow: 0 0 22px #c9a6ff, inset 0 0 12px #c9a6ff; }
+  .ail-station:focus-visible { outline: 3px solid #c9a6ff; outline-offset: 2px; }
+  .ail-station.active .ail-ring { border-style: solid; border-color: #c9a6ff; }
+  .ail-station.done .ail-slabel::after { content: ' \2713'; color: #5fe3a1; }
+
+  /* ---------- AVATAR ---------- */
+  .ail-avatar { position: absolute; left: 0; bottom: 0; width: 32%; max-width: 325px; height: auto; z-index: 3;
+    animation: ail-bob 4s ease-in-out infinite; }
+  .ail-avatar { overflow: visible; }
+  .ail-avatar .arm-wave { opacity: 0; transition: opacity .2s ease .15s; }
+  .ail-avatar .arm-rest { transition: opacity .2s ease .15s; }
+  .ail-avatar.waving .arm-wave { opacity: 1; transition-delay: 0s; }
+  .ail-avatar.waving .arm-rest { opacity: 0; transition-delay: 0s; }
+  .ail-avatar .eyes-closed, .ail-avatar .mouth-small, .ail-avatar .mouth-mid, .ail-avatar .mouth-wide { opacity: 0; }
+  .ail-avatar .head, .ail-avatar .forearm { transform-box: view-box; }
+  .ail-avatar .head { transform-origin: 160px 232px; animation: ail-tilt 7s ease-in-out infinite; }
+  .ail-avatar .eyes { animation: ail-open 4.6s step-end infinite; }
+  .ail-avatar .eyes-closed { animation: ail-shut 4.6s step-end infinite; }
+  .ail-avatar.talking .smile { opacity: 0; }
+  .ail-avatar.talking .mouth-small { animation: ail-m1 .96s step-end infinite; }
+  .ail-avatar.talking .mouth-mid { animation: ail-m2 .96s step-end infinite; }
+  .ail-avatar.talking .mouth-wide { animation: ail-m3 .96s step-end infinite; }
+  .ail-avatar .forearm { transform-origin: 254px 293px; transform: rotate(156deg); transition: transform .45s ease-out; }
+  .ail-avatar.waving .forearm { transform: rotate(0deg); animation: ail-wave .8s ease-in-out .5s 3; }
+
+  /* ---------- PANEL ---------- */
+  .ail-panel { background: #fff; border: 1px solid #d3dae2; border-radius: 12px; padding: 18px 20px; margin-top: 14px; }
+  .ail-who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #52606d; margin-bottom: 8px; }
+  .ail-live { width: 10px; height: 10px; border-radius: 50%; background: #1c7a4f; box-shadow: 0 0 0 3px #e8f6ee; }
+  .ail-say { font-size: 16px; line-height: 1.55; min-height: 50px; color: #143A52; }
+  .ail-q { font-size: 15px; font-weight: bold; margin: 14px 0 6px; color: #17212b; }
+  .ail-opt { display: block; width: 100%; text-align: left; padding: 14px 16px; margin: 8px 0; border: 2px solid #d3dae2;
+    border-radius: 6px; background: #fff; font-size: 14px; cursor: pointer; font-family: inherit; color: #17212b; }
+  .ail-opt:hover:not([disabled]) { border-color: #6b3fa0; background: #f6f0fd; }
+  .ail-opt:focus-visible, .ail-btn:focus-visible { outline: 3px solid #6b3fa0; outline-offset: 2px; }
+  .ail-opt[disabled] { cursor: default; }
+  .ail-opt.correct { border-color: #1c7a4f; background: #e8f6ee; }
+  .ail-opt.incorrect { border-color: #b3372f; background: #fdf0ef; }
+  .ail-opt.partial { border-color: #e67e22; background: #fef6e6; }
+  .ail-fb { border-radius: 8px; padding: 14px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  .ail-fb.correct { background: #e8f6ee; border: 1px solid #1c7a4f; }
+  .ail-fb.incorrect { background: #fdf0ef; border: 1px solid #b3372f; }
+  .ail-fb.partial { background: #fef6e6; border: 1px solid #e67e22; }
+  .ail-btn { background: #143A52; color: #fff; border: 0; border-radius: 6px; padding: 11px 20px; font-size: 14px;
+    cursor: pointer; margin-top: 12px; font-family: inherit; }
+  .ail-btn:hover { background: #0F6B8A; }
+  .ail-trouble { background: #eef6ff; border: 1px solid #4a90d9; border-radius: 8px; padding: 12px 14px;
+    margin-top: 14px; font-size: 14px; line-height: 1.5; }
+  .ail-who { flex-wrap: wrap; }
+  .ail-voice { margin-left: auto; min-height: 44px; padding: 8px 16px; border: 2px solid #143A52; border-radius: 22px; background: #fff;
+    color: #143A52; font: bold 14px system-ui, 'Helvetica Neue', Arial, sans-serif; cursor: pointer; }
+  .ail-voice[aria-pressed="true"] { background: #143A52; color: #fff; }
+  .ail-voice:focus-visible, .ail-res a:focus-visible { outline: 3px solid #6b3fa0; outline-offset: 2px; }
+  .ail-res { border: 1px solid #c3b1e1; background: #f8f4fe; border-radius: 8px; padding: 14px; margin-top: 10px; font-size: 14px; line-height: 1.55; }
+  .ail-res a { color: #5a2f91; display: inline-block; padding: 6px 0; }
+  .ail-progress { font-size: 13px; color: #52606d; margin-top: 10px; }
+  .ail-sum h2 { color: #143A52; font-size: 17px; margin: 6px 0 10px; }
+  .ail-sum ul { padding-left: 20px; font-size: 14px; line-height: 1.55; }
+  .ail-sum li { margin: 6px 0; }
+  .ail-sum p + h2 { margin-top: 18px; }
+  .ail-sum p { padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.5; }
+
+  /* ---------- KEYFRAMES ---------- */
+  @keyframes ail-floor { to { background-position: 0 48px; } }
+  @keyframes ail-scanmove { from { top: 0; } to { top: 100%; } }
+  @keyframes ail-bar { 0%, 100% { height: 25%; } 50% { height: 90%; } }
+  @keyframes ail-scroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+  @keyframes ail-dash { to { stroke-dashoffset: -100; } }
+  @keyframes ail-rise { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateY(-480px); opacity: 0; } }
+  @keyframes ail-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  @keyframes ail-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes ail-spin { to { transform: rotate(360deg); } }
+  @keyframes ail-tilt { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }
+  @keyframes ail-open { 0% { opacity: 1; } 95% { opacity: 0; } 98% { opacity: 1; } }
+  @keyframes ail-shut { 0% { opacity: 0; } 95% { opacity: 1; } 98% { opacity: 0; } }
+  @keyframes ail-m1 { 0% { opacity: 1; } 12.5% { opacity: 0; } 37.5% { opacity: 1; } 50% { opacity: 0; } 87.5% { opacity: 1; } }
+  @keyframes ail-m2 { 0% { opacity: 0; } 12.5% { opacity: 1; } 25% { opacity: 0; } 50% { opacity: 1; } 62.5% { opacity: 0; } 75% { opacity: 1; } 87.5% { opacity: 0; } }
+  @keyframes ail-m3 { 0% { opacity: 0; } 25% { opacity: 1; } 37.5% { opacity: 0; } 62.5% { opacity: 1; } 75% { opacity: 0; } }
+  @keyframes ail-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(14deg); } }
+  @keyframes ail-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+  @media (max-width: 640px) {
+    .ail-screen { display: none; }
+    .ail-slabel { font-size: 11px; }
+    .ail-scene { height: 400px; }
+    .ail-station { left: calc(var(--i) * 25%); width: 25%; height: 40%; }
+    .ail-avatar { width: 160px; left: calc(50% - 78px); bottom: 44%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ail-bars i:nth-child(even) { height: 85%; }
+    .ail-scene *, .ail-avatar * { animation: none !important; }
+    .ail-avatar .forearm { transform: none; transition: none; }
+    .ail-avatar .arm-wave { opacity: 1; }
+    .ail-avatar .arm-rest { opacity: 0; }
+  }
+
+  /* ---------- PORTFOLIO FRAME ---------- */
+  .ail-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pf { max-width: 1000px; margin: 0 auto; line-height: 1.55; }
+  .pf a { color: #0b5a76; display: inline-block; padding: 10px 0; overflow-wrap: anywhere; }
+  .pf a:focus-visible { outline: 3px solid #6b3fa0; outline-offset: 2px; }
+  .pf h1 { font-size: 28px; line-height: 1.2; }
+  .pf h2 { font-size: 20px; margin-bottom: 8px; }
+  .pf p { max-width: 68ch; }
+  .pf ul { padding-left: 20px; max-width: 68ch; }
+  .pf li { margin: 6px 0; }
+  header.pf { margin-bottom: 16px; }
+  footer.pf { margin-top: 28px; padding-bottom: 32px; }
+  footer.pf p { margin-top: 12px; }
+</style>
+</head>
+<body>
+<header class="pf">
+  <a href="index.html">Back to portfolio</a>
+  <h1>AI Tech Lab</h1>
+  <p>Portfolio sample by Nicole Reid, Ph.D. Pick a station, get one tip from Nova, make the call, then see the research behind it.</p>
+</header>
+<main>
+<div class="ail-wrap">
+
+  <div class="ail-scene" id="ailScene" role="region" aria-label="AI Tech Lab with four practice stations and an AI lab coach">
+    <div class="ail-title">AI <b>Tech</b> Lab</div>
+    <div class="ail-floor" aria-hidden="true"></div>
+    <div class="ail-fade" aria-hidden="true"></div>
+    <div class="ail-horizon" aria-hidden="true"></div>
+    <div class="ail-scan" aria-hidden="true"></div>
+
+    <div class="ail-screen ail-s1" aria-hidden="true">
+      <div class="ail-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="ail-screen ail-s2" aria-hidden="true">
+      <div class="ail-codewrap">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="ail-screen ail-s3" aria-hidden="true">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+        <path class="ail-wave" d="M0 20 Q12.5 2 25 20 T50 20 T75 20 T100 20"/>
+        <path class="ail-wave2" d="M0 22 Q12.5 36 25 22 T50 22 T75 22 T100 22"/>
+      </svg>
+    </div>
+
+    <div id="ailDots" aria-hidden="true"></div>
+
+    <svg class="ail-avatar" id="ailAvatar" viewBox="0 0 330 420" role="img" aria-label="Nova, a friendly white robot coach with a glowing face, waving">
+<!-- Rig, in viewBox units. Pivots: head tilt 160,232; shoulder 206,283; elbow 254,293; left shoulder 114,283; antenna 160,62.
+Show one of: smile, mouth-small, mouth-mid, mouth-wide. Swap eyes for eyes-closed to blink. Show arm-wave or arm-rest. Rotate forearm -12 to 14 degrees to wave. -->
+<defs>
+<radialGradient id="nvGlow"><stop offset="0" stop-color="#4dd0ff" stop-opacity=".34"/><stop offset="1" stop-color="#4dd0ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="nvFloor"><stop offset="0" stop-color="#7fe6ff" stop-opacity=".85"/><stop offset="1" stop-color="#4dd0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="nvShell" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9f0f7"/><stop offset="1" stop-color="#a9bed2"/></linearGradient>
+<linearGradient id="nvGlass" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#1d4468"/><stop offset=".5" stop-color="#0d2440"/><stop offset="1" stop-color="#081628"/></linearGradient>
+<linearGradient id="nvEye" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f6ff"/><stop offset="1" stop-color="#4dd0ff"/></linearGradient>
+<linearGradient id="nvTrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcc6ff"/><stop offset="1" stop-color="#9468d8"/></linearGradient>
+<radialGradient id="nvCore"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d9c2ff"/><stop offset="1" stop-color="#9468d8"/></radialGradient>
+<radialGradient id="nvEyeGlow"><stop offset="0" stop-color="#4dd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#4dd0ff" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="160" cy="190" r="160" fill="url(#nvGlow)"/>
+<ellipse cx="160" cy="400" rx="84" ry="14" fill="url(#nvFloor)"/>
+<g class="arm-left">
+<path d="M106 284 C84 292 76 310 80 334" stroke="#a9bed2" stroke-width="25" fill="none" stroke-linecap="round"/>
+<path d="M105 282 C83 290 75 309 79 332" stroke="#eef4f9" stroke-width="20" fill="none" stroke-linecap="round"/>
+<path d="M72 352 L68 368 M82 356 L82 374 M92 352 L97 367" stroke="#dce6ef" stroke-width="12" stroke-linecap="round"/><circle cx="82" cy="346" r="18" fill="url(#nvShell)"/><path d="M67 328 L92 327" stroke="#9468d8" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g class="arm-wave">
+<path d="M206 283 C232 286 244 290 254 294" stroke="#a9bed2" stroke-width="25" fill="none" stroke-linecap="round"/>
+<path d="M206 281 C232 284 244 288 254 292" stroke="#eef4f9" stroke-width="20" fill="none" stroke-linecap="round"/>
+<g class="forearm">
+<path d="M255 293 L277 236" stroke="#a9bed2" stroke-width="25" stroke-linecap="round"/>
+<path d="M254 292 L276 236" stroke="#f6fafc" stroke-width="20" stroke-linecap="round"/>
+<path d="M264 236 L289 245" stroke="#9468d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M273 206 L266 183 M286 202 L287 176 M299 206 L307 184" stroke="#e9f0f7" stroke-width="13" stroke-linecap="round" fill="none"/>
+<path d="M270 219 L254 209" stroke="#dce6ef" stroke-width="13" stroke-linecap="round"/>
+<circle cx="285" cy="215" r="20" fill="url(#nvShell)"/>
+<circle cx="285" cy="216" r="8" fill="#cbb0f5"/>
+</g>
+<circle cx="254" cy="293" r="13" fill="url(#nvTrim)"/>
+</g>
+<g class="arm-rest" transform="translate(320 0) scale(-1 1)">
+<path d="M106 284 C84 292 76 310 80 334" stroke="#a9bed2" stroke-width="25" fill="none" stroke-linecap="round"/>
+<path d="M105 282 C83 290 75 309 79 332" stroke="#eef4f9" stroke-width="20" fill="none" stroke-linecap="round"/>
+<path d="M72 352 L68 368 M82 356 L82 374 M92 352 L97 367" stroke="#dce6ef" stroke-width="12" stroke-linecap="round"/><circle cx="82" cy="346" r="18" fill="url(#nvShell)"/><path d="M67 328 L92 327" stroke="#9468d8" stroke-width="7" stroke-linecap="round"/>
+</g>
+<rect x="142" y="222" width="36" height="34" rx="8" fill="#17385a"/><path d="M142 236 H178" stroke="#3d6c97" stroke-width="3"/>
+<path d="M102 276 C102 254 128 246 160 246 C192 246 218 254 218 276 C218 326 194 370 160 378 C126 370 102 326 102 276 Z" fill="url(#nvShell)"/>
+<path d="M218 276 C218 326 194 370 160 378 C148 375 137 368 128 358 C168 356 196 318 198 256 C211 260 218 267 218 276 Z" fill="#7f9ab5" opacity=".3"/>
+<path d="M118 332 C140 346 180 346 202 332" stroke="#9fb5c9" stroke-width="2.5" fill="none"/>
+<circle cx="160" cy="296" r="22" fill="#17385a"/><circle cx="160" cy="296" r="15" fill="url(#nvCore)"/>
+<g class="head">
+<path d="M160 62 V40" stroke="#a9bed2" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="32" r="12" fill="url(#nvCore)"/>
+<rect x="46" y="118" width="26" height="60" rx="13" fill="url(#nvTrim)"/><rect x="248" y="118" width="26" height="60" rx="13" fill="url(#nvTrim)"/>
+<rect x="58" y="58" width="204" height="174" rx="80" fill="url(#nvShell)"/>
+<rect x="78" y="86" width="164" height="124" rx="58" fill="url(#nvGlass)" stroke="#8ea8c1" stroke-width="3"/>
+<path d="M100 116 C108 102 122 96 138 95" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
+<circle cx="125" cy="142" r="30" fill="url(#nvEyeGlow)"/><circle cx="195" cy="142" r="30" fill="url(#nvEyeGlow)"/>
+<g class="eyes"><rect x="112" y="122" width="26" height="38" rx="13" fill="url(#nvEye)"/><rect x="182" y="122" width="26" height="38" rx="13" fill="url(#nvEye)"/><circle cx="130" cy="132" r="4.5" fill="#fff"/><circle cx="200" cy="132" r="4.5" fill="#fff"/></g>
+<g class="eyes-closed"><path d="M111 146 Q125 134 139 146 M181 146 Q195 134 209 146" stroke="#8be9ff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="103" cy="170" rx="11" ry="6" fill="#c9a6ff" opacity=".5"/><ellipse cx="217" cy="170" rx="11" ry="6" fill="#c9a6ff" opacity=".5"/>
+<g class="smile"><path d="M143 174 Q160 191 177 174" stroke="#8be9ff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<g class="mouth-small"><ellipse cx="160" cy="180" rx="9" ry="5.5" fill="#8be9ff"/></g>
+<g class="mouth-mid"><path d="M146 174 Q160 171 174 174 C175 184 169 190 160 190 C151 190 145 184 146 174 Z" fill="#8be9ff"/></g>
+<g class="mouth-wide"><path d="M142 171 Q160 167 178 171 C180 188 172 197 160 197 C148 197 140 188 142 171 Z" fill="#8be9ff"/><path d="M151 192 Q160 184 169 192 Q160 198 151 192 Z" fill="#c9a6ff"/></g>
+</g>
+</svg>
+
+    <div id="ailStations"></div>
+  </div>
+
+  <div class="ail-panel">
+    <div class="ail-who"><span class="ail-live" aria-hidden="true"></span><strong>Nova</strong>&nbsp;| AI Lab Coach
+      <button type="button" class="ail-voice" id="ailVoice" aria-pressed="false" hidden>Hear Nova</button></div>
+    <p class="ail-say" id="ailSay" aria-hidden="true"></p>
+    <p class="ail-sr" id="ailLive" aria-live="polite"></p>
+    <div id="ailTask" hidden>
+      <p class="ail-q" id="ailQ"></p>
+      <div id="ailOpts"></div>
+      <div class="ail-fb" id="ailFb" role="status" hidden></div>
+      <div class="ail-res" id="ailRes" hidden></div>
+    </div>
+    <div class="ail-sum" id="ailSum" hidden></div>
+    <button type="button" class="ail-btn" id="ailFinishBtn" hidden>Finish lab</button>
+    <button type="button" class="ail-btn" id="ailAgainBtn" hidden>Practice again</button>
+    <p class="ail-progress" id="ailProg"></p>
+    <div class="ail-trouble" id="ailTrouble"></div>
+  </div>
+
+</div>
+
+</main>
+<footer class="pf">
+  <h2>How it is designed</h2>
+  <ul>
+    <li><b>One skill per station.</b> Prompt, Verify, Learn and Workflow each hold a short tip and one work decision.</li>
+    <li><b>Grounded in research.</b> Each station ends with a published finding or guide and a link to the source.</li>
+    <li><b>Three levels of feedback.</b> A partly right answer gets its own feedback that says what is missing.</li>
+    <li><b>Learner control.</b> Stations open in any order, and the lab can be replayed.</li>
+    <li><b>Easy to update.</b> All the words live in one block of the code, so a new topic does not need a rebuild.</li>
+    <li><b>Accessible.</b> Built for keyboard and screen reader use, and the motion stops for people who turn it off.</li>
+  </ul>
+  <p><a href="why-it-works.html">See why this design works, with the evidence</a></p>
+  <p>Contact: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>
+</footer>
+
+<script>
+function ailReady(fn) {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', fn); } else { fn(); }
+}
+ailReady(function () { (function () {
+  'use strict';
+
+  /* ===== CONTENT: edit this object to change the lab ===== */
+  var LAB = {
+    "intro": "Welcome to the AI Tech Lab. I'm Nova, your lab coach. Four stations, one work decision at each. After you choose, I'll show you the research behind it. Pick a station to start.",
+    "next": "Pick your next station.",
+    "allDone": "That's every station. Select Finish lab to review your path.",
+    "trouble": "Read Nova's tip again, then ask what a careful colleague would do before other people rely on the result.",
+    "react": {
+      "correct": "Strong call.",
+      "partial": "Close. The feedback shows the stronger move.",
+      "incorrect": "Not this time. Check the feedback for what works."
+    },
+    "stations": [
+      {
+        "id": "prompt",
+        "apply": "Take one request you made this week. Add the reader, the source, the format and permission to flag doubt, then compare the results.",
+        "title": "Prompt Station",
+        "x": 33,
+        "icon": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>",
+        "line": "Think of a capable helper on their first day. They need to know the goal, who it is for, the limits, and what to do when they are unsure.",
+        "q": "You need a one-page guide for volunteers who will check guests in at a community event. What do you ask the AI?",
+        "options": [
+          {
+            "text": "Write a check-in guide for event volunteers. Make it clear and friendly.",
+            "result": "partial",
+            "fb": "It names the task and the tone. The AI still has to guess the steps, the length and what volunteers find hard."
+          },
+          {
+            "text": "Write a one-page check-in guide for first-time volunteers. Use the steps below, number them, and mark anything you are unsure about instead of guessing.",
+            "result": "correct",
+            "fb": "It gives the reader, the source steps, the format and a way to flag doubt, so you know where to look first."
+          },
+          {
+            "text": "Write the best event guide you can, and include everything a volunteer might ever need.",
+            "result": "incorrect",
+            "fb": "With no source or limits, the AI fills the page with guesses that look like your event's real rules."
+          }
+        ],
+        "research": "Published prompting guidance recommends stating exactly what you want, giving context, and telling the AI it may express uncertainty instead of guessing.",
+        "cite": "Anthropic, Prompt engineering best practices",
+        "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
+      },
+      {
+        "id": "verify",
+        "apply": "Pick one AI answer you plan to use. Check it against a source the AI did not see.",
+        "title": "Verify Station",
+        "x": 50,
+        "icon": "<circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"M15 15l5 5\"/><path d=\"M7.5 10l2 2 3.5-3.5\"/>",
+        "line": "AI is strong at some tasks and weak at others that look just as easy. The answer sounds equally sure both times.",
+        "q": "The AI reads your spreadsheet and recommends the Eastside location for a new program. You also have interview notes from each site. What next?",
+        "options": [
+          {
+            "text": "Ask the AI to explain its reasoning, then go with Eastside if the explanation makes sense.",
+            "result": "partial",
+            "fb": "Reading the reasoning helps, but a clear explanation can still rest on missing evidence. The notes have not been checked."
+          },
+          {
+            "text": "Accept it. The numbers are in the spreadsheet, and the AI read all of them.",
+            "result": "incorrect",
+            "fb": "The spreadsheet is only part of the evidence. The interviews may explain what the numbers hide."
+          },
+          {
+            "text": "Compare the recommendation with the interview notes and the raw numbers before you decide.",
+            "result": "correct",
+            "fb": "You test the answer against evidence the AI did not use, and the decision stays with you."
+          }
+        ],
+        "research": "In an experiment with 758 consultants, one task hid key details in interview notes. People working without AI got it right about 84% of the time. With AI it was 60% to 70%, and a short prompting lesson did not fix the problem.",
+        "cite": "Dell'Acqua and colleagues, Organization Science, 2026",
+        "url": "https://pubsonline.informs.org/doi/full/10.1287/orsc.2025.21838"
+      },
+      {
+        "id": "learn",
+        "apply": "Next time you ask AI about a skill you want to keep, ask for a hint first and try the step yourself.",
+        "title": "Learn Station",
+        "x": 67,
+        "icon": "<path d=\"M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z\"/><path d=\"M9.5 20h5\"/>",
+        "line": "An AI helper can build a skill or quietly do the work for the learner. The design decides which one happens.",
+        "q": "You are adding an AI helper to a budgeting course. A learner gets stuck on a practice problem. What should the helper do?",
+        "options": [
+          {
+            "text": "Give a hint about the step they are stuck on, then ask them to try again.",
+            "result": "correct",
+            "fb": "The learner still does the thinking, so the skill is there when the helper is gone."
+          },
+          {
+            "text": "Show the full worked answer with an explanation, then move to the next problem.",
+            "result": "partial",
+            "fb": "A worked example can teach, but moving straight on means the learner never tries the step alone."
+          },
+          {
+            "text": "Fill in the answer so the learner can keep moving and finish the course.",
+            "result": "incorrect",
+            "fb": "Completion goes up and learning goes down. The learner has practiced asking, and the skill is still missing."
+          }
+        ],
+        "research": "In a study of nearly 1,000 high school math students, those with an open AI chat did 48% better in practice, then 17% worse on an exam without it. A version that gave hints designed with teachers largely avoided that drop.",
+        "cite": "Bastani and colleagues, PNAS, 2025",
+        "url": "https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education"
+      },
+      {
+        "id": "workflow",
+        "apply": "Sketch one project's handoffs with a colleague and choose one to fix, with an owner and a review step.",
+        "title": "Workflow Station",
+        "x": 84,
+        "icon": "<rect x=\"3\" y=\"4\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"15\" y=\"4\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"9\" y=\"15\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M9 6.5h6M18 9v3h-6v3\"/>",
+        "line": "A faster task does not always mean a faster process. Look at what happens between people.",
+        "q": "Your team now uses AI for email and first drafts. Each person saves time, but projects still finish on the same dates. What do you try first?",
+        "options": [
+          {
+            "text": "Share more prompts and shortcuts so each person can save even more time.",
+            "result": "partial",
+            "fb": "This helps each person, but the wait between people stays the same."
+          },
+          {
+            "text": "Map how one project moves between people, then redesign one handoff with an owner and a review step.",
+            "result": "correct",
+            "fb": "The delay sits in the shared steps. Fixing one handoff with a clear owner changes the process itself."
+          },
+          {
+            "text": "Add a second AI tool, since the first one has not made projects faster.",
+            "result": "incorrect",
+            "fb": "Another tool adds something new to learn and leaves the slow handoffs in place."
+          }
+        ],
+        "research": "In a six-month trial with 7,137 workers, regular AI users spent 3.6 fewer hours a week on email. Time in meetings did not change. The authors conclude that AI access mostly changed what people could change on their own.",
+        "cite": "Dillon and colleagues, NBER Working Paper 33795, 2025",
+        "url": "https://www.hbs.edu/ris/Publication%20Files/w33795_dd1e2857-d195-4333-86ba-6a8953119ed4.pdf"
+      }
+    ]
+  };
+  /* ===== END CONTENT ===== */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var av = $('ailAvatar'), sayEl = $('ailSay'), task = $('ailTask'), qEl = $('ailQ'), opts = $('ailOpts'), fb = $('ailFb');
+  var finishBtn = $('ailFinishBtn'), againBtn = $('ailAgainBtn'), sum = $('ailSum'), prog = $('ailProg');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spoken = '', typer = null, done = {}, log = [], btns = {};
+
+  function recenter(el) {
+    if (!el) return;
+    var c = el.parentElement;
+    while (c && c !== document.body) {
+      var oy = getComputedStyle(c).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && c.scrollHeight > c.clientHeight) break;
+      c = c.parentElement;
+    }
+    if (c && c !== document.body) {
+      c.scrollTo({ top: Math.max(0, el.offsetTop - c.clientHeight / 2 + el.offsetHeight / 2), behavior: 'smooth' });
+    } else { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+
+  /* Nova's voice uses the browser's own speech, and stays off until the learner turns it on */
+  var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null, voiceOn = false;
+  function pickVoice() {
+    var vs = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); }), want = [/natural/i, /samantha|ava|allison/i, /google us english/i, /aria|jenny|zira/i], i, j;
+    for (i = 0; i < want.length; i++) for (j = 0; j < vs.length; j++) if (want[i].test(vs[j].name)) return vs[j];
+    return vs[0] || null;
+  }
+  function speak(text) {
+    if (!synth) return;
+    synth.cancel();
+    if (!voiceOn) return;
+    var u = new SpeechSynthesisUtterance(text), v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; }
+    u.onstart = function () { if (!reduce) av.classList.add('talking'); };
+    u.onend = u.onerror = function () { if (!synth.speaking) av.classList.remove('talking'); };
+    synth.speak(u);
+  }
+
+  function say(text, cb) {
+    clearInterval(typer); spoken = text; speak(text);
+    $('ailLive').textContent = text;
+    av.classList.add('talking');
+    if (reduce) { sayEl.textContent = text; av.classList.remove('talking'); if (cb) cb(); return; }
+    var i = 0; sayEl.textContent = '';
+    typer = setInterval(function () {
+      i += 2; sayEl.textContent = text.slice(0, i);
+      if (i >= text.length) { clearInterval(typer); if (!(voiceOn && synth.speaking)) av.classList.remove('talking'); if (cb) cb(); }
+    }, 28);
+  }
+
+  var waver;
+  function cheer() {
+    clearTimeout(waver); av.classList.add('waving');
+    waver = setTimeout(function () { av.classList.remove('waving'); }, 3000);
+  }
+
+  function count() { var n = 0; for (var k in done) { if (done[k]) n++; } return n; }
+  function updateProg() { prog.textContent = 'Stations complete: ' + count() + ' of ' + LAB.stations.length; }
+
+  function openStation(st) {
+    LAB.stations.forEach(function (s) { btns[s.id].classList.remove('active'); });
+    btns[st.id].classList.add('active');
+    if (done[st.id]) { task.hidden = true; say("You've completed " + st.title + ". " + (count() === LAB.stations.length ? LAB.allDone : LAB.next)); return; }
+    task.hidden = true; fb.hidden = true; $('ailRes').hidden = true; opts.innerHTML = '';
+    say(st.line, function () {
+      qEl.textContent = st.q;
+      st.options.forEach(function (o, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'ail-opt'; b.textContent = o.text;
+        b.addEventListener('click', function () { choose(st, o, i); });
+        opts.appendChild(b);
+      });
+      task.hidden = false;
+    });
+  }
+
+  function choose(st, o, i) {
+    var all = opts.querySelectorAll('.ail-opt');
+    Array.prototype.forEach.call(all, function (b) { b.disabled = true; });
+    all[i].classList.add(o.result);
+    if (o.result !== 'correct') {
+      st.options.forEach(function (oo, j) { if (oo.result === 'correct') all[j].classList.add('correct'); });
+    }
+    fb.className = 'ail-fb ' + o.result; fb.hidden = false;
+    $('ailRes').innerHTML = '<strong>What the research says.</strong> ' + st.research + '<br><a target="_blank" rel="noopener" href="' + st.url + '">' + st.cite + ' (opens in a new tab)</a>';
+    $('ailRes').hidden = false;
+    fb.textContent = { correct: 'Best choice. ', partial: 'Partly there. ', incorrect: 'Not the best choice. ' }[o.result] + o.fb;
+    done[st.id] = true; btns[st.id].classList.add('done');
+    log.push({ apply: st.apply, title: st.title, chose: o.text, result: o.result });
+    if (o.result === 'correct') cheer();
+    updateProg();
+    var finished = count() === LAB.stations.length;
+    say(LAB.react[o.result] + ' ' + (finished ? LAB.allDone : LAB.next));
+    finishBtn.hidden = !finished;
+    recenter(fb);
+  }
+
+  function finish() {
+    task.hidden = true; finishBtn.hidden = true;
+    var right = 0, html = '<h2>Your lab path</h2>';
+    log.forEach(function (r) {
+      if (r.result === 'correct') right++;
+      html += '<p>' + { correct: '&#10003; Best choice. ', partial: 'Partly there. ', incorrect: '&#10007; Not the best choice. ' }[r.result] + '<strong>' + r.title + ':</strong> ';
+      html += r.chose.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>';
+    });
+    var todo = log.filter(function (r) { return r.result !== 'correct'; });
+    if (!todo.length) todo = log;
+    html += '<h2>Try this at work this week</h2><ul>' + todo.map(function (r) { return '<li>' + r.apply + '</li>'; }).join('') + '</ul>';
+    sum.innerHTML = html; sum.hidden = false; againBtn.hidden = false;
+    cheer();
+    say('Lab complete. You made ' + right + ' of ' + log.length + ' strong calls. Review your path below, then practice again anytime.');
+    recenter(sum);
+  }
+
+  function reset() {
+    done = {}; log = [];
+    LAB.stations.forEach(function (s) { btns[s.id].classList.remove('done', 'active'); });
+    sum.hidden = true; againBtn.hidden = true; finishBtn.hidden = true; task.hidden = true;
+    updateProg();
+    say(LAB.intro);
+  }
+
+  function buildScene() {
+    var wrap = $('ailStations');
+    LAB.stations.forEach(function (st) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ail-station'; b.style.setProperty('--x', st.x + '%'); b.style.setProperty('--i', LAB.stations.indexOf(st));
+      b.setAttribute('aria-label', 'Open ' + st.title);
+      b.innerHTML = '<span class="ail-beam"></span><span class="ail-base"></span>' +
+        '<span class="ail-holo"><span class="ail-ring"></span>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="#e8f6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        st.icon + '</svg></span><span class="ail-slabel">' + st.title + '</span>';
+      b.addEventListener('click', function () { openStation(st); });
+      wrap.appendChild(b); btns[st.id] = b;
+    });
+    var dots = $('ailDots');
+    for (var i = 0; i < 26; i++) {
+      var d = document.createElement('span'), s = 2 + Math.random() * 3;
+      d.className = 'ail-dot';
+      d.style.left = (Math.random() * 100) + '%';
+      d.style.width = s + 'px'; d.style.height = s + 'px';
+      d.style.animationDuration = (6 + Math.random() * 6) + 's';
+      d.style.animationDelay = (-Math.random() * 10) + 's';
+      dots.appendChild(d);
+    }
+  }
+
+  if (synth) {
+    $('ailVoice').hidden = false;
+    $('ailVoice').addEventListener('click', function () {
+      voiceOn = !voiceOn; this.setAttribute('aria-pressed', voiceOn); speak(spoken);
+      if (!voiceOn) av.classList.remove('talking');
+    });
+    window.addEventListener('pagehide', function () { synth.cancel(); });
+  }
+  finishBtn.addEventListener('click', finish);
+  againBtn.addEventListener('click', reset);
+  $('ailTrouble').innerHTML = '<strong>Having trouble?</strong> ' + LAB.trouble;
+  buildScene(); updateProg();
+  cheer();
+  say(LAB.intro);
+})(); });
+</script>
+</body>
+</html>
