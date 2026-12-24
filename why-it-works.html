@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why practice works</title>
+<title>Designing for work</title>
 <meta name="claude:search" content="The learning design case behind Nicole Reid's two AI labs. Compares scenario practice with a course built on topics and a knowledge check, shows the published evidence with its limits, and lists the quality standards used.">
 <meta name="description" content="The learning design and quality principles behind Nicole Reid's AI labs, with the published evidence.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Why practice changes what people do at work | Nicole Reid, Ph.D.">
+<meta property="og:title" content="Designing for what people do at work | Nicole Reid, Ph.D.">
 <meta property="og:description" content="The learning design and quality principles behind two AI labs, with the published evidence.">
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/why-it-works.html">
 <meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-tech-lab.png">
@@ -77,28 +77,44 @@ thead th{border-bottom:2px solid var(--teal)}
 tbody th{width:15%}
 td:nth-child(3){font-weight:600}
 @media(max-width:760px){thead{position:absolute;left:-9999px}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}tbody th,td{display:block;width:auto;border:0;padding:4px 0}tbody th{font-size:1.15rem}td::before{content:attr(data-l) ": ";font-weight:600;color:var(--teal)}}
+.fold{margin-top:24px;border-top:1px solid #b9cfcc;border-bottom:1px solid #b9cfcc}
+.fold+.fold{margin-top:-1px}
+.fold summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--teal);min-height:44px}
+.fold summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fold[open]{padding-bottom:24px}
+.strip{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
+.strip li{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="band top"><div class="in">
   <div class="bar"><b>Nicole Reid, Ph.D.</b><nav aria-label="Site"><a href="index.html">Back to portfolio</a></nav></div>
-  <h1 style="max-width:18ch">Why practice changes what people do at work</h1>
-  <p class="lead">A course can cover every objective and still leave the job unchanged. People are more likely to use a skill when they practice the real decision, learn why it worked and get support back at work.</p>
+  <h1 style="max-width:18ch">Designing for what people do at work</h1>
+  <p class="lead">A course can cover every objective and still leave the job unchanged. So I design around real decisions, clear explanations and a plan for using the skill back at work.</p>
 </div></header>
 <main id="main">
 <section class="band"><div class="in">
-  <h2>A good quiz score says little about the job</h2>
-  <div class="link" role="group" aria-label="Link with later job performance, where 0 is no link and 1 is a perfect link">
-    <div><b>How much people liked the course</b><div class="track"><i style="--v:7%" aria-hidden="true"></i><span>0.07</span></div></div>
-    <div><b>Score on a knowledge test right after</b><div class="track"><i style="--v:11%" aria-hidden="true"></i><span>0.11</span></div></div>
-    <div><b>Skill shown during practice</b><div class="track"><i style="--v:18%" aria-hidden="true"></i><span>0.18</span></div></div>
+  <h2>Finishing a course says little about the job</h2>
+  <p class="note" style="margin-top:8px">The short version in 41 seconds, with captions.</p>
+  <video controls playsinline preload="none" width="1920" height="1080" poster="images/practice-works.jpg" aria-label="Designing for what people do at work, with captions" style="height:auto;max-width:960px">
+    <source src="practice-works.mp4" type="video/mp4">
+    <track kind="captions" src="practice-works.vtt" srclang="en" label="English" default>
+  </video>
+  <details class="fold"><summary>Read the two studies and see the numbers</summary>
+  <p class="lead">Researchers sent fake phishing emails to about 19,500 health system employees over eight months. How recently someone took the yearly security course made no clear difference to whether they clicked. <a href="https://people.cs.uchicago.edu/~grantho/papers/oakland2025_phishing-training.pdf">Ho and colleagues, IEEE Symposium on Security and Privacy, 2025</a></p>
+  <p class="lead" style="margin-bottom:28px">Planning how to use a skill at work is more promising.</p>
+  <div class="link" role="group" aria-label="Average change in behavior at work, where 0 is no change">
+    <div><b>With a plan for using it at work</b><div class="track"><i style="--v:44%" aria-hidden="true"></i><span>0.44</span></div></div>
+    <div><b>Without a plan</b><div class="track"><i style="--v:10%" aria-hidden="true"></i><span>0.10</span></div></div>
   </div>
-  <p class="note">Average link with later job performance across the studies measured, where 0 means no link and 1 means a perfect link. <a href="https://apps.dtic.mil/sti/tr/pdf/ADA368508.pdf">Alliger and colleagues, 34 studies, 1998 report</a></p>
-  <p class="lead">Knowledge tests show what people learned. They do not show whether people can use it under real conditions. Skill shown in practice has a somewhat stronger link, and it is still small, so the job itself has to be measured.</p>
+  <p class="note">Average effect of workplace diversity programs on behavior at work, across 12 studies, 7 with a plan and 5 without. 0 means no change, 0.2 is usually called small and 0.5 medium. <a href="https://kops.uni-konstanz.de/server/api/core/bitstreams/f228f81a-9744-4378-ab56-4971706e1b22/content">Zirn and Wisshak, Journal of Workplace Learning, 2025</a></p>
+  <p class="lead">In the same review, people who rated themselves reported a change (0.40). The two studies that used other sources, such as outside ratings, found almost none (-0.04). That is why I measure what people do on the job as well as what they say.</p>
+  </details>
 </div></section>
 <section class="band about"><div class="in">
   <h2>Two ways to design the same course</h2>
+  <details class="fold"><summary>Compare the two designs side by side</summary>
   <table><thead><tr><th scope="col">Design choice</th><th scope="col">Objectives, topics and a knowledge check</th><th scope="col">Scenario practice</th><th scope="col">Where to see it</th></tr></thead><tbody><tr><th scope="row">Starting point</th><td data-l="Objectives, topics and a knowledge check">A list of topics to cover</td><td data-l="Scenario practice">A decision people find hard at work</td><td data-l="Where to see it">Both labs open on a real work moment</td></tr>
 <tr><th scope="row">Practice</th><td data-l="Objectives, topics and a knowledge check">Read or watch, then recall facts at the end</td><td data-l="Scenario practice">Make the call, then see what follows</td><td data-l="Where to see it">The story and meters in the AI Proficiency Lab</td></tr>
 <tr><th scope="row">Feedback</th><td data-l="Objectives, topics and a knowledge check">Right or wrong, with a score</td><td data-l="Scenario practice">Why it worked, what was missing and the stronger move</td><td data-l="Where to see it">Every station in both labs</td></tr>
@@ -106,47 +122,46 @@ td:nth-child(3){font-weight:600}
 <tr><th scope="row">Back at work</th><td data-l="Objectives, topics and a knowledge check">A completion certificate</td><td data-l="Scenario practice">A job aid, a next step to try this week and a later retest</td><td data-l="Where to see it">A next step in the AI Tech Lab, plus the job aid and retest plan in the AI Proficiency Lab</td></tr>
 <tr><th scope="row">Measure</th><td data-l="Objectives, topics and a knowledge check">Completions and quiz scores</td><td data-l="Scenario practice">Use on the job and results against a comparison group</td><td data-l="Where to see it">The measurement plan in the AI Proficiency Lab</td></tr>
 </tbody></table>
+  </details>
   <p class="lead">Objectives still matter. Here, each one becomes a decision to practice.</p>
 </div></section>
 <section class="band"><div class="in">
   <h2>The principles and the evidence</h2>
-  <div class="cols">
-    <article class="study">
-      <h3>Practice using the skill</h3>
-      <p>Across 122 experiments, being tested on material helped people apply it to new questions more than reviewing it again (d = 0.40). The benefit depended on conditions such as detailed feedback, and it may disappear without them.</p>
-      <p class="use"><b>In the labs:</b> every station asks for a decision, then explains it in detail.</p>
-      <a href="https://sc-pan.github.io/pdf/PR_2018.pdf">Pan and Rickard, 2018</a>
-    </article>
-    <article class="study">
-      <h3>Make people do something</h3>
-      <p>Across 65 studies and 6,476 adults, simulation games led to 14% higher skill knowledge and 9% higher retention than comparison methods. Games that only presented content did no better than a lecture.</p>
-      <p class="use"><b>In the labs:</b> the learner acts on every screen, and can replay.</p>
-      <a href="https://media.moresteam.com/main/downloads/sitzmann-games2010.pdf">Sitzmann, 2011</a>
-    </article>
-    <article class="study">
-      <h3>Explain the answer</h3>
-      <p>Across 435 studies, feedback with rich information had a much larger average effect (d = 0.99) than simple reward or punishment (d = 0.24). Results varied widely between studies.</p>
-      <p class="use"><b>In the labs:</b> feedback says why, and partly right answers get their own response.</p>
-      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6987456">Wisniewski, Zierer and Hattie, 2020</a>
-    </article>
-    <article class="study">
-      <h3>Show strong and weak examples</h3>
-      <p>A meta-analysis of learning by watching and practicing models found large gains in knowledge and skill and modest gains in job behavior. Job use improved when people saw both good and poor examples, and when supervisors learned it too.</p>
-      <p class="use"><b>In the labs:</b> learners compare strong and weak choices. A live program would include their managers.</p>
-      <a href="https://qic-wd.org/node/682">Taylor, Russ-Eft and Chan, 2005, summarized by QIC-WD</a>
-    </article>
+  <div>
+    <details class="fold"><summary>Practice first, then explain the answer</summary>
+  <div class="study"><p>In two experiments with 597 adults, practice with explained answers beat a short video lecture on remembering the material. On new problems it did about as well as the lecture. In the second experiment, explained answers helped a little more on new problems than showing the right answer alone, a borderline result.</p>
+      <p class="use"><b>In the labs:</b> every station asks for a decision, then explains why it was right or wrong.</p>
+      <a href="https://link.springer.com/article/10.1007/s10648-025-10103-6">Asher and Carvalho, Educational Psychology Review, 2026</a></div>
+  </details>
+    <details class="fold"><summary>Make people do something</summary>
+  <div class="study"><p>A review of health care education found that simulation beat lecture-style teaching, with a larger average effect on hands-on skills (0.88) than on knowledge (0.51). Results varied, and the authors rate the certainty as low.</p>
+      <p class="use"><b>In the labs:</b> the learner acts at every station, and can replay.</p>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13854835">Kauser-Malik and colleagues, Journal of Medical Internet Research, 2026</a></div>
+  </details>
+    <details class="fold"><summary>Show strong and weak examples</summary>
+  <div class="study"><p>A review of 40 studies looked at learning from mistakes. Seeing a wrong example beside a right one beat seeing only right examples in 9 of 12 comparisons, and the other 3 showed no difference. Most of the studies were in math and medicine.</p>
+      <p class="use"><b>In the labs:</b> learners compare strong and weak choices and see why each one works or fails.</p>
+      <a href="https://doi.org/10.1007/s10648-025-10071-x">Dieterich, Rumann and Rodemer, Educational Psychology Review, 2025</a></div>
+  </details>
+    <details class="fold"><summary>Plan the first use at work</summary>
+  <div class="study"><p>In the 12 studies above, programs that had people set goals or plan their next steps changed behavior at work more than programs that did not (0.44 and 0.10). It is a small set of studies on one topic.</p>
+      <p class="use"><b>In the labs:</b> each one ends with something to try at work.</p>
+      <a href="https://kops.uni-konstanz.de/server/api/core/bitstreams/f228f81a-9744-4378-ab56-4971706e1b22/content">Zirn and Wisshak, Journal of Workplace Learning, 2025</a></div>
+  </details>
   </div>
 </div></section>
 <section class="band about"><div class="in">
   <h2>Quality standards for each lab</h2>
+  <details class="fold"><summary>See the six standards</summary>
   <div class="cols">
-    <dl><dt>Accurate</dt><dd>Every research claim links to its source.</dd><dt>Realistic</dt><dd>Wrong answers are mistakes a capable person could make.</dd><dt>Clear</dt><dd>One decision per screen, in plain language.</dd></dl>
+    <dl><dt>Accurate</dt><dd>Every research claim links to its source, and every source was published in the last two years.</dd><dt>Realistic</dt><dd>Wrong answers are mistakes a capable person could make.</dd><dt>Clear</dt><dd>One decision per screen, in plain language.</dd></dl>
     <dl><dt>Accessible</dt><dd>Keyboard use, screen reader labels, contrast and reduced motion. An automated accessibility scan was run on every page.</dd><dt>Works anywhere</dt><dd>Tested at phone and desktop sizes.</dd><dt>Easy to update</dt><dd>The words sit apart from the code, so a scenario can change without a rebuild.</dd></dl>
   </div>
+  </details>
 </div></section>
 <section class="band"><div class="in">
   <h2>What this evidence can and cannot say</h2>
-  <p class="lead">The research supports the design choices. It does not prove that these two labs change behavior, because they are demonstrations and have not been run with a live group. In a live program I would record how people work before it starts, check again at 30 and 60 days, and compare them with a similar group who had not taken it yet.</p>
+  <p class="lead">I built these two labs to demonstrate how I design. The research supports the design choices, and the labs do not report learner results. In a live program I would record how people work before it starts, check again at 30 and 60 days, and compare them with a similar group who had not taken it yet.</p>
   <p style="margin-top:24px"><a class="btn" href="index.html#work">Try the labs</a></p>
 </div></section>
 </main>

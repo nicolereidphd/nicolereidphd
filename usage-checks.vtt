@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:03.402
+How do you know an AI tool is really being used?
+
+00:00:03.802 --> 00:00:06.782
+People forget, so let the system record each use.
+
+00:00:06.782 --> 00:00:08.943
+Then put every record through six checks.
+
+00:00:09.743 --> 00:00:11.009
+Is it a real person?
+
+00:00:11.909 --> 00:00:13.296
+Are they in the group you measure?
+
+00:00:14.196 --> 00:00:15.747
+Is anything counted twice?
+
+00:00:16.647 --> 00:00:17.391
+Did it work?
+
+00:00:18.491 --> 00:00:20.405
+Can the data be changed, or faked?
+
+00:00:21.305 --> 00:00:22.611
+And do the totals match?
+
+00:00:23.811 --> 00:00:26.931
+The same checks apply to an MCP connection,
+
+00:00:26.931 --> 00:00:30.573
+which links an AI assistant to outside tools and data.
+
+00:00:31.173 --> 00:00:33.724
+Test it before anyone relies on the numbers.
+
+00:00:34.074 --> 00:00:37.174
+Send a few known requests. Force a retry. After go-live,
+
+00:00:37.174 --> 00:00:40.218
+compare the first full week with the source.
+
+00:00:41.218 --> 00:00:43.229
+Then bring three kinds of proof together.
+
+00:00:43.679 --> 00:00:45.859
+Usage shows that people use it.
+
+00:00:45.859 --> 00:00:48.309
+A pilot shows that it made the difference.
+
+00:00:48.309 --> 00:00:50.599
+Job results show that the work got better.
+
+00:00:51.199 --> 00:00:53.551
+When all three agree, the result holds up.
