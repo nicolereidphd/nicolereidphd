@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Lab Village</title>
-<meta name="claude:search" content="An interactive map of 30 AI agents, skills and apps that support a learning team, drawn as small robots in six zones. Pick a robot to see what it does, the steps it follows and why it matters.">
-<meta name="description" content="An interactive map of 30 AI agents, skills and apps that support a learning team.">
+<meta name="claude:search" content="AI Lab Village page of the Nicole Reid, Ph.D. portfolio: nine AI helpers in three groups (coach people, build practice, show what works), with a full list of other helpers and fourteen apps.">
+<meta name="description" content="AI helpers that coach people, build practice and show what works, by Nicole Reid, Ph.D.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Lab Village | Nicole Reid, Ph.D.">
-<meta property="og:description" content="An interactive map of 30 AI agents, skills and apps that support a learning team.">
+<meta property="og:description" content="AI helpers that coach people, build practice and show what works, by Nicole Reid, Ph.D.">
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/ai-lab-village.html">
 <meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-lab-village.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -78,24 +78,23 @@ tbody th{width:15%}
 td:nth-child(3){font-weight:600}
 @media(max-width:760px){thead{position:absolute;left:-9999px}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}tbody th,td{display:block;width:auto;border:0;padding:4px 0}tbody th{font-size:1.15rem}td::before{content:attr(data-l) ": ";font-weight:600;color:var(--teal)}}
 
-.keys{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.keys button{font:600 1rem Figtree,system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:24px;border:2px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
-.keys button[aria-pressed=true]{background:var(--teal);color:#fff}
-.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.zone{background:#0d2436;color:#e8f6ff;border-radius:14px;padding:22px}
-.zone h2{font-size:1.4rem}.zone>p{color:#b9d3e2;margin-top:4px}
-.bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:14px}
-.bots button{font:600 .9rem/1.25 Figtree,system-ui,sans-serif;color:#e8f6ff;background:none;border:2px solid transparent;border-radius:12px;padding:8px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
-.bots button:hover{background:#17384f}.bots button[aria-expanded=true]{background:#17384f;border-color:var(--c)}
-.bots svg{width:62px;height:74px}.bots button[hidden]{display:none}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.zone{background:#0d2436;color:#e8f6ff;border-radius:14px;padding:22px 16px 14px}
+.zone h2{font-size:1.4rem;padding:0 8px 8px}
 .zone :focus-visible{outline-color:var(--gold)}
-.info{background:#fff;color:var(--ink);border-radius:10px;padding:18px;margin-top:14px}
-.info h3{font-size:1.25rem;font-weight:800}.info p{margin-top:8px}
-.info ol{margin:10px 0 0;padding-left:22px}
-.apps h3{margin-top:28px;color:var(--teal)}.apps div>h3:first-child{margin-top:0}.apps dl{margin-top:8px}
+.bot{border-top:1px solid #ffffff2b}
+.bot summary{display:grid;grid-template-columns:54px minmax(0,1fr) 14px;gap:14px;align-items:center;padding:14px 8px;cursor:pointer;list-style:none;border-radius:8px}
+.bot summary::-webkit-details-marker{display:none}
+.bot summary:hover{background:#17384f}
+.bot summary::after{content:"";width:9px;height:9px;border:solid var(--c);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.bot[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.bot svg{width:54px;height:64px;color:var(--c)}
+.bot b{display:block;font-size:1.1rem;line-height:1.3}
+.bot summary span span{display:block;color:#c3dbe8;font-size:1rem;line-height:1.4;margin-top:2px}
+.info{background:#fff;color:var(--ink);border-radius:10px;padding:16px 18px;margin:0 0 14px}
+.info p+p,.info ol+p{margin-top:10px}.info ol{margin:10px 0 0;padding-left:22px}.info b{display:inline;font-size:1em}
 .kind{color:var(--soft);font-weight:600}
-@media(max-width:860px){.zones{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.bots button:hover svg{transform:translateY(-4px);transition:transform .2s}}
+@media(max-width:980px){.zones{grid-template-columns:minmax(0,1fr)}}
 .fold{margin-top:24px;border-top:1px solid #b9cfcc;border-bottom:1px solid #b9cfcc}
 .fold+.fold{margin-top:-1px}
 .fold summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--teal);min-height:44px}
@@ -114,29 +113,48 @@ nav a:hover,nav a[aria-current]{text-decoration-color:var(--gold);text-decoratio
 <header class="band top"><div class="in">
   <div class="bar"><b><a href="index.html">Nicole Reid, Ph.D.</a></b><nav aria-label="Main"><a href="work.html">Work</a><a href="ai-enablement.html">AI enablement</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav></div>
   <h1 style="max-width:20ch">AI Lab Village</h1>
-  <p class="lead">Thirty AI helpers that support a learning team, in six zones. Pick a robot to see what it does, the steps it follows and why it matters.</p>
+  <p class="lead">AI helpers that coach people, build practice and show what works. Pick a robot to see its steps and why it matters.</p>
 </div></header>
 <main id="main">
 <section class="band"><div class="in">
-  <div class="keys" id="keys" role="group" aria-label="Show"></div>
-  <div class="zones" id="zones"></div>
-  <p class="note" style="margin-top:24px">Scheduled agents run on their own. Skills run when someone asks. Apps are tools people open. The descriptions are general, and no company data is shown.</p>
-</div></section>
-<section class="band about" id="apps"><div class="in">
-  <h2>Fourteen apps I built with AI</h2>
-  <p class="lead">Each app supports a stage of the <a href="ai-enablement.html">AI product lifecycle</a>, from collecting ideas to sharing what worked. All eight apps in App Square are on this list.</p>
-  <details class="fold"><summary>See all fourteen apps by stage</summary>
-  <div class="cols apps"><div><h3>Discover</h3><dl><dt>AI Idea Intake</dt><dd>Collects automation ideas with the manual effort and time-saving goal for each.</dd><dt>Tool Request Roadmap</dt><dd>Tracks feature requests with owners, feasibility and timelines.</dd></dl><h3>Build</h3><dl><dt>Meeting Action Items</dt><dd>Shows owners, due dates and overdue items after each meeting.</dd></dl><h3>Pilot</h3><dl><dt>AI Assistant Pilot Tracker</dt><dd>Brings weekly rubric scores, baselines and coaching links into one view. It also supports Measure.</dd><dt>Mentoring Program App</dt><dd>Gives admins, participants and mentors their own view of a development program.</dd><dt>Team Coaching Metrics</dt><dd>Helps managers coach on speed, quality and AI use.</dd></dl></div><div><h3>Measure</h3><dl><dt>Pilot vs Control Tracker</dt><dd>Compares pilot and control groups on quality, speed and satisfaction.</dd><dt>Team Data Health Dashboard</dt><dd>Shows production, AI use and overdue projects for a learning team.</dd><dt>AI Practice Tracker</dt><dd>Tracks completed AI role-play simulations across learning platforms.</dd><dt>Weekly Project Status</dt><dd>Replaces manual status reports with ratings, trends and next steps.</dd></dl><h3>Scale</h3><dl><dt>Leadership Program Owner Hub</dt><dd>Lets any program owner launch a leadership program the same way.</dd><dt>Leadership Development Hub</dt><dd>Helps leaders find learning, and lets owners submit content.</dd><dt>Leadership Program Tracker</dt><dd>Keeps offerings and launch timelines in one catalog.</dd><dt>Learning Library</dt><dd>Holds courses, simulations and resources by track and module.</dd></dl></div></div>
-  </details>
-  <p class="lead"><b>Co-owned with partner teams:</b> a program management hub, a project intake tracker, an AI showcase intake, an apprentice weekly log and a project defect tracker.</p>
-  <p class="lead"><b>Built with a quality team:</b> two skills, Audit Insights and Prompt Coaching.</p>
-</div></section>
-<section class="band"><div class="in">
-  <h2>What makes a helper worth building</h2>
-  <div class="cols">
-    <dl><dt>The step repeats</dt><dd>A weekly report or a data pull is a better start than a rare task.</dd><dt>Someone can check it</dt><dd>Each draft goes to a person who knows the work.</dd></dl>
-    <dl><dt>It uses a trusted source</dt><dd>The helper reads the same data the team already relies on.</dd><dt>It has an owner</dt><dd>One person keeps it current and retires it when it stops helping.</dd></dl>
+  <div class="zones">
+    <section class="zone" aria-labelledby="z0"><h2 id="z0">Coach people</h2>
+      <details class="bot" name="bot" style="--c:#6fdcff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>Prompt Coaching</b><span>Gives people feedback on the prompts they write</span></span></summary>
+        <div class="info"><p class="kind">On-demand skill, weekly</p><p>Scores employees' AI prompts on a rubric, shows a 4-week trend, and drafts coaching emails.</p><ol><li>Score prompts</li><li>Trend 4 weeks</li><li>Group themes</li><li>Draft email</li></ol><p><b>Why it matters:</b> Employees get specific, personal prompting feedback.</p><p>Built with a quality team.</p></div></details>
+      <details class="bot" name="bot" style="--c:#6fdcff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>Audit Insights</b><span>Picks one skill for each manager to coach next</span></span></summary>
+        <div class="info"><p class="kind">On-demand skill</p><p>Turns quality audit files into a coaching insight page for each manager.</p><ol><li>Read audit files</li><li>Rank skills</li><li>Pick focus skill</li><li>Build page</li></ol><p><b>Why it matters:</b> Shows managers which skill to coach next.</p><p>Built with a quality team.</p></div></details>
+      <details class="bot" name="bot" style="--c:#c9a6ff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>Mentoring Program App</b><span>Guides people and mentors through a program</span></span></summary>
+        <div class="info"><p class="kind">App</p><p>Role-based app for a development program: onboarding, assignments, 1:1s, and mentor review.</p><ol><li>Onboard</li><li>Submit work</li><li>Mentor review</li></ol><p><b>Why it matters:</b> Keeps development on track for everyone involved.</p></div></details>
+    </section>
+    <section class="zone" aria-labelledby="z1"><h2 id="z1">Build practice</h2>
+      <details class="bot" name="bot" style="--c:#6fdcff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>Simulation Builder</b><span>Turns real work situations into safe practice</span></span></summary>
+        <div class="info"><p class="kind">On-demand skill</p><p>Builds realistic practice simulations from a work situation and the process guide.</p><ol><li>Take in the situation and guide</li><li>Remove personal data</li><li>Build decisions</li><li>QA and summary</li></ol><p><b>Why it matters:</b> Employees practice real situations safely before handling them live.</p></div></details>
+      <details class="bot" name="bot" style="--c:#6fdcff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>Course Designer</b><span>Builds courses around a real performance gap</span></span></summary>
+        <div class="info"><p class="kind">On-demand skill</p><p>Designs learning modules with a learning design method, then builds the simulations.</p><ol><li>Review the old course</li><li>Anchor to a metric gap</li><li>Outline blocks</li><li>Build simulations</li></ol><p><b>Why it matters:</b> Every course targets a real performance gap.</p></div></details>
+      <details class="bot" name="bot" style="--c:#6fdcff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>Video Producer</b><span>Turns a screen recording into a finished demo</span></span></summary>
+        <div class="info"><p class="kind">On-demand skill</p><p>Turns a draft screen recording into a finished, narrated demo video.</p><ol><li>Cut footage</li><li>Add opener and pointers</li><li>Callouts and recap</li><li>Export MP4</li></ol><p><b>Why it matters:</b> Polished demos without re-recording.</p></div></details>
+    </section>
+    <section class="zone" aria-labelledby="z2"><h2 id="z2">Show what works</h2>
+      <details class="bot" name="bot" style="--c:#c9a6ff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>Pilot vs Control Tracker</b><span>Compares pilot groups with control groups</span></span></summary>
+        <div class="info"><p class="kind">App</p><p>Compares pilot groups against control groups on quality, speed, and satisfaction metrics.</p><ol><li>Load metrics</li><li>Gap analysis</li><li>Phase timeline</li></ol><p><b>Why it matters:</b> Proves which pilots move performance.</p></div></details>
+      <details class="bot" name="bot" style="--c:#6fdcff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>AI Adoption Report</b><span>Shows leaders where AI use is growing</span></span></summary>
+        <div class="info"><p class="kind">On-demand skill, weekly</p><p>Builds a week-over-week AI adoption report for any leader's organization.</p><ol><li>Query adoption data</li><li>Break down by team</li><li>Find gap teams</li><li>Doc and email draft</li></ol><p><b>Why it matters:</b> Shows leaders where AI adoption grows and where to focus.</p></div></details>
+      <details class="bot" name="bot" style="--c:#c9a6ff"><summary><svg aria-hidden="true"><use href="#bot"/></svg><span><b>AI Practice Tracker</b><span>Tracks how much AI role-play practice gets done</span></span></summary>
+        <div class="info"><p class="kind">App</p><p>Tracks AI role-play simulation completions across learning platforms.</p><ol><li>Log simulations</li><li>Track completions</li><li>Report owners</li></ol><p><b>Why it matters:</b> Shows how AI practice is being used.</p></div></details>
+    </section>
   </div>
+  <details class="fold"><summary>See all the other helpers and apps</summary>
+  <div class="cols">
+    <div><h3>More apps</h3><dl><dt>AI Idea Intake</dt><dd>Collects automation ideas with the manual effort and time-saving goal for each.</dd><dt>Tool Request Roadmap</dt><dd>Tracks feature requests with owners, feasibility and timelines.</dd><dt>Meeting Action Items</dt><dd>Shows owners, due dates and overdue items after each meeting.</dd><dt>AI Assistant Pilot Tracker</dt><dd>Brings weekly rubric scores, baselines and coaching links into one view.</dd><dt>Team Coaching Metrics</dt><dd>Helps managers coach on speed, quality and AI use.</dd><dt>Team Data Health Dashboard</dt><dd>Shows production, AI use and overdue projects for a learning team.</dd><dt>Weekly Project Status</dt><dd>Replaces manual status reports with ratings, trends and next steps.</dd><dt>Leadership Program Owner Hub</dt><dd>Lets any program owner launch a leadership program the same way.</dd><dt>Leadership Development Hub</dt><dd>Helps leaders find learning, and lets owners submit content.</dd><dt>Leadership Program Tracker</dt><dd>Keeps offerings and launch timelines in one catalog.</dd><dt>Learning Library</dt><dd>Holds courses, simulations and resources by track and module.</dd></dl></div>
+    <div><h3>More helpers</h3><dl><dt>Morning Brief and Daily Digest</dt><dd>Bring messages, meetings and updates together each morning, with the urgent ones first.</dd><dt>Program and Leadership Updates</dt><dd>Draft regular newsletters for stakeholders and senior leaders.</dd><dt>Pilot Reports</dt><dd>Write the weekly update for one pilot or for all of them.</dd><dt>Pilot Metrics</dt><dd>Fill evaluation workbooks from dashboards and keep each group separate.</dd><dt>Team Metrics Report</dt><dd>Drafts a week-over-week summary of team results for leaders.</dd><dt>Quality Coaching</dt><dd>Finds patterns in quality samples and writes coaching for a manager.</dd><dt>Program Reviews</dt><dd>Draft each program review and remind the team when it is due.</dd><dt>Document Writer</dt><dd>Writes or reformats documents in a set house style.</dd><dt>Template Converter</dt><dd>Rebuilds a slide deck in a branded video template.</dd></dl></div>
+  </div>
+  </details>
+  <p class="note" style="margin-top:24px">I built fourteen apps with AI. Three are above and eleven are in the full list. The descriptions are general, and no company data is shown.</p>
+  <p class="note" style="margin-top:12px"><b>Co-owned with partner teams:</b> a program management hub, a project intake tracker, an AI showcase intake, an apprentice weekly log and a project defect tracker.</p>
+</div></section>
+<section class="band about"><div class="in">
+  <h2>What makes a helper worth building</h2>
+  <ul class="strip"><li>The step repeats</li><li>Someone can check it</li><li>It uses a trusted source</li><li>It has an owner</li></ul>
   <p style="margin-top:28px"><a class="btn" href="ai-enablement.html">See how AI enablement works</a></p>
 </div></section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bot" viewBox="0 0 62 74"><ellipse cx="31" cy="70" rx="17" ry="3" fill="#4dd0ff" opacity=".45"/><path d="M31 9V4" stroke="#a9bed2" stroke-width="2"/><circle cx="31" cy="4" r="3.5" fill="currentColor"/><rect x="5" y="20" width="6" height="14" rx="3" fill="currentColor"/><rect x="51" y="20" width="6" height="14" rx="3" fill="currentColor"/><rect x="8" y="8" width="46" height="37" rx="17" fill="#f3f7fa"/><rect x="13" y="14" width="36" height="25" rx="12" fill="#0d2440" stroke="#8ea8c1"/><rect x="21" y="20" width="5.5" height="9" rx="2.7" fill="#7fe6ff"/><rect x="35.5" y="20" width="5.5" height="9" rx="2.7" fill="#7fe6ff"/><path d="M27 32Q31 35.5 35 32" stroke="#8be9ff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M19 50C13 51 12 56 13 61M43 50C49 51 50 56 49 61" stroke="#dce6ef" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 50C18 45 44 45 44 50C44 60 38 66 31 67C24 66 18 60 18 50Z" fill="#f3f7fa"/><circle cx="31" cy="54" r="5" fill="#17385a"/><circle cx="31" cy="54" r="3.2" fill="currentColor"/></symbol></svg>
@@ -146,63 +164,5 @@ nav a:hover,nav a[aria-current]{text-decoration-color:var(--gold);text-decoratio
   <p>Email: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a></p>
   <p><a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>
 </div></footer>
-<script>
-{
-  const T={schedule:['Scheduled agent','#ffb86b','Scheduled agents'],skill:['On-demand skill','#6fdcff','Skills'],app:['Live app','#c9a6ff','Apps']};
-  const Z=[['mail','The Mailroom','Reports, briefs and digests that arrive on time.'],['metrics','Metrics Lab','Pulls measures from dashboards into evaluation workbooks.'],['coach','Coaching Clinic','Turns performance and quality data into focused coaching.'],['studio','Build Studio','Builds simulations, courses and videos.'],['office','Program Office','Keeps reviews, reminders and documents moving.'],['apps','App Square','Live apps for leaders and teams.']];
-  const B=(z,t,n,when,tool,does,steps,value)=>({z,t,n,when,does,steps,value});
-  /* To change the village, edit this list */
-  const BOTS=[
-    B('mail','schedule','Morning Brief','Weekdays, 7 AM','clip','An AI agent scans email, chat, and calendar each morning and surfaces what needs attention first.',['Read inbox and messages','Check calendar','Rank by urgency','Post brief'],'Starts every day with clear priorities, so nothing important slips.'),
-    B('mail','schedule','Daily Digest','Daily, 6 AM','clip','Summarizes activity across all sources into one daily digest.',['Collect updates','Group by topic','Summarize','Deliver digest'],'One place to catch up instead of checking every channel.'),
-    B('mail','schedule','Program Newsletter','Every other week','mail','Drafts a recurring program newsletter with updates and results.',['Gather updates','Pull results','Write in the owner\'s voice','Draft email'],'Keeps stakeholders informed without hours of manual writing.'),
-    B('mail','schedule','Leadership Update','Every other week','mail','Drafts a leadership development update for senior leaders.',['Gather program news','Highlight wins','Format HTML','Draft email'],'Consistent, on-time visibility for leadership programs.'),
-    B('mail','skill','Pilot Status Report','Weekly, on request','mail','Builds a weekly status email covering every pilot program.',['Pull pilot status','Add metrics','Format HTML','Open for review'],'A single weekly story of every pilot for stakeholders.'),
-    B('mail','skill','Single Pilot Report','Weekly, per pilot','mail','Builds a weekly report for one pilot from the program hub and dashboards.',['Read pilot details','Compare pilot vs control','Write report','Save draft'],'Each pilot gets a clear update without starting from scratch.'),
-    B('mail','skill','Team Metrics Report','Mondays','mail','Pulls week-over-week team metrics and drafts an executive-ready email.',['Pull key measures','Compare week over week','Build HTML','Save draft'],'Leaders get a quick read on team performance every week.'),
-    B('metrics','schedule','Pilot Tracker Refresh','Mondays, 9 AM','beaker','Refreshes the AI assistant pilot tracker with the latest weekly data.',['Pull usage data','Score rubric','Update tracker','Flag changes'],'Keeps the pilot view current for coaching decisions.'),
-    B('metrics','skill','Two-group Pilot Metrics','Weekly','beaker','Fills an evaluation workbook with pilot and control group metrics from several dashboards.',['Query dashboards','Split pilot and control','Write workbook','Check totals'],'Evaluation data is ready each week with no copy and paste.'),
-    B('metrics','skill','Multi-group Pilot Metrics','Weekly','beaker','Fills a multi-group evaluation workbook, keeping each group separate.',['Read group list','Pull quality and speed KPIs','Write evaluation tab','Verify'],'Accurate group comparisons even when groups share managers.'),
-    B('metrics','skill','Pilot Results Tab','Weekly','beaker','Populates a pilot results tab from a program dashboard.',['Pull speed and quality','Add satisfaction','Write results','Verify'],'Shows whether the pilot is moving the metrics.'),
-    B('metrics','skill','AI Adoption Report','Weekly, on request','laptop','Builds a week-over-week AI adoption report for any leader\'s organization.',['Query adoption data','Break down by team','Find gap teams','Doc and email draft'],'Shows leaders where AI adoption grows and where to focus.'),
-    B('coach','skill','Quality Coaching','On request','clip','Pulls quality samples for a manager, finds defect patterns, and writes coaching.',['Pull samples','Find patterns','Spot repeats','Write coaching'],'Managers coach the exact work that drives defects.'),
-    B('coach','skill','Prompt Coaching','Weekly, on request','laptop','Scores employees\' AI prompts on a rubric, shows a 4-week trend, and drafts coaching emails.',['Score prompts','Trend 4 weeks','Group themes','Draft email'],'Employees get specific, personal prompting feedback.'),
-    B('coach','skill','Audit Insights','On request','clip','Turns quality audit files into a coaching insight page for each manager.',['Read audit files','Rank skills','Pick focus skill','Build page'],'Shows managers which skill to coach next.'),
-    B('studio','skill','Simulation Builder','On request','laptop','Builds realistic practice simulations from a work situation and the process guide.',['Take in the situation and guide','Remove personal data','Build decisions','QA and summary'],'Employees practice real situations safely before handling them live.'),
-    B('studio','skill','Course Designer','On request','clip','Designs learning modules with a learning design method, then builds the simulations.',['Review the old course','Anchor to a metric gap','Outline blocks','Build simulations'],'Every course targets a real performance gap.'),
-    B('studio','skill','Video Producer','On request','beaker','Turns a draft screen recording into a finished, narrated demo video.',['Cut footage','Add opener and pointers','Callouts and recap','Export MP4'],'Polished demos without re-recording.'),
-    B('studio','skill','Template Converter','On request','laptop','Rebuilds any slide deck in a branded video template.',['Read source deck','Map to template','Rebuild slides','Save to shared drive'],'Consistent, on-brand decks in minutes.'),
-    B('office','skill','Program Review Writer','Every other week','clip','Drafts the recurring program review from app data and workbooks.',['Read program app','Read workbooks','Write review','Copy-ready draft'],'Program reviews are ready on time and grounded in data.'),
-    B('office','schedule','Review Reminder','Mondays, 8 AM','mail','Reminds the team when the program review post is due.',['Check date','Send reminder'],'The review cadence never slips.'),
-    B('office','skill','Document Writer','On request','clip','Writes or reformats documents in a set house style.',['Read sources','Outline','Write','Check standards'],'Strategy and planning documents that follow one standard.'),
-    B('apps','app','Pilot vs Control Tracker','Live','laptop','Compares pilot groups against control groups on quality, speed, and satisfaction metrics.',['Load metrics','Gap analysis','Phase timeline'],'Proves which pilots move performance.'),
-    B('apps','app','AI Pilot Tracker','Live','laptop','Tracks weekly rubric scores, quality baselines, behavior flags, and coaching links.',['Group view','Filter people','Trend scores'],'One view of pilot progress for coaches.'),
-    B('apps','app','Team Data Health','Live','laptop','Shows production metrics, AI use, overdue projects, and system alignment for a team.',['Pull project data','Check catalog','Flag gaps'],'Managers spot overdue and misaligned work early.'),
-    B('apps','app','Leadership Hub','Live','clip','Leaders find learning; owners submit content with automatic chat posting.',['Browse catalog','Submit content','Auto-post'],'Leaders find the right development fast.'),
-    B('apps','app','Learning Library','Live','clip','Central hub for courses, simulations, and resources organized by track and module.',['Pick track','Open module','Launch simulation'],'Facilitators and employees find every resource in one place.'),
-    B('apps','app','Mentoring Program App','Live','clip','Role-based app for a development program: onboarding, assignments, 1:1s, and mentor review.',['Onboard','Submit work','Mentor review'],'Keeps development on track for everyone involved.'),
-    B('apps','app','AI Idea Intake','Live','beaker','Collects AI automation ideas with time-saving goals, stats, and spreadsheet export.',['Submit idea','Track stats','Export'],'Turns ideas into a visible pipeline of hours saved.'),
-    B('apps','app','AI Practice Tracker','Live','laptop','Tracks AI role-play simulation completions across learning platforms.',['Log simulations','Track completions','Report owners'],'Shows how AI practice is being used.')
-  ];
-  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-  let open=null;
-  const close=()=>{if(open){open.btn.setAttribute('aria-expanded','false');open.box.hidden=true;open=null}};
-  const show=(btn,box,b)=>{close();box.replaceChildren(el('h3','',b.n),el('p','kind',T[b.t][0]+', '+b.when.charAt(0).toLowerCase()+b.when.slice(1)),el('p','',b.does));
-    const ol=el('ol');b.steps.forEach(s=>ol.append(el('li','',s)));const v=el('p');v.append(el('b','','Why it matters: '),b.value);box.append(ol,v);
-    box.hidden=false;btn.setAttribute('aria-expanded','true');open={btn,box}};
-  const all=[];
-  Z.forEach(([id,name,sub])=>{const z=el('section','zone');z.setAttribute('aria-label',name);z.append(el('h2','',name),el('p','',sub));
-    const g=el('div','bots'),box=el('div','info');box.hidden=true;box.id='info-'+id;box.setAttribute('role','status');
-    BOTS.filter(b=>b.z===id).forEach(b=>{const k=el('button');k.type='button';k.style.setProperty('--c',T[b.t][1]);k.setAttribute('aria-expanded','false');k.setAttribute('aria-controls',box.id);
-      k.innerHTML='<svg aria-hidden="true" style="color:'+T[b.t][1]+'"><use href="#bot"/></svg>';k.append(el('span','',b.n));
-      k.addEventListener('click',()=>{open&&open.btn===k?close():show(k,box,b)});g.append(k);all.push({k,b,z,box})});
-    z.append(g,box);document.getElementById('zones').append(z)});
-  const keys=document.getElementById('keys');
-  [['all','All '+BOTS.length],...Object.keys(T).map(t=>[t,T[t][2]+' ('+BOTS.filter(b=>b.t===t).length+')'])].forEach(([t,x])=>{const k=el('button','',x);k.type='button';k.setAttribute('aria-pressed',t==='all');
-    k.addEventListener('click',()=>{close();keys.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===k));all.forEach(a=>a.k.hidden=t!=='all'&&a.b.t!==t);
-      document.querySelectorAll('.zone').forEach(z=>z.hidden=!z.querySelector('.bots button:not([hidden])'))});keys.append(k)});
-  const s=all.find(a=>a.b.n==='Morning Brief');show(s.k,s.box,s.b);
-}
-</script>
 </body>
 </html>
