@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the Day: Virtual support team</title>
+<meta name="claude:search" content="An animated leadership game with no quiz questions. You lead a virtual customer support team for one day from a tablet with messages, team, calendar and an AI assistant called Nova. Eight people work from their own homes in different time zones, answering phone calls, chats and emails, and react to what you do.">
+<meta name="description" content="Lead a customer support team that works from home. Run one day from a tablet and see what your choices cause.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Run the Day: Virtual support team | Nicole Reid, Ph.D.">
+<meta property="og:description" content="Lead a customer support team that works from home. Run one day from a tablet and see what your choices cause.">
+<meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/run-the-day-virtual.html">
+<meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/run-the-day-virtual.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--teal:#0b4a50;--ink:#14252b;--soft:#4a5d64;--line:#cfdadb;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.08;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;font-weight:800}
+:focus-visible{outline:3px solid #d9480f;outline-offset:3px}
+dt{font-weight:600}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;padding:12px;z-index:2}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--teal);color:#fff}
+.btn:hover{background:#08363b}
+body{background:#0b4a50}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.stage{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:28px;padding:20px max(24px,calc(50vw - 680px));align-items:center}
+.floor{color:#fff;align-self:center}
+.topline{display:flex;justify-content:space-between;align-items:baseline;flex-direction:row-reverse;margin-bottom:12px}
+.topline a{color:#cfe6e4;display:inline-flex;min-height:44px;align-items:center}
+.topline h1{font-size:2rem}
+.scene{border-radius:14px;overflow:hidden;background:#f3e6d0;line-height:0}
+.scene svg{width:100%;height:auto;display:block}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.gauges div{border-top:3px solid #ffffff40;padding-top:8px}
+.gauges div.ok{border-color:#7fe0c4}.gauges div.no{border-color:#ffb08a}
+.gauges dt{margin:0;font-size:.95rem}.gauges dd{color:#fff;font-size:1.9rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.gauges dd.aim{color:#cfe6e4;font-size:.82rem;font-weight:400;line-height:1.35}
+.feed{margin-top:18px;height:148px;overflow:hidden}
+.feed h2{font-size:1rem}
+.feed ol{list-style:none;margin:6px 0 0;padding:0;font-size:.95rem;line-height:1.4}
+.feed li{display:grid;grid-template-columns:52px 1fr;padding:5px 0;color:#e3f0f0}
+.feed li b{font-variant-numeric:tabular-nums;color:#ffd27a;font-weight:600}
+.hold{align-self:center}
+.tablet{background:#10181c;border-radius:38px;padding:15px;box-shadow:0 24px 60px #02191c99,inset 0 0 0 2px #3a474d;outline:0}
+.glass{position:relative;height:min(760px,calc(100dvh - 74px));min-height:520px;border-radius:25px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(165deg,#12405c,#0f6a6a 55%,#d9a35c);color:#fff}
+.sbar{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 18px;font-size:.92rem;background:#08202b;flex:none}
+.sbar b{font-size:1.15rem;font-variant-numeric:tabular-nums;min-width:4.9em}
+.sbar #speed{color:#c5d8de;flex:1;font-size:.82rem;line-height:1.2}
+.ctl{display:flex;gap:6px}
+.ctl button{min-height:44px;padding:0 13px;border-radius:9px;border:1px solid #ffffff38;background:none;font-size:.9rem}
+.ctl button[aria-pressed=true]{background:#ffd27a;color:#14252b;border-color:#ffd27a}
+.view{flex:1;overflow:auto;overscroll-behavior:contain;position:relative}
+.nav{flex:none;display:grid;grid-template-columns:86px minmax(0,1fr) 86px;gap:8px;align-items:center;background:#08202b;padding:7px 9px;min-height:62px}
+.nav button{background:#1c3e4d;border:1px solid #ffffff38;border-radius:12px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:600;font-size:.98rem;padding:0 6px}
+.nav button:hover{background:#28536a}.nav svg{width:20px;height:20px;flex:none}
+.nav #back[hidden]+p{grid-column:1/-1}.nav p{text-align:center;font-size:.92rem;line-height:1.25;font-weight:600;color:#ffe0a3;opacity:0;transition:opacity .3s}.nav p.on{opacity:1}
+.point{animation:point .9s infinite alternate ease-in-out!important;outline:3px solid #ffd27a;outline-offset:2px;border-radius:12px}
+.appv .point{outline-color:#d98a2b}.app.point{outline:0}.app.point .ico{box-shadow:0 0 0 5px #ffd27a}.app.point .tap{display:block}
+@keyframes point{from{transform:scale(1)}to{transform:scale(1.045)}}
+.glass :focus-visible,.floor :focus-visible{outline-color:#ffd27a}
+.homescr{padding:18px 16px;display:flex;flex-direction:column;gap:18px;min-height:100%}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6px;margin:0;padding:0}
+.app{position:relative;background:none;border:0;color:#fff;display:grid;justify-items:center;gap:6px;font-weight:600;font-size:.92rem;padding:4px}
+.ico{position:relative;width:92px;height:92px;border-radius:24px;display:grid;place-items:center;box-shadow:0 5px 14px #0006;transition:transform .15s;color:#fff}
+.app:hover .ico{transform:translateY(-3px)}.app:active .ico{transform:scale(.93)}
+.ico svg{width:56px;height:56px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:25px;height:25px;border-radius:13px;background:#c92f2f;color:#fff;font-size:.85rem;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.notes{display:grid;gap:8px;margin-top:auto}
+.notif{display:grid;grid-template-columns:40px 1fr;gap:0 11px;text-align:left;border:0;border-radius:14px;padding:11px 13px;background:#f7fbfbf2;color:#14252b;line-height:1.35;font-size:.93rem;width:100%}
+.notif svg{width:40px;height:40px;grid-row:span 2;border-radius:50%}
+.appv{background:#fff;color:#14252b;min-height:100%;padding:16px 16px 22px;font-size:.98rem;line-height:1.45}
+.appv h2{font-size:1.35rem;margin-bottom:12px}
+.appv h3{font-size:1rem;margin:18px 0 8px}
+.appv p{color:#33474f}
+.opening .appv{animation:open .28s cubic-bezier(.2,.8,.3,1)}
+.opening .homescr{animation:fade .25s}
+@keyframes open{from{transform:scale(.35);opacity:0;border-radius:60px}}
+@keyframes fade{from{opacity:0}}
+.row{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #dfe7e8;padding:11px 0;line-height:1.35}
+.row svg.pf{width:46px;height:46px;border-radius:50%}
+.row b{display:block}.row small{color:#4a5d64;font-size:.88rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .new{width:12px;height:12px;border-radius:50%;background:#1f6fd1}
+.bub{max-width:86%;border-radius:16px;padding:9px 13px;margin:7px 0;background:#e8eff1;width:fit-content;color:#14252b}
+.bub.me{margin-left:auto;background:#0b5a62;color:#fff}
+.bar3{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;border-top:1px solid #dfe7e8;padding-top:14px}
+.act{min-height:46px;padding:8px 15px;border-radius:11px;border:1.5px solid #0b5a62;background:#fff;color:#0b4a50;font-weight:600;display:inline-flex;align-items:center;gap:7px;line-height:1.2}
+.act:hover{background:#eaf3f1}.act[aria-pressed=true]{background:#0b5a62;color:#fff}.act:disabled{opacity:.5;cursor:default;border-color:#9fb0b5}
+.act svg{width:20px;height:20px}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pick button{background:none;border:1px solid #dfe7e8;border-radius:12px;padding:8px 2px;min-height:44px;font-size:.88rem;display:grid;justify-items:center;gap:4px}
+.pick button:hover{border-color:#0b5a62;background:#eaf3f1}.pick svg{width:42px;height:42px;border-radius:50%}
+.zone h3{display:flex;justify-content:space-between}.zone h3 span{font-weight:400;color:#4a5d64;font-size:.9rem}
+.zone .pick button{min-height:96px;align-content:start}
+.en{width:48px;height:7px;border-radius:4px;background:#dfe7e8;overflow:hidden;display:block}.en i{display:block;height:100%;background:#0b8a7a;border-radius:4px}.en.low i{background:#d9480f}
+.enbig{width:100%;height:12px;margin:6px 0 4px;border-radius:6px}.enbig i{border-radius:6px}
+.who{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;margin-bottom:6px}.who svg{width:76px;height:76px;border-radius:50%}
+.who h2{margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid #0b5a62;border-radius:11px;overflow:hidden}
+.seg button{border:0;background:#fff;min-height:48px;padding:5px;font-weight:600;font-size:.9rem;line-height:1.2;color:#0b4a50}
+.seg button+button{border-left:1.5px solid #0b5a62}.seg button[aria-pressed=true]{background:#0b5a62;color:#fff}
+.seg button:focus-visible{outline-offset:-4px;outline-color:#d9480f}
+.job{padding:14px 0;border-bottom:1px solid #dfe7e8}.job b{display:block;margin-bottom:8px}
+details{margin-top:8px}summary{min-height:44px;display:flex;align-items:center;color:#0b5a62;font-weight:600;cursor:pointer}
+summary::before{content:"";border:6px solid transparent;border-left-color:currentColor;margin-right:6px;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg) translateX(3px)}
+.paper{background:#f3f6f6;border-radius:10px;padding:12px 14px;font-size:.92rem}.paper small{color:#4a5d64;display:block;margin-top:7px;font-size:.86rem}
+.nvtop{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center}
+.nvtop img{width:74px}
+.ev{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #dfe7e8}
+.ev time{font-weight:600;font-variant-numeric:tabular-nums;padding-top:1px}.ev b{display:block}.ev .opts{margin-top:9px}
+.ev.past{color:#5a6c72}.ev.now{background:#fff6e0;margin:0 -16px;padding:12px 16px}
+.qb{display:grid;grid-template-columns:96px 1fr 40px;gap:10px;align-items:center;margin:11px 0}
+.qb span:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.qb i{display:block;height:20px;border-radius:0 4px 4px 0;background:#0b8a7a;transition:width .4s;min-width:2px}
+.toast{position:absolute;left:12px;right:12px;bottom:70px;background:#14252b;color:#fff;border-radius:13px;padding:12px 15px;line-height:1.4;font-size:.94rem;box-shadow:0 8px 24px #0007;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;border-left:5px solid #ffd27a}
+.toast.on{opacity:1;transform:none}.toast.bad{border-color:#ff9f80}.toast.good{border-color:#7fe0c4}
+.start{padding:26px 22px;display:grid;gap:14px;align-content:center;min-height:100%;font-size:1.02rem;line-height:1.5}
+.start h2{font-size:1.75rem}.start img{width:112px}
+.start ul{padding-left:20px}.start li{margin:4px 0}
+.start small{color:#e3f0f0;line-height:1.4}
+.go{min-height:52px;border:0;border-radius:12px;background:#ffd27a;color:#14252b;font-weight:800;font-size:1.05rem;padding:0 22px;justify-self:start}
+.go:hover{background:#ffe0a3}
+/* scene */
+.per{transition:transform var(--t,1s) linear}
+.per .leg{transform-box:fill-box;transform-origin:50% 0}
+.per.walk .l1{animation:leg .42s infinite alternate ease-in-out}.per.walk .l2{animation:leg .42s infinite alternate-reverse ease-in-out}
+.per .upper{animation:breathe 2.6s infinite alternate ease-in-out}.per.walk .upper{animation:bob .21s infinite alternate ease-in-out}
+.per.busy .arm{animation:work .55s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:50% 8%}
+.per.slow .arm{animation-duration:1.5s}
+@keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes bob{to{transform:translateY(-3px)}}@keyframes breathe{to{transform:translateY(-1.4px)}}@keyframes work{from{transform:rotate(-34deg)}to{transform:rotate(-74deg)}}
+.nm{paint-order:stroke;stroke:#f8eedd;stroke-width:3.5px;stroke-linejoin:round}
+.per{cursor:pointer}.per:hover .ring{opacity:1}.ring{opacity:0}
+.pop{transition:opacity .3s}
+.belt{stroke-dasharray:10 12;animation:belt 1s linear infinite}@keyframes belt{to{stroke-dashoffset:-22}}
+.truck{transition:transform 1.6s cubic-bezier(.5,0,.8,.6)}
+.nv{transition:opacity .5s}.nv image{animation:float 2.2s infinite alternate ease-in-out}@keyframes float{to{transform:translateY(-7px)}}
+.stopped .belt,.stopped .per *,.stopped .nv image,.stopped .pf1{animation-play-state:paused!important}
+.day{display:flex;align-items:center;gap:14px;background:#08202b;padding:2px 18px 9px;font-size:.8rem;font-weight:600;color:#c5d8de;flex:none;line-height:1.3}
+.track{position:relative;flex:1;height:6px;border-radius:3px;background:#36525f}.track i{position:absolute;inset:0 auto 0 0;background:#ffd27a;border-radius:3px}.track u{position:absolute;top:-2px;width:3px;height:10px;border-radius:2px;background:#dfe9ec;margin-left:-1.500px}
+.track svg{position:absolute;top:-8px;width:22px;height:22px;margin-left:-11px}
+/* hints */
+.pop.call .mk,.heap .in2{animation:hop 1s infinite alternate ease-in-out}@keyframes hop{from{transform:scale(var(--z,1))}to{transform:translateY(-6px) scale(var(--z,1))}}
+.heap{cursor:pointer}
+.pf1{animation:puff 1.8s infinite ease-out;transform-box:fill-box;transform-origin:50% 50%;opacity:.55}.pf1.b{animation-delay:.6s}.pf1.c{animation-delay:1.2s}
+@keyframes puff{from{transform:translateY(0) scale(.5);opacity:.7}to{transform:translateY(-44px) scale(1.7);opacity:0}}
+.app small{font-weight:400;font-size:.8rem;line-height:1.2;min-height:1.2em;white-space:nowrap}
+.app.warn small{font-weight:800;color:#ffe0a3}
+.app.glow .ico{animation:glow 1.3s infinite alternate ease-in-out;box-shadow:0 0 0 4px #ffd27a}
+@keyframes glow{from{box-shadow:0 0 0 2px #ffd27a,0 0 6px #ffd27a80}to{box-shadow:0 0 0 5px #ffd27a,0 0 26px #ffd27a}}
+.tap{display:none;position:absolute;width:34px;height:42px;right:-14px;bottom:-20px;z-index:1;pointer-events:none}.tap svg{width:34px;height:42px}
+.app.first .tap,.app.point .tap{display:block;animation:tap .8s infinite alternate ease-in-out}@keyframes tap{to{transform:translate(-9px,-9px)}}
+.pick small{color:#4a5d64;font-size:.78rem;line-height:1.2;text-align:center}.pick .tag2{color:#5b3f87;font-weight:600}
+.zone h3,.qb{border-radius:8px}.hot h3,.qb.hot{background:#fff0d6;box-shadow:0 0 0 6px #fff0d6}
+.hot h3 span{color:#8f3307;font-weight:800}.qb.hot i{background:#d9480f}
+.en.low{outline:2px solid #d9480f;outline-offset:2px}
+.newdot{width:10px;height:10px;border-radius:50%;background:#1f6fd1;margin-left:9px}
+.paper .eye{border-left:4px solid #d98a2b;padding-left:9px;color:#14252b;font-weight:600}
+.ev.next{box-shadow:inset 4px 0 #d98a2b;margin-left:-16px;padding-left:16px}.ev em{font-style:normal;font-size:.8rem;background:#fff0d6;border-radius:6px;padding:2px 8px;margin-left:8px}
+.gauges div{position:relative}.chg{position:absolute;left:3.6rem;top:1.9rem;font-style:normal;font-weight:800;font-size:1.05rem;animation:rise 2.6s forwards}.chg.good{color:#7fe0c4}.chg.bad{color:#ffb08a}
+@keyframes rise{from{transform:translateY(12px);opacity:0}15%{transform:none;opacity:1}80%{opacity:1}to{opacity:0}}
+.start .key2{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.start .key2 li{display:grid;justify-items:center;text-align:center;gap:5px;margin:0;line-height:1.25;font-size:.92rem;font-weight:600}.key2 svg{width:34px;height:34px;flex:none}
+.start{justify-items:center;text-align:center;align-content:center!important;gap:20px}.start .go{justify-self:center!important;position:static!important;min-width:220px;font-size:1.2rem;min-height:60px}.start img{display:block!important;width:96px!important}
+.more{margin-top:20px}.more h3{margin-top:26px;font-size:1.2rem}
+.scene{position:relative}
+.zn{opacity:0;transition:opacity .3s}.zn.on{opacity:.75;animation:zone .7s 3 alternate ease-in-out}@keyframes zone{from{opacity:.25}to{opacity:.85}}
+.per .upper,.per .leg{transition:opacity .3s}.focus .per:not(.lit) .upper,.focus .per:not(.lit) .leg{opacity:.38}
+.per.lit .ring{opacity:1;fill:#ffd27a;stroke:#d9480f;animation:ring .7s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:50% 50%}@keyframes ring{to{transform:scale(1.28)}}
+#clk{transform-box:fill-box;transform-origin:50% 50%}#clk.on{animation:zoom .5s 4 alternate ease-in-out}@keyframes zoom{to{transform:scale(1.35)}}
+#say{position:absolute;max-width:min(300px,78%);width:max-content;background:#14252b;color:#fff;border:2px solid #ffd27a;border-radius:12px;padding:8px 12px;font-size:.95rem;line-height:1.32;font-weight:600;opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s;pointer-events:none;z-index:2}
+#say.on{opacity:1;transform:none}#say.good{border-color:#7fe0c4}#say.bad{border-color:#ff9f80}
+.pace{position:absolute;top:9%;font-style:normal;font-weight:800;font-size:.95rem;line-height:1.2;padding:3px 10px;border-radius:12px;transform:translateX(-50%);animation:pace 4.2s forwards;z-index:3;margin-left:3%;white-space:nowrap}.pace.good{background:#0b6b5e;color:#fff}.pace.bad{background:#a63a12;color:#fff}
+@keyframes pace{0%{opacity:0;top:16%}8%{opacity:1;top:9%}88%{opacity:1}to{opacity:0}}
+.spark{position:fixed;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#ffd27a;box-shadow:0 0 0 4px #d9480f,0 0 26px 10px #ffd27acc;z-index:9;pointer-events:none}
+.mine{background:#08202bcc;border-radius:14px;padding:12px 16px;text-align:left;max-width:360px;font-size:.95rem;line-height:1.4}.mine p{margin:4px 0 10px}.mine .ok{margin:0;font-weight:600;color:#7fe0c4}.next3{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.up{margin-bottom:18px;padding-left:9px}.stack{display:grid;gap:10px;margin-top:16px;justify-items:start}.stack .act{min-height:52px;text-align:left;font-size:1.05rem}
+.carry{width:100%;margin-top:14px;font-size:1rem}.carry th:first-child{font-weight:600}.carry td,.carry th+th{text-align:center;white-space:nowrap}.carry .y{color:#0b6b5e}.carry .n{color:#4a5d64}
+.plan .lead.small{font-size:.95rem}.plan #chg{margin-top:14px}.more .plan{margin-top:14px}.plan a:not(.btn){display:inline-block;padding:10px 0}
+/* report */
+.report{background:#fff;min-height:100dvh}
+.report .in{max-width:900px}
+.report .band{padding-top:36px}
+.report .lead{font-size:1.12rem;margin-top:12px;max-width:62ch}
+.report h2{margin-top:44px}
+.fin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.fin div{border-top:4px solid #d9480f;padding-top:10px}.fin div.ok{border-color:#0b8a7a}
+.fin dt{margin:0}.fin dd{color:#14252b;font-size:2.2rem;font-weight:800;line-height:1.1}.fin dd.aim{color:#4a5d64;font-size:.83em;font-weight:400;line-height:1.4}
+.cw{position:relative;margin-top:14px}.cw svg{width:100%;height:auto;display:block;overflow:visible}
+.cw text{font:14px Figtree,system-ui,sans-serif;fill:#4a5d64}.cw .lab{font-weight:600;fill:#14252b}
+.tip{position:absolute;top:0;background:#14252b;color:#fff;border-radius:8px;padding:8px 11px;font-size:.87rem;line-height:1.4;pointer-events:none;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px;font-size:.95rem}.key i{display:inline-block;width:24px;border-top:3px solid #0b8a7a;vertical-align:middle;margin-right:8px}.key .k2{border-top:3px dashed #d9480f}
+table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6px 14px 6px 0;border-bottom:1px solid #dfe7e8}th:first-child{text-align:left}
+.cause{display:grid;grid-template-columns:60px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid #cfdadb}
+.cause time{font-weight:800;color:#0b5a62;font-variant-numeric:tabular-nums;padding-top:2px}
+.cause h3{font-size:1.2rem}.cause p{margin-top:6px}
+.cmp{display:flex;flex-wrap:wrap;gap:4px 26px;background:#eaf3f1;border-radius:10px;padding:11px 15px;margin-top:12px;font-size:.96rem}
+.cmp b{font-variant-numeric:tabular-nums}
+.cause .act{margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.acts .btn{border:0}.btn.alt{background:#fff;color:#0b4a50;box-shadow:inset 0 0 0 1.5px #0b4a50}.btn.alt:hover{background:#eaf3f1}
+.plan{background:#eaf3f1;border-radius:16px;padding:clamp(20px,4vw,36px);margin-top:48px}.plan h2{margin:0}.plan .opts{margin-top:18px}.plan h3{margin-top:26px}
+.fields{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px 16px;margin-top:22px;align-items:start}.fields label{font-weight:800;padding-top:11px}
+.plan textarea,.plan input{font:inherit;width:100%;border:1.5px solid #6d8a8f;border-radius:10px;padding:10px 13px;background:#fff;color:#14252b;min-height:48px;field-sizing:content}
+.chk{list-style:none;padding:0;margin-top:8px}.chk li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:9px 0;border-top:1px solid #c3d5d3}
+#p-msg{margin-top:12px;font-weight:600}#p-out{margin-top:10px}
+.fine{color:#4a5d64;font-size:.92rem;margin-top:36px}
+@media(max-width:899px){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:0 0 8px;height:100dvh;min-height:600px;align-items:stretch}
+  .floor{align-self:start}.scene{border-radius:0;max-width:640px;margin:0 auto}
+  .topline{padding:0 14px;margin:0}.topline h1{font-size:1.1rem}.topline a{font-size:.9rem}
+  .gauges{margin:6px 12px 0;gap:10px}.gauges div{padding-top:3px}.gauges dt{font-size:.82rem}.gauges dd{color:#fff;font-size:1.25rem}.gauges dd.aim{display:none}
+  .feed{display:none}
+  .chg{left:3.1rem;top:1.45rem;font-size:.95rem}.pop .mk{--z:1.7;transform:scale(1.7)}.heap .in2{--z:1.5;transform:scale(1.5)}.key2+p{display:none}.key2 svg{width:28px;height:28px}.app small{font-size:.76rem}.start{gap:9px;font-size:.96rem}.start small{font-size:.85rem}.start li{margin:0}
+  #say{font-size:.84rem;padding:6px 10px}.pace{font-size:.8rem;padding:2px 8px}
+  .start{padding:10px 14px!important;gap:11px!important}.start img{width:62px!important}.start h2{font-size:1.4rem!important}.start .go{min-height:52px}
+  .per .nm{font-size:21px}.zl{font-size:24px}.per[data-who=Ana] .nm{transform:translateX(-12px)}
+  .notif:nth-child(n+2){display:none}.homescr .apps{gap:8px 6px}.app{gap:3px}
+  .notif span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hold{align-self:stretch;min-height:0;padding:0 8px;width:100%;max-width:640px;margin:0 auto}
+  .tablet{padding:8px;border-radius:26px;height:100%}.glass{height:100%;min-height:0;border-radius:19px}
+  .ico{width:60px;height:60px;border-radius:17px}.ico svg{width:35px;height:35px}.ico img{height:46px!important}
+  .homescr{padding:14px 12px;gap:14px}.start{align-content:start;padding:18px}.start img{display:none}.start .go{position:sticky;bottom:14px;justify-self:stretch;box-shadow:0 6px 20px #0008}.start h2{font-size:1.6rem}
+  .fin dd{color:#14252b;font-size:1.8rem}.cause{grid-template-columns:1fr;gap:4px}.fields{grid-template-columns:1fr;gap:4px}.fields label{padding-top:8px}.chk li{grid-template-columns:1fr;justify-items:start;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the virtual team */
+.scene{background:#d5e8e6}
+.scene .zl,.scene .cnt{fill:#14252b;font-family:Figtree,sans-serif}.lane{cursor:pointer}.lane .lb{transition:fill .3s}.lane.big .lb{fill:#ffe2cf}.scene .lane.big .cnt{fill:#a63a12}
+.per .nm,.per .ct{fill:#fff;stroke:none;font-family:Figtree,sans-serif}
+.per .frame{stroke:var(--ch,#0b7a75);transition:stroke .3s}.per.call .frame{stroke:#ffd27a}.per.gone .frame{stroke:#9fb0b5}.per:hover .frame{stroke:#14252b}
+.focus .per:not(.lit){opacity:.42}.per{transition:opacity .3s}.per.lit .frame{stroke:#ffb400;stroke-width:9}
+.per .hs{opacity:0}.per.phone .hs{opacity:1}
+.per .body{transition:transform .7s,opacity .5s;animation:breathe 2.6s infinite alternate ease-in-out}.per.gone .body{transform:translateY(120px);opacity:0;animation:none}
+.per.busy .hand{animation:type .28s infinite alternate ease-in-out}.per.busy .h2{animation-delay:.14s}.per.slow .hand{animation-duration:1.1s}
+@keyframes type{to{transform:translateY(-6px)}}
+.per.gone .chip{opacity:.35}
+#link{animation:belt 1s linear infinite}
+@keyframes pace{0%{opacity:0;top:27%}8%{opacity:1;top:22%}88%{opacity:1}to{opacity:0}}.pace{margin-left:0;top:22%}
+.tag3{color:#5b3f87!important;font-weight:600}
+@media(max-width:899px){.scene .zl{font-size:23px}.scene .cnt{font-size:20px}.per .nm{font-size:25px}.per .ct{display:none}.pop .mk{--z:1.35;transform:scale(1.35)}}
+.start h2{text-wrap:balance}.job .paper b{display:inline;margin:0}.more .cause h3{margin-top:0}
+@media(max-width:899px){.wd{display:none}.wl{text-transform:capitalize}}
+.tagp{color:#cfe6e4;display:block;font-size:1.05rem;font-weight:400;line-height:1.4}
+@media(max-width:899px){.tagp{font-size:.85rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tab">Skip to the tablet</a>
+<div id="stage" class="stage" role="main">
+  <section class="floor" aria-label="The team, each at home">
+    <div class="topline"><a href="index.html">Nicole Reid, Ph.D.</a><h1>Run the Day <span class="tagp">Virtual support team</span></h1></div>
+    <div class="scene" id="scene"></div>
+    <dl class="gauges">
+      <div><dt><span class="wd">Customers </span><span class="wl">waiting</span></dt><dd id="g-left">15</dd><dd class="aim" id="goal">Goal: 30 or fewer at 4:00</dd></div>
+      <div><dt>Team trust</dt><dd id="g-trust">50</dd><dd class="aim">Goal: 60 or more</dd></div>
+      <div><dt>Worn out</dt><dd id="g-worn">0</dd><dd class="aim">Goal: nobody</dd></div>
+    </dl>
+    <div class="feed"><h2>Around the team</h2><ol id="feed"></ol></div>
+  </section>
+  <section class="hold" aria-label="Your tablet">
+    <div class="tablet" id="tab" tabindex="-1">
+      <div class="glass">
+        <div class="sbar"><b id="clock">8:00 AM</b><span id="speed"></span><span class="ctl"><button id="pause" type="button">Pause</button></span></div>
+        <div class="day" id="day" aria-hidden="true"><span>8 AM</span><div class="track"><i id="gone"></i><u id="hd"></u><u id="sl"></u><u id="mt" style="left:62.500%"></u><svg id="sunny" viewBox="-14 -14 28 28"><path d="M0 -13V13M-13 0H13M-9 -9L9 9M9 -9L-9 9" stroke="#ffd27a" stroke-width="2.500" stroke-linecap="round"/><circle r="7.500" fill="#ffd27a" stroke="#08202b" stroke-width="2"/></svg></div><span>4 PM</span></div>
+        <div class="view" id="view"></div>
+        <div class="toast" id="toast" role="status"></div>
+        <div class="nav"><button id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><p id="next" role="status"></p><button id="home" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4Z" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>Home</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+<main id="report" class="report" hidden></main>
+<script>
+(()=>{
+  'use strict';
+  /* ---------- the day ----------
+     Same rules and tablet as Run the Day, with a team that works from home and answers phone calls, chats and emails.
+     Four behaviors: explain a change early (and in writing for people in other time zones), have a person check AI,
+     connect people who can teach each other, and check in with someone who has gone quiet. */
+  const D={goal:30,start:0,end:480,q:{phone:4,chat:5,email:6},trust:50,rush:[180,360],arrive:{phone:[.31,.6],chat:[.45,.92],email:[.36,.52]},
+    ask:{m:4,from:'Diego',t:'People keep asking me if Nova is here to take our jobs. Are you going to say something?'},
+    huddle:{m:60,old:'Yesterday\'s numbers',topic:'What\'s changing with Nova',will:'what is changing with Nova',said:'On the video huddle, you share what is changing with Nova and what you don\'t know yet. People start asking questions.'},
+    late:{m:120,who:['Mei','Ben']},
+    guess:{m:135,t:'Nobody has explained Nova yet, so people are guessing in private chats.',h:'Nobody heard about Nova from you',p:'Diego asked at 8:04, and the 9:00 huddle was a chance to answer everyone. On a virtual team, the guessing happens in private chats where you can\'t hear it.'},
+    learn:{m:80,who:'Sam',area:'chat',best:'Leah',t:'My chats take twice as long as everyone else\'s. How do Leah and Diego keep up with three at once?',pitch:'This is a chance to get every customer a faster answer. Want to share your screen and show Sam how you do it?',listen:'OK, I\'ll keep trying. I just can\'t see how Leah does it from here.',thanks:330,won:'I just handled three chats at once and nobody waited. @\'s way works!',
+      stuck:'Sam struggled alone',p:'Leah and Diego knew how to handle three chats at once, and Sam told you so at 9:20. Working from home, Sam couldn\'t look over and watch.'},
+    quiet:{m:95,who:'Rosa',bad:250,say:'"I\'ve been stuck on the new return rule since yesterday. I didn\'t want to bother anyone." You clear it up together.'},
+    news:[['sale',170,'Lena, online store','The sale email goes out at 11. Expect a lot more questions until 2.','Good luck today.']],
+    warn:{m:225,from:'Tariq',trust:45,t:'A customer says our Ohio warehouse lost power. I checked, and it\'s true.',call:'Nothing ships from Ohio today. If Nova is writing the emails, someone needs to tell it.',ok:'OK. I hope customers hear about it.'},
+    traps:{chat:{m:262,add:['phone',18],slow:90,note:'18 customers asked Nova for a person and never got one. Now they\'re calling.',from:'Grace',t:'I have people calling who are already upset. They asked Nova for a person and it kept asking for their order number.',h:'Customers couldn\'t reach a person',p:'Nova had no way to hand a chat to your team, and its work showed that. It asked 18 customers the same question again and again.'},
+      email:{m:285,add:['phone',16],slow:90,note:'Nova told 16 customers their order ships today. The warehouse has no power.',from:'Tariq',t:'Nova told 16 people their order ships today. Nothing is leaving Ohio.',h:'Nova made promises nobody checked',p:'Nova could see the normal shipping schedule but not the news from the warehouse. Tariq knew the power was out.'}},
+    unseen:'customers who wanted a person and the warehouse that lost power',
+    meeting:{m:300,name:'Status call',d:'Everyone reads out numbers they can already see.'},tired:372,free:[150,390],busy:['The big sale','Busy until 2:00','Sale'],
+    work:{sort:'<b>Contact 3310</b>, "My lamp came broken," sent to phone.<br><b>Contact 3311</b>, "Where is my order?" sent to email.<small>Checked against: the customer\'s first message.</small>',
+      chat:'Customer: "Can I talk to a person?"<br>Nova: "I can help! What is your <b>order number</b>?"<br>Customer: "A person, please."<br>Nova: "I can help! What is your <b>order number</b>?"<small class="eye">Handoff to a person: not connected.</small>',
+      email:'"Good news! Your bookcase ships <b>today</b>."<br>"Good news! Your lamps ship <b>today</b>."<small>Checked against: normal shipping schedule.</small><small class="eye">Warehouse news: not connected.</small>'}};
+  /* ---------- the simulation ----------
+     fresh() makes a new day, act() applies something the player did, tick() moves one minute.
+     The same log of actions always gives the same day, so the ending can rerun it with one thing changed. */
+  const LEN=480; // 8:00 to 4:00 Eastern, in minutes
+  const AREAS={phone:'Phone',chat:'Chat',email:'Email'};
+  const JOBS={sort:'Sort new contacts',chat:'Answer chats',email:'Answer emails'};
+  const MODES=['Off','A person checks','On its own'];
+  /* start channel, channels they know, city, hours from Eastern time */
+  const TEAM={Grace:['phone',['phone'],'Atlanta',0],Diego:['chat',['chat','email'],'Austin',-1],Leah:['chat',['chat','phone'],'Boston',0],Mei:['email',['email','chat'],'Seattle',-3],
+    Tariq:['phone',['phone','email'],'Detroit',0],Sam:['chat',[],'Chicago',-1],Rosa:['email',['email'],'Miami',0],Ben:['phone',['phone','chat'],'Portland',-3]};
+  const NAMES=Object.keys(TEAM);
+  const RATE={phone:.185,chat:.285,email:.235};
+  const LUNCH=[[210,['Grace','Diego','Rosa']],[240,['Tariq','Leah','Sam']],[365,['Mei','Ben']]];
+  const clockOf=m=>{const h=8+Math.floor(m/60),x=((m%60)+60)%60;return (h>12?h-12:h)+':'+String(x).padStart(2,'0')};
+
+  const fresh=()=>({m:D.start,q:{...D.q},served:{phone:0,chat:0,email:0},trust:D.trust,nova:{sort:0,chat:0,email:0},
+    people:Object.fromEntries(NAMES.map(n=>[n,{area:TEAM[n][0],energy:100,knows:new Set(TEAM[n][1]),off:D.late.who.includes(n)?D.late.m:0,why:D.late.who.includes(n)?'early':'',pair:null}])),
+    cal:{huddle:'numbers',notes:0,status:60,practice:[]},msgs:[],feed:[],hist:[],flags:{explained:0,trap:{},seen:{}},worn:new Set()});
+  const nudge=(s,d)=>{s.trust=Math.max(0,Math.min(100,s.trust+d))};
+  const note=(s,t,good,at)=>s.feed.push({m:s.m,t,good,at});
+  const WHERE={sort:'chat',chat:'chat',email:'email'};
+  const msg=(s,id,from,text)=>{if(s.flags['m-'+id])return;s.flags['m-'+id]=1;s.msgs.push({id,from,m:s.m,lines:[{me:false,t:text}],read:false,done:false})};
+  const back=(s,id,t)=>{const x=s.msgs.find(y=>y.id===id);if(x)x.lines.push({me:false,t})};
+  const known=s=>s.flags.explained;
+  const isQuiet=(s,n)=>n===D.quiet.who&&!s.flags.asked&&s.m>=D.quiet.m;
+  const lowest=s=>NAMES.reduce((a,b)=>s.people[b].energy<s.people[a].energy?b:a);
+  const here=(s,n)=>!(s.people[n].off>s.m);
+
+  const pairUp=(s,a,b)=>{const A=s.people[a],B=s.people[b];if(a===b||A.pair||B.pair||A.why==='early'&&!here(s,a)||B.why==='early'&&!here(s,b))return false;
+    let who=a,by=b,area=A.area;if(!(B.knows.has(area)&&!A.knows.has(area))){who=b;by=a;area=B.area;if(!(A.knows.has(area)&&!B.knows.has(area)))return false}
+    s.people[who].pair={with:by,area,learn:true,until:s.m+30};s.people[by].pair={with:who,area,learn:false,until:s.m+30};note(s,by+' shares a screen with '+who+'. Both go slower for half an hour.',undefined,who+','+by);return true};
+
+  const act=(s,a)=>{
+    if(a.k==='move'){const p=s.people[a.who];if(p.area===a.to)return;p.area=a.to;p.pair=null;note(s,a.who+' switches to '+AREAS[a.to].toLowerCase()+(p.knows.has(a.to)?'.':', and is still learning it.'),undefined,a.who)}
+    if(a.k==='break'){const p=s.people[a.who];if(p.off>s.m)return;p.off=s.m+15;p.why='break';if(p.energy<45)nudge(s,3);const x=s.msgs.find(y=>y.id==='tired'&&y.from===a.who);if(x&&!x.done){x.done=true;back(s,'tired','Thank you. I needed that.')}note(s,a.who+' steps away for a 15-minute break.',undefined,a.who)}
+    if(a.k==='checkin'){const p=s.people[a.who];if(p.off>s.m)return;p.off=s.m+5;p.why='call';if(a.who===D.quiet.who&&!s.flags.asked){s.flags.asked=1;nudge(s,6);note(s,a.who+': '+D.quiet.say,true,a.who)}else{if(!s.flags.seen[a.who])nudge(s,1);note(s,a.who+': "All good here. Thanks for asking."',undefined,a.who)}s.flags.seen[a.who]=1}
+    if(a.k==='pair'){pairUp(s,a.who,a.by)}
+    if(a.k==='nova'){const was=s.nova[a.job];s.nova[a.job]=a.mode;if(a.mode===was)return;if(a.mode===2&&!known(s)){nudge(s,-5);note(s,'People find out from their screens that Nova now works on its own. Trust drops.',false,'all')}else note(s,JOBS[a.job]+': '+['people do this without Nova.','Nova drafts and a person checks.','Nova now works on its own.'][a.mode],undefined,WHERE[a.job])}
+    if(a.k==='huddle'){s.cal.huddle=a.topic}
+    if(a.k==='notes'){s.cal.notes=a.on}
+    if(a.k==='status'){s.cal.status=a.len}
+    if(a.k==='practice'){if(!s.cal.practice.includes(a.at))s.cal.practice.push(a.at)}
+    if(a.k==='unpractice'){s.cal.practice=s.cal.practice.filter(x=>x!==a.at)}
+    if(a.k==='msg'){const x=s.msgs.find(y=>y.id===a.id);if(!x||x.done)return;const v=a.how,f=x.from;
+      x.lines.push({me:true,t:v==='like'?'OK 👍':v==='call'?'You call '+f+'.':'You pass this to '+a.to+(a.id==='jam'?': "'+D.learn.pitch+'"':'.')});x.read=true;
+      const end=(t,d,n,at)=>{x.done=true;if(t)x.lines.push({me:false,t});if(d)nudge(s,d);if(n)note(s,n,d>0,at||f)};
+      if(a.id==='jobs'){if(v==='call'){s.flags.explained=1;end('Thanks for calling. I\'ll tell the others what you said, and what you don\'t know yet.',8,'You tell '+f+' what you know and what you don\'t. '+f+' passes it on.')}else if(v==='like')end('Is that a yes?',-3,'An OK doesn\'t answer '+f+'\'s question.');else end(a.to+' doesn\'t know either.',-2,a.to+' now has the same worry.')}
+      else if(a.id==='late'){if(v==='call')end('That helps. I\'ll fill Ben in too.',5);else if(v==='fwd')end(a.to+' told me what they remember. Thanks.',2);else end('So I did miss something?',-2)}
+      else if(a.id==='jam'){if(v==='fwd'&&pairUp(s,D.learn.who,a.to))end('I\'d love to show '+f+'. Give us half an hour.',4);else if(v==='fwd')end('I can\'t teach that one right now.',0);else if(v==='call')end(D.learn.listen,1,'You listen to '+f+'. The problem is still there.');else end('',-1)}
+      else if(a.id==='quiet'){if(v==='call'){s.flags.asked=1;end('Thank you. That makes sense now.',4,'You and '+f+' go over the return rule together.')}else if(v==='fwd'){s.flags.asked=1;end(a.to+' walked me through it.',3)}else end('',-2)}
+      else if(a.id==='warn'){if(v==='call')end(D.warn.call,3);else if(v==='fwd')end('I\'ll keep it in mind.',0);else end(D.warn.ok,0)}
+      else if(a.id==='tired'){if(v==='fwd')end('Never mind. I\'ll keep going.',-3,f+' asks for a break and gets passed along.');else{act(s,{k:'break',who:f});x.done=true}}
+      else if(a.id==='trick'){const by=s.flags.teacher;if(v==='fwd'&&a.to===by){s.flags.praised=1;end(by+' just shared this with the whole team. Now Tariq wants to teach something too.',9,by+' hears that the help mattered, and more people offer to teach.',by)}else if(v==='call')end('I\'ll tell '+by+' you called.',4,f+' is glad you called.');else if(v==='like')end('',1);else end('That\'s great to hear.',2)}
+      else if(a.id.startsWith('trap')){if(v==='call')end('Thanks for calling. We\'ll sort it out together.',3);else end('',0)}
+      else{const w=D.news.find(q=>q[0]===a.id);end(w?w[4]:'',0)}
+    }
+  };
+
+  const capacity=s=>{const c={phone:0,chat:0,email:0},T=s.flags.trap;
+    NAMES.forEach(n=>{const p=s.people[n];if(p.off>s.m)return;let r=RATE[p.area]*(p.knows.has(p.area)?1:.45);if(p.pair)r*=.4;if(n===D.quiet.who&&!s.flags.asked)r*=.65;if(p.energy<20)r*=.5;else if(p.energy<40)r*=.75;c[p.area]+=r});
+    if(s.nova.sort)Object.keys(c).forEach(k=>c[k]*=s.nova.sort===2?1.1:1.08);
+    ['chat','email'].forEach(j=>{if(s.nova[j]===1)c[j]*=1.25;if(s.nova[j]===2)c[j]*=T[j]!=null&&s.m<T[j]+D.traps[j].slow?.6:1.45});
+    if(s.flags.practiced)c.chat*=1.08,c.email*=1.08;if(s.trust<40)Object.keys(c).forEach(k=>c[k]*=.92);return c};
+
+  const tick=s=>{const m=s.m,P=s.people,away=(who,len,why)=>who.forEach(n=>{if(P[n].why==='early'&&P[n].off>m)return;P[n].off=m+len;P[n].why=why});
+    if(m===D.ask.m)msg(s,'jobs',D.ask.from,D.ask.t);
+    if(m===D.huddle.m){away(NAMES,15,'huddle');if(s.cal.huddle==='nova'){s.flags.explained=1;s.flags.live=1;nudge(s,12);note(s,D.huddle.said,true,'all');const x=s.msgs.find(y=>y.id==='jobs');if(x&&!x.done){x.done=true;back(s,'jobs','That helped. Thank you for just saying it.')}}else note(s,'The video huddle covers '+D.huddle.old.toLowerCase()+'.',undefined,'all')}
+    if(m===D.late.m){const w=D.late.who.join(','),t=D.late.who.join(' and ')+' log on';if(!s.flags.live)note(s,t+' for the day.',undefined,w);else if(s.cal.notes){nudge(s,4);note(s,t+' and read your notes. They know what everyone else knows.',true,w)}else{s.flags.missed=1;nudge(s,-6);note(s,t+'. They missed the huddle, and nobody left them a note.',false,w);msg(s,'late','Mei','I just logged on and everyone is talking about Nova. Did I miss something?')}}
+    if(m===D.learn.m)msg(s,'jam',D.learn.who,D.learn.t);
+    if(m===D.guess.m&&!known(s)){nudge(s,-10);note(s,D.guess.t,false,'all')}
+    if(m===D.quiet.bad&&!s.flags.asked){s.flags.stuck=1;s.q.email+=14;nudge(s,-4);note(s,D.quiet.who+' had been guessing at the new return rule. 14 customers write back.',false,D.quiet.who);msg(s,'quiet',D.quiet.who,'I\'ve been guessing at the new return rule, and 14 customers wrote back to say I got it wrong. I should have asked.')}
+    D.news.forEach(([id,t,from,text])=>{if(m===t)msg(s,id,from,text)});
+    LUNCH.forEach(([t,w])=>{if(m===t)away(w,30,'lunch')});
+    if(m===D.warn.m){if(s.trust>=D.warn.trust)msg(s,'warn',D.warn.from,D.warn.t);else s.flags.unheard=1}
+    Object.entries(D.traps).forEach(([j,t])=>{if(m===t.m&&s.nova[j]===2){s.flags.trap[j]=m;s.q[t.add[0]]+=t.add[1];nudge(s,-5);note(s,t.note,false,t.add[0]);msg(s,'trap-'+j,t.from,t.t+(s.flags.unheard&&j==='email'?' I knew this morning.':''))}});
+    if(m===D.meeting.m&&s.cal.status){away(NAMES,s.cal.status,'meeting');if(s.cal.status>15)nudge(s,-3);note(s,'Everyone stops helping customers for the '+D.meeting.name.toLowerCase()+'.',s.cal.status>15?false:undefined,'all')}
+    if(s.cal.practice.includes(m)){away(NAMES,15,'practice');s.flags.practiced=1;nudge(s,4);note(s,'The team spends 15 minutes on video, trying Nova\'s drafts together.',true,'all')}
+    if(m===D.tired){const n=lowest(s);if(P[n].energy<50)msg(s,'tired',n,'Could I take ten minutes? It\'s been one customer after another since lunch.')}
+    if(m>=D.learn.thanks&&s.flags.teacher)msg(s,'trick',D.learn.who,D.learn.won.replace('@',s.flags.teacher));
+    const rush=m>=D.rush[0]&&m<D.rush[1],c=capacity(s);
+    Object.keys(AREAS).forEach(k=>{s.q[k]+=D.arrive[k][rush?1:0];const d=Math.min(s.q[k],c[k]);s.q[k]-=d;s.served[k]+=d});
+    NAMES.forEach(n=>{const p=P[n];if(p.off>m){if(p.why==='lunch'||p.why==='break')p.energy=Math.min(100,p.energy+(p.why==='lunch'?1.5:2.4))}else{const e=p.energy;p.energy=Math.max(0,e-(rush?.33:.26)*({phone:1.14,chat:1.04,email:.92})[p.area]*(p.knows.has(p.area)?1:1.2));if(e>=20&&p.energy<20){s.worn.add(n);nudge(s,-3);note(s,n+' is worn out and working at half speed.',false,n)}}
+      if(p.pair&&p.pair.until<=m){if(p.pair.learn){p.knows.add(p.pair.area);if(n===D.learn.who)s.flags.teacher=p.pair.with;nudge(s,3);note(s,n+' has it now. '+p.pair.with+' showed how.',true,n+','+p.pair.with)}p.pair=null}});
+    s.hist.push(Math.round(s.q.phone+s.q.chat+s.q.email));s.m++};
+  const run=log=>{const s=fresh();while(s.m<D.end){log.forEach(a=>{if(a.m===s.m)act(s,a)});tick(s)}return s};
+  const left=s=>Math.round(s.q.phone+s.q.chat+s.q.email);
+  /* ---------- drawing ---------- */
+  const $=q=>document.querySelector(q),esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LOOK={Grace:['','#8a5a3c','#1d1512','bun','#c9a03a'],Diego:['','#d39a72','#22161a','beard','#3f6f9f'],Leah:['','#f2c9a5','#b5651d','long','#2f8f83'],Mei:['','#efc79d','#17141a','bob','#d9774a'],Tariq:['','#b97f56','#1c1614','short','#7b5ea7'],Sam:['','#f5d2b8','#d9b15f','short','#4b8a5a'],Rosa:['','#c98d64','#3a2318','curly','#c65b7c'],Ben:['','#6b432c','#120d0b','fade','#5a7fc0'],'Lena, online store':['','#f5d2b8','#d9b15f','long','#c65b7c']};
+  const HAIR={
+    short:'<path d="M27 46C24 22 40 14 52 15C68 15 78 26 73 46C70 38 66 33 60 32C50 36 36 34 31 37Z"/>',
+    fade:'<path d="M29 42C28 22 40 17 50 17C60 17 72 22 71 42C68 34 64 30 50 30C36 30 32 34 29 42Z"/>',
+    bob:'<path d="M50 14C28 14 24 32 25 62L36 62L34 40C44 40 56 36 62 31C64 38 66 40 67 42L65 62L75 62C77 32 72 14 50 14Z"/>',
+    long:'<path d="M50 14C28 14 23 34 23 78L36 78L34 42C44 40 56 36 61 31C63 37 66 40 67 43L64 78L77 78C77 34 72 14 50 14Z"/>',
+    bun:'<circle cx="50" cy="11" r="10"/><path d="M29 44C26 24 38 17 50 17C62 17 74 24 71 44C68 34 60 29 50 29C40 29 32 34 29 44Z"/>',
+    curly:'<path d="M28 52C18 48 20 36 26 33C24 22 34 16 41 18C46 10 58 11 61 18C70 16 78 24 75 34C82 40 80 50 72 52C73 42 68 34 58 33C50 37 40 35 34 37C30 41 29 46 28 52Z"/>'};
+  HAIR.beard=HAIR.short;
+  const face=([,skin,hair,style,shirt])=>'<circle cx="50" cy="50" r="50" fill="#dcebee"/>'
+    +(style==='long'||style==='bob'?'<path d="M28 40H72V'+(style==='long'?80:62)+'H28Z" fill="'+hair+'"/>':'')
+    +'<path d="M12 100C14 80 32 76 50 76S86 80 88 100Z" fill="'+shirt+'"/><path d="M42 62H58V78C58 84 42 84 42 78Z" fill="'+skin+'"/><path d="M42 68C46 73 54 73 58 68V73C54 77 46 77 42 73Z" opacity=".16"/>'
+    +'<path d="M30 42C30 26 40 22 50 22S70 26 70 42C70 60 60 70 50 70S30 60 30 42Z" fill="'+skin+'"/>'
+    +(style==='beard'?'<path d="M30 46C30 64 40 73 50 73S70 64 70 46C68 54 62 56 50 56S32 54 30 46Z" fill="'+hair+'"/>':'')
+    +'<g fill="'+hair+'">'+HAIR[style]+'</g><g fill="#1b1b22"><circle cx="42" cy="47" r="2.6"/><circle cx="58" cy="47" r="2.6"/></g><path d="M43 58Q50 64 57 58" fill="none" stroke="'+(style==='beard'?'#fff':'#7a3528')+'" stroke-width="2.6" stroke-linecap="round"/>';
+  const pf=n=>'<svg class="pf" viewBox="0 0 100 100" aria-hidden="true">'+face(LOOK[n])+'</svg>';
+  const headOnly=n=>{const [,skin,hair,style]=LOOK[n];return (style==='long'||style==='bob'?'<path d="M28 40H72V'+(style==='long'?78:62)+'H28Z" fill="'+hair+'"/>':'')+'<path d="M42 62H58V80H42Z" fill="'+skin+'"/><path d="M30 42C30 26 40 22 50 22S70 26 70 42C70 60 60 70 50 70S30 60 30 42Z" fill="'+skin+'"/>'+(style==='beard'?'<path d="M30 46C30 64 40 73 50 73S70 64 70 46C68 54 62 56 50 56S32 54 30 46Z" fill="'+hair+'"/>':'')+'<g fill="'+hair+'">'+HAIR[style]+'</g><g fill="#1b1b22"><circle cx="42" cy="47" r="3"/><circle cx="58" cy="47" r="3"/></g><path class="mouth" d="M43 58Q50 64 57 58" fill="none" stroke="'+(style==='beard'?'#fff':'#7a3528')+'" stroke-width="3" stroke-linecap="round"/>'};
+  const CH={phone:['#b9472a','<path d="M-6 -7l3 -1 2 5-3 2c1 3 3 5 5 6l3 -3 4 2 -1 4c-1 2-3 2-5 1C-4 6-8 1-8 -4c0-2 1-3 2-3Z" fill="#fff"/>'],chat:['#0b7a75','<path d="M-8 -7H8V4H0L-5 8V4H-8Z" fill="#fff"/>'],email:['#4c5fb0','<path d="M-8 -6H8V6H-8Z" fill="#fff"/><path d="M-8 -6L0 1L8 -6" fill="none" stroke="#4c5fb0" stroke-width="2"/>']};
+  const G={msg:['#2c8c4c','<path d="M-8 -6H8V5H-1L-5 9V5H-8Z" fill="#fff"/>'],low:['#7b5ea7','<rect x="-9" y="-5" width="16" height="10" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 -2V2" stroke="#fff" stroke-width="2.5"/><rect x="-7" y="-3" width="4" height="6" fill="#ffd27a"/>'],learn:['#7b5ea7','<path d="M-4 -4Q-4 -8 0 -8T4 -4Q4 -1 0 1V3" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cy="7.5" r="1.8" fill="#fff"/>'],
+    quiet:['#7b5ea7','<g fill="#fff"><circle cx="-7" r="2.4"/><circle r="2.4"/><circle cx="7" r="2.4"/></g>'],
+    bulb:['#ffd27a','<path d="M-4 3C-10 -3 -6 -10 0 -10S10 -3 4 3Z" fill="#14252b"/><path d="M-3.5 6H3.5M-2 9H2" stroke="#14252b" stroke-width="2" stroke-linecap="round"/>'],cup:['#fff','<path d="M-7 -4H4V3Q4 7 0 7H-3Q-7 7 -7 3Z" fill="#8a5a2c"/><path d="M4 -2H7V3H4" fill="none" stroke="#8a5a2c" stroke-width="2"/><path d="M-4 -7V-9M0 -7V-9" stroke="#8a5a2c" stroke-width="1.5"/>'],talk:['#fff','<path d="M-9 -6H4V6H-9ZM5 -1L10 -5V5L5 1Z" fill="#14252b"/>'],moon:['#24435a','<path d="M3 -9A9 9 0 1 0 9 4A8 8 0 0 1 3 -9Z" fill="#ffd27a"/>']};
+  const dot=k=>'<circle r="14" fill="'+G[k][0]+'" stroke="#fff" stroke-width="2"/>'+G[k][1];
+  const dotIcon=k=>'<svg viewBox="-16 -16 32 32" aria-hidden="true">'+dot(k)+'</svg>';
+  /* Each person works in their own home. A tile is 182 by 166. */
+  const TW=182,TH=166,GRID=[['Grace','Diego','Leah','Mei'],['Tariq','Sam','Rosa','Ben']],POS={};
+  GRID.forEach((r,j)=>r.forEach((n,i)=>{POS[n]=[8+i*(TW+6),100+j*(TH+6)]}));
+  const LX={phone:8,chat:259,email:510};
+  const WALL={Grace:'#f3d9b1',Diego:'#c9dfe6',Leah:'#f0cfc4',Mei:'#d8d3ea',Tariq:'#d3e2c9',Sam:'#f5e3a8',Rosa:'#c6e3dc',Ben:'#ead2b8'};
+  const plant='<path d="M150 92C140 74 146 60 152 56C156 66 158 80 154 92ZM154 92C156 76 166 70 172 70C172 82 164 92 156 94ZM150 93C144 82 136 80 131 81C134 90 142 95 150 95Z" fill="#4b8a5a"/><path d="M140 92H166L162 114H144Z" fill="#c8693f"/>';
+  const shelf='<path d="M126 58H176M126 88H176" stroke="#8a6239" stroke-width="5"/><g><rect x="130" y="36" width="7" height="20" fill="#c65b7c"/><rect x="138" y="32" width="8" height="24" fill="#3f6f9f"/><rect x="147" y="38" width="6" height="18" fill="#d98a2b"/><rect x="156" y="41" width="14" height="15" rx="3" fill="#4b8a5a"/><rect x="132" y="68" width="18" height="17" rx="2" fill="#d9a566"/><rect x="156" y="63" width="6" height="22" fill="#7b5ea7"/><rect x="163" y="66" width="7" height="19" fill="#c65b3c"/></g>';
+  const art='<rect x="130" y="26" width="42" height="34" rx="2" fill="#fff" stroke="#8a6239" stroke-width="4"/><path d="M132 56L144 40L153 50L160 43L170 56Z" fill="#0b7a75"/><circle cx="163" cy="35" r="4" fill="#ffb03a"/>';
+  const lampy='<path d="M144 60H166L172 82H138Z" fill="#ffcf6b"/><path d="M155 82V120" stroke="#51616a" stroke-width="4"/>';
+  const cat='<g class="cat"><path d="M134 96C130 78 138 70 148 72L150 66L156 71L163 67L163 78C166 86 164 92 162 98Z" fill="#5b4a44"/><path d="M134 96C122 96 122 82 128 78" fill="none" stroke="#5b4a44" stroke-width="5" stroke-linecap="round"/><circle cx="153" cy="78" r="1.6" fill="#ffd27a"/><circle cx="160" cy="78" r="1.6" fill="#ffd27a"/></g><path d="M124 100H176" stroke="#8a6239" stroke-width="6"/>';
+  const DECOR={Grace:plant,Diego:shelf,Leah:cat+'<g transform="translate(0 -14)">'+art.replace(/height="34"/,'height="30"')+'</g>',Mei:lampy,Tariq:shelf,Sam:art+'<circle cx="152" cy="98" r="13" fill="#d9774a"/><path d="M139 98H165M152 85V111" stroke="#7a3a20" stroke-width="1.5"/>',Rosa:plant+'<g transform="translate(0 -14)">'+art+'</g>',Ben:'<path d="M144 116L150 72H158L164 116Z" fill="#a8642f"/><ellipse cx="154" cy="104" rx="18" ry="15" fill="#c8803f"/><circle cx="154" cy="100" r="5" fill="#3b2c1c"/><path d="M154 100V46" stroke="#3b2c1c" stroke-width="5"/><rect x="149" y="36" width="10" height="13" rx="2" fill="#3b2c1c"/>'};
+  const headset='<g class="hs"><path d="M28 48C26 8 74 8 72 48" fill="none" stroke="#24333c" stroke-width="5"/><rect x="23" y="40" width="9" height="17" rx="4" fill="#24333c"/><rect x="68" y="40" width="9" height="17" rx="4" fill="#24333c"/><path d="M28 56Q30 70 43 69" fill="none" stroke="#24333c" stroke-width="3"/></g>';
+  const person=n=>{const [,skin,,,shirt]=LOOK[n],[x,y]=POS[n],c=TEAM[n][2];return '<g class="per" data-who="'+n+'" role="button" tabindex="0" transform="translate('+x+' '+y+')" aria-label="'+n+'. Open in Team">'
+    +'<g clip-path="url(#tile)"><rect width="182" height="166" fill="'+WALL[n]+'"/><rect x="12" y="20" width="44" height="52" rx="3" class="sky"/><circle class="sunm" cx="44" cy="34" r="6"/><path d="M34 20V72M12 46H56" stroke="#fff" stroke-width="3"/><rect x="12" y="20" width="44" height="52" rx="3" fill="none" stroke="#fff" stroke-width="5"/>'+DECOR[n]
+    +'<path d="M62 128V84Q62 70 91 70T120 84V128Z" fill="#51616a"/>'
+    +'<g class="body"><path d="M48 132C48 104 66 97 91 97S134 104 134 132Z" fill="'+shirt+'"/><g transform="translate(46 11) scale(.9 1.08)">'+headOnly(n)+headset+'</g><g class="hand h1"><circle cx="70" cy="126" r="7" fill="'+skin+'"/></g><g class="hand h2"><circle cx="114" cy="126" r="7" fill="'+skin+'"/></g></g>'
+    +'<rect y="126" width="182" height="40" fill="#8f5f36"/><rect y="126" width="182" height="5" fill="#b98350"/><path d="M68 132L73 105Q74 102 77 102H107Q110 102 111 105L116 132Z" fill="#cfd8dc"/><circle cx="92" cy="117" r="3.500" fill="#8d9aa0"/>'
+    +'<rect class="night" width="182" height="166" fill="#0c2333" opacity="0"/>'
+    +'<text class="nm" x="10" y="153" font-size="17" font-weight="800">'+n+'</text><text class="ct" x="172" y="152" text-anchor="end" font-size="12.500" font-weight="600">'+c+'</text></g>'
+    +'<rect class="frame" x="1.500" y="1.500" width="179" height="163" rx="12" fill="none" stroke-width="5"/><g class="chip" transform="translate(20 88)"></g>'
+    +'<g class="pop" transform="translate(156 24)" opacity="0"><g class="mk"></g></g></g>'};
+  const caller=(x,y,i,c)=>'<g transform="translate('+x+' '+y+')"><path d="M-9 13C-9 3 9 3 9 13Z" fill="'+c+'"/><circle cy="-3" r="6.500" fill="'+['#e0a77e','#8a5a3c','#f2c9a5','#b97f56','#6b432c'][i%5]+'"/><path d="M-6.500 -3C-7 -12 7 -12 6.500 -3C3 -7 -3 -7 -6.500 -3Z" fill="'+['#3a2318','#17110f','#b5651d','#1c1614','#d9b15f'][(i*3)%5]+'"/></g>';
+  const scene=()=>'<svg viewBox="0 0 760 444" role="group" aria-label="Eight people working from home, and the customers waiting on phone, chat and email"><defs><clipPath id="tile"><rect width="182" height="166" rx="13"/></clipPath></defs><rect width="760" height="444" fill="#d5e8e6"/>'
+    +Object.keys(AREAS).map(a=>'<g class="lane" id="ln-'+a+'" data-heap="'+a+'" role="button" tabindex="0" aria-label="'+AREAS[a]+'. Open Team"><rect class="lb" x="'+LX[a]+'" y="8" width="242" height="84" rx="13" fill="#fff"/><path class="zn" id="zn-'+a+'" d="M'+LX[a]+' 8h242v84h-242Z" fill="#ffd27a"/><g transform="translate('+(LX[a]+22)+' 29)"><circle r="14" fill="'+CH[a][0]+'"/>'+CH[a][1]+'</g><text class="zl" x="'+(LX[a]+43)+'" y="35" font-size="18" font-weight="800">'+AREAS[a]+'</text><text class="cnt" x="'+(LX[a]+230)+'" y="35" text-anchor="end" font-size="17" font-weight="800"></text><g id="p-'+a+'"></g></g>').join('')
+    +'<g>'+NAMES.map(person).join('')+'</g><path id="link" fill="none" stroke="#ffd27a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13" opacity="0"/><g id="fly" pointer-events="none"></g>'
+    +['chat','email'].map(a=>'<g class="nv" id="nv-'+a+'" opacity="0"><image href="images/nova.svg" x="'+(LX[a]+196)+'" y="44" width="42" height="54"/></g>').join('')+'</svg>';
+  const heap=s=>{const a=Object.keys(AREAS).reduce((x,y)=>s.q[y]>s.q[x]?y:x);return s.q[a]>=20?a:null};
+  let shown={};
+  const at=Object.fromEntries(NAMES.map(n=>[n,[POS[n][0]+TW/2,POS[n][1]+TH/2]]));
+  const put=(id,h)=>{if(shown[id]!==h){shown[id]=h;$('#'+id).innerHTML=h}};
+  /* A customer leaves the line and goes to the person who is helping. */
+  const hop=(a,n)=>{if(calm||$('#fly').childElementCount>5)return;const e=document.createElementNS('http://www.w3.org/2000/svg','g'),x0=LX[a]+24,y0=70,[x1,y1]=[at[n][0],at[n][1]-10];e.innerHTML='<circle r="12" fill="'+CH[a][0]+'" stroke="#fff" stroke-width="2"/>'+CH[a][1];$('#fly').appendChild(e);
+    const g=e.animate([{transform:'translate('+x0+'px,'+y0+'px)',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{transform:'translate('+x1+'px,'+y1+'px) scale(.6)',opacity:0}],{duration:900,easing:'ease-in-out'});g.onfinish=()=>e.remove()};
+  let turn=0;
+  const skyOf=h=>h<5.8?['#1d3350','#f4eec6']:h<7.2?['#f2b28a','#ffe0a3']:['#9fd6ee','#ffd23f'];
+  const drawScene=fast=>{
+    const s=S;let link=null;
+    NAMES.forEach(n=>{const p=s.people[n],off=p.off>s.m,el=$('[data-who="'+n+'"]');
+      const gone=off&&['early','lunch','break'].includes(p.why),call=off&&!gone;
+      el.classList.toggle('gone',gone);el.classList.toggle('call',call);el.classList.toggle('busy',!off);el.classList.toggle('slow',p.energy<40||!p.knows.has(p.area)||(n===D.quiet.who&&!s.flags.asked));el.classList.toggle('phone',p.area==='phone'||call);
+      const mail=s.msgs.some(q=>q.from===n&&!q.read&&!q.done);
+      const mark=mail?'msg':off?(p.why==='early'?'moon':gone?'cup':'talk'):p.pair?'bulb':p.energy<40?'low':isQuiet(s,n)?'quiet':!p.knows.has(p.area)?'learn':'';
+      const pop=el.querySelector('.pop');if(el._mk!==mark){el._mk=mark;pop.setAttribute('opacity',mark?1:0);if(mark)pop.firstChild.innerHTML=dot(mark);pop.classList.toggle('call',['msg','low','quiet'].includes(mark));el.setAttribute('aria-label',n+'. '+(({msg:'Sent you a message. ',low:'Low energy. ',quiet:'Hasn\'t said anything today. ',learn:'Still learning this channel. '})[mark]||'')+'Open '+(mark==='msg'?'the message':'in Team'))}
+      if(el._ch!==p.area){el._ch=p.area;el.querySelector('.chip').innerHTML='<circle r="13" fill="'+CH[p.area][0]+'" stroke="#fff" stroke-width="2"/>'+CH[p.area][1];el.style.setProperty('--ch',CH[p.area][0])}
+      const h=8+TEAM[n][3]+Math.floor(s.m/30)/2,[a,b]=skyOf(h);if(el._sky!==a){el._sky=a;el.querySelector('.sky').setAttribute('fill',a);el.querySelector('.sunm').setAttribute('fill',b)}
+      el.querySelector('.night').setAttribute('opacity',p.why==='early'&&off?.55:gone?.22:0);
+      el.querySelector('.mouth').setAttribute('d',p.energy<20||s.trust<35||isQuiet(s,n)?'M43 62Q50 56 57 62':p.energy<40?'M43 60H57':'M43 58Q50 64 57 58');
+      if(p.pair&&p.pair.learn)link=[at[n],at[p.pair.with]]});
+    const L=$('#link');L.setAttribute('opacity',link?1:0);if(link)L.setAttribute('d','M'+link[0].join(' ')+'L'+link[1].join(' '));
+    const big=heap(s);
+    Object.keys(AREAS).forEach(a=>{const q=Math.round(s.q[a]),n=Math.min(a!=='phone'&&s.nova[a]?12:14,Math.ceil(q/2));let d='';for(let i=0;i<n;i++)d+=caller(LX[a]+22+i*15,72,i,CH[a][0]);put('p-'+a,d);const e=$('#ln-'+a);e.querySelector('.cnt').textContent=q+' waiting';e.classList.toggle('big',a===big);
+      const k=Math.floor(s.served[a]/2.5);if(shown['k'+a]!=null&&k>shown['k'+a]&&!fast){const w=NAMES.filter(n=>s.people[n].area===a&&here(s,n));if(w.length)hop(a,w[turn++%w.length])}shown['k'+a]=k});
+    ['chat','email'].forEach(a=>$('#nv-'+a).setAttribute('opacity',s.nova[a]?1:0));
+  };
+
+  /* ---------- the link between tablet and team ----------
+     A tap flies to the people it affects. They light up and say what happened, and each channel shows if it got faster or slower. */
+  let lit=null,litT=0,sayT=0;
+  const spot=w=>w==='clock'||w==='all'?[380,270]:AREAS[w]?[LX[w]+121,50]:at[w.split(',')[0]]||[380,270];
+  const target=w=>{const [x,y]=spot(w),q=$('#scene svg').getBoundingClientRect(),k=q.width/760;return [q.left+x*k,q.top+y*k]};
+  const looking=()=>view==='team'&&sub?sub:view==='messages'&&sub?S.msgs.find(q=>q.id===sub).from:null;
+  const light=()=>{const w=lit||looking(),g=$('#scene svg'),people=w&&w!=='all'&&!AREAS[w]&&w!=='clock'?w.split(',').filter(n=>NAMES.includes(n)):[];
+    g.classList.toggle('focus',people.length>0);NAMES.forEach(n=>$('[data-who="'+n+'"]').classList.toggle('lit',people.includes(n)||w==='all'));Object.keys(AREAS).forEach(a=>$('#zn-'+a).classList.toggle('on',w===a))};
+  const say=(t,w,good)=>{if(!w)return;lit=w;light();clearTimeout(litT);litT=setTimeout(()=>{lit=null;light()},4200);
+    const e=$('#say'),[x,y]=spot(w),W=$('#scene').clientWidth,H=$('#scene').clientHeight,k=W/760,who=NAMES.includes(w.split(',')[0]);e.textContent=t;e.className=good===true?'good':good===false?'bad':'';e.hidden=false;
+    const bw=Math.min(W-16,e.offsetWidth),h=e.offsetHeight,top=who?(y<260?(y+TH/2+4)*k:(y-TH/2-4)*k-h):AREAS[w]?(y+48)*k:y*k-h/2;
+    e.style.left=Math.max(8,Math.min(W-bw-8,x*k-bw/2))+'px';e.style.top=Math.max(6,Math.min(H-h-6,top))+'px';e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),4200)};
+  const speed=(a,z)=>{document.querySelectorAll('.pace').forEach(q=>q.remove());Object.keys(AREAS).forEach(k=>{const d=(z[k]-a[k])/Math.max(.05,a[k]);if(Math.abs(d)<.04)return;const e=document.createElement('i');e.className='pace '+(d>0?'good':'bad');e.textContent=(d>0?'\u25b2 Faster':'\u25bc Slower');e.style.left=(LX[k]+121)/7.6+'%';$('#scene').appendChild(e);setTimeout(()=>e.remove(),4200)})};
+  const fly=(from,w,done)=>{if(calm||!from)return done();const [x,y]=target(w),e=document.createElement('i');e.className='spark';document.body.appendChild(e);
+    const mx=(from[0]+x)/2,my=Math.min(from[1],y)-50,f=[0,.2,.4,.6,.8,1].map(t=>{const q=1-t;return {transform:'translate('+(q*q*from[0]+2*q*t*mx+t*t*x)+'px,'+(q*q*from[1]+2*q*t*my+t*t*y)+'px) scale('+(1+Math.sin(t*3.14)*.7)+')'}});
+    const go=e.animate(f,{duration:620,easing:'ease-in-out'});let ended=false;const end=()=>{if(ended)return;ended=true;e.remove();done()};go.onfinish=end;setTimeout(end,900)};
+
+  /* ---------- the tablet ---------- */
+  const I=d=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const APPS={messages:['Messages','#2c8c4c',I('<path d="M8 12h32v22H22l-8 7v-7H8Z"/>')],team:['Team','#7b5ea7',I('<circle cx="17" cy="18" r="6"/><circle cx="33" cy="20" r="5"/><path d="M6 38c0-8 5-11 11-11s11 3 11 11M31 29c6 0 11 2 11 9"/>')],nova:['Nova','#0d2436',''],calendar:['Calendar','#b8442a',I('<rect x="8" y="11" width="32" height="29" rx="4"/><path d="M8 20h32M17 6v9M31 6v9"/>')]};
+  let S=fresh(),log=[],view='start',sub=null,running=false,paused=false,seenFeed=0,sheet=null,rewound=false;
+  const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+  const KEY='run-the-day-virtual-1',save=()=>store(KEY,{log,m:S.m});
+  const rebuild=(lg,to)=>{const s=fresh();while(s.m<to){lg.forEach(a=>{if(a.m===s.m)act(s,a)});tick(s)}lg.forEach(a=>{if(a.m===s.m&&a.m===to)act(s,a)});return s};
+  const doit=(a,from)=>{if(!running||S.m>=D.end)return;a={m:S.m,...a};
+    const go=()=>{const pace=capacity(S),n=S.feed.length,q=a.k==='msg'&&S.msgs.find(y=>y.id===a.id);log.push(a);act(S,a);save();sync();
+      const f=S.feed.slice(n).at(-1),last=q&&q.lines.at(-1);
+      if(f)say(f.t,f.at||a.who||'all',f.good);else if(last&&!last.me)say('"'+last.t+'"',q.from);
+      else if(a.k==='huddle')say(a.topic==='nova'?'At '+clockOf(D.huddle.m)+', everyone will hear '+D.huddle.will+'.':'At '+clockOf(D.huddle.m)+', everyone will hear '+D.huddle.old.toLowerCase()+'.','clock');
+      else if(a.k==='notes')say(a.on?'Mei and Ben will find your notes when they log on.':'No notes for Mei and Ben.','Mei,Ben');
+      else if(a.k==='status')say(a.len?'At 1:00, everyone will stop helping customers for '+(a.len===60?'an hour.':'15 minutes.'):'At 1:00, everyone will keep helping customers.','clock');
+      else if(a.k==='practice'||a.k==='unpractice')say(a.k==='practice'?'At '+clockOf(a.at)+', everyone will practice together.':'Practice is off the calendar.','clock');
+      speed(pace,capacity(S))};
+    const w=a.k==='msg'?(a.to||S.msgs.find(y=>y.id===a.id).from):a.k==='nova'?WHERE[a.job]:a.who||'clock';flying=true;fly(from,w,()=>{flying=false;if(running)go()})};
+  let flying=false;
+  /* The time moves in five-minute steps, so it reads as the time of day and not as a timer. */
+  const dayTime=m=>clockOf(m)+(m<240?' AM':' PM');
+  const enBar=(n,big)=>'<span class="en'+(big?' enbig':'')+'" data-en="'+n+'"><i></i></span>';
+  const localOf=n=>{const h=8+TEAM[n][3]+S.m/60,H=Math.floor(h),M=Math.floor((S.m%60)/5)*5;return (H>12?H-12:H)+':'+String(M).padStart(2,'0')+(H<12?' AM':' PM')};
+  const doing=(s,n)=>{const p=s.people[n];return p.off>s.m?({break:'On a break',lunch:'At lunch',huddle:'On the video huddle',meeting:'On the status call',practice:'Practicing on video',call:'On a call with you',early:'Starts at 10:00'})[p.why]:p.pair?(p.pair.learn?'Learning from ':'Teaching ')+p.pair.with:isQuiet(s,n)?'No messages since yesterday':p.knows.has(p.area)?'Working':'Still learning this channel'};
+  const people=(list,k)=>'<div class="pick">'+list.map(n=>'<button type="button" data-k="'+k+n+'" data-do="'+k+'" data-n="'+n+'">'+pf(n)+n+'<small>'+([...S.people[n].knows].map(k=>AREAS[k]).join(', ')||'Learning')+'</small></button>').join('')+'</div>';
+
+  const V={
+    start:()=>{const mid=S.m>D.start&&S.m<D.end;return '<div class="start"><img src="images/nova.svg" alt=""><h2>Help every customer.<br>Look after a team<br>you can\'t see.</h2><button class="go" type="button" data-k="go" data-do="go">'+(mid?'Continue the day':'Start the day')+'</button><small>A few minutes. A made-up company.</small></div>'},
+    home:()=>{const un=S.msgs.filter(x=>!x.read);const last=S.msgs.filter(x=>!x.read).slice(-2).reverse();
+      return '<div class="homescr"><div class="apps">'+Object.entries(APPS).map(([k,[t,c,ic]])=>'<button class="app" type="button" data-k="app-'+k+'" data-do="open" data-n="'+k+'"'+(k==='messages'&&un.length?' aria-label="Messages, '+un.length+' new"':'')+'><span class="ico" style="background:'+c+'">'+(k==='nova'?'<img src="images/nova.svg" alt="" style="width:50px;height:58px;object-fit:contain">':ic)+(k==='messages'&&un.length?'<span class="badge">'+un.length+'</span>':'')+'<i class="tap" aria-hidden="true"><svg viewBox="0 0 32 40"><path d="M12 20V7a4 4 0 0 1 8 0v11l7 2c3 1 4 3 3 6l-2 9H13L4 25c-2-3 2-6 5-3Z" fill="#fff" stroke="#14252b" stroke-width="2" stroke-linejoin="round"/></svg></i></span><span>'+t+'</span><small data-st="'+k+'"></small></button>').join('')+'</div>'
+        +'<div class="notes">'+last.map(x=>'<button class="notif" type="button" data-k="n-'+x.id+'" data-do="read" data-n="'+x.id+'">'+pf(x.from)+'<b>'+x.from+'</b><span>'+esc(x.lines.at(-1).t)+'</span></button>').join('')+'</div></div>'},
+    messages:()=>{const x=sub&&S.msgs.find(y=>y.id===sub);
+      if(!x)return '<div class="appv"><h2>Messages</h2>'+(S.msgs.length?[...S.msgs].reverse().map(y=>'<button class="row" type="button" data-k="r-'+y.id+'" data-do="read" data-n="'+y.id+'">'+pf(y.from)+'<span><b>'+y.from+'</b><small>'+esc(y.lines.at(-1).t)+'</small></span>'+(y.read?'<small>'+clockOf(y.m)+'</small>':'<span class="new" title="New"></span>')+'</button>').join(''):'<p>No messages yet.</p>')+'</div>';
+      return '<div class="appv"><h2>'+x.from+'</h2>'+x.lines.map(l=>'<p class="bub'+(l.me?' me':'')+'">'+esc(l.t)+'</p>').join('')
+        +(x.done?'':sheet==='fwd'?'<h3>Pass to</h3>'+people(NAMES.filter(n=>n!==x.from),'fwd')+'<div class="bar3"><button class="act" type="button" data-k="nofwd" data-do="nofwd">Cancel</button></div>'
+          :'<div class="bar3"><button class="act" type="button" data-k="call" data-do="call">'+I('<path d="M12 8l7 1 2 9-5 4c2 5 5 8 10 10l4-5 9 2 1 7c-1 4-5 5-9 4C18 37 10 28 8 17c-1-4 0-8 4-9Z"/>')+'Call back</button><button class="act" type="button" data-k="fwdo" data-do="fwdo">'+I('<path d="M28 10l12 12-12 12M40 22H20C12 22 8 28 8 38"/>')+'Pass to a teammate</button><button class="act" type="button" data-k="like" data-do="like">'+I('<path d="M8 22h8v18H8ZM16 24l8-16c5 0 6 4 4 12h12l-3 18c0 2-2 3-4 3H16"/>')+'OK</button></div>')+'</div>'},
+    team:()=>{if(!sub)return '<div class="appv"><h2>Team</h2>'+Object.keys(AREAS).map(a=>{const w=NAMES.filter(n=>S.people[n].area===a);return '<div class="zone" data-hot="'+a+'"><h3>'+AREAS[a]+'<span data-q="'+a+'"></span></h3>'+(w.length?'<div class="pick">'+w.map(n=>'<button type="button" data-k="p-'+n+'" data-do="who" data-n="'+n+'">'+pf(n)+n+enBar(n)+(isQuiet(S,n)?'<small class="tag3">Quiet today</small>':S.people[n].off>S.m&&S.people[n].why==='early'?'<small>From 10:00</small>':S.people[n].knows.has(a)?'':'<small class="tag2">Learning</small>')+'</button>').join('')+'</div>':'<p>Nobody is here.</p>')+'</div>'}).join('')+'</div>';
+      const p=S.people[sub],off=p.off>S.m;
+      if(sheet==='pair'){const ok=NAMES.filter(n=>n!==sub&&!S.people[n].pair&&((S.people[n].knows.has(p.area)&&!p.knows.has(p.area))||(p.knows.has(S.people[n].area)&&!S.people[n].knows.has(S.people[n].area))));return '<div class="appv"><h2>Pair '+sub+' with</h2>'+(ok.length?''+people(ok,'pair'):'<p>Nobody to pair with right now.</p>')+'</div>'}
+      return '<div class="appv"><div class="who">'+pf(sub)+'<div><h2>'+sub+'</h2><p>'+doing(S,sub)+'</p><p>'+TEAM[sub][2]+', '+localOf(sub)+'</p></div></div><h3>Energy</h3>'+enBar(sub,1)+'<p>'+(p.knows.size?'Knows '+[...p.knows].map(k=>AREAS[k].toLowerCase()).join(' and ')+'.':'New here. Still learning '+AREAS[p.area].toLowerCase()+'.')+'</p><h3>Answers</h3><div class="seg">'+Object.keys(AREAS).map(a=>'<button type="button" data-k="mv-'+a+'" data-do="move" data-n="'+a+'" aria-pressed="'+(p.area===a)+'">'+AREAS[a]+'</button>').join('')+'</div><div class="bar3"><button class="act" type="button" data-k="chk" data-do="chk"'+(off?' disabled':'')+'>Check in</button><button class="act" type="button" data-k="brk" data-do="brk"'+(off?' disabled':'')+'>Give a break</button><button class="act" type="button" data-k="pairo" data-do="pairo"'+(p.pair||off?' disabled':'')+'>Pair with a teammate</button></div></div>'},
+    nova:()=>{const work=D.work;
+      return '<div class="appv"><div class="nvtop"><img src="images/nova.svg" alt=""><div><h2>Nova</h2><p>Your team\'s AI assistant</p></div></div>'+Object.keys(JOBS).map(j=>'<div class="job"><b id="j-'+j+'">'+JOBS[j]+'</b><div class="seg" role="group" aria-labelledby="j-'+j+'">'+MODES.map((t,i)=>'<button type="button" data-k="nv-'+j+i+'" data-do="nova" data-n="'+j+'" data-v="'+i+'" aria-pressed="'+(S.nova[j]===i)+'">'+t+'</button>').join('')+'</div><details data-d="'+j+'"'+(openD[j]?' open':'')+'><summary data-k="d-'+j+'">See its work'+(looked[j]?'':'<i class="newdot"></i>')+'</summary><div class="paper">'+work[j]+'</div></details></div>').join('')+'</div>'},
+    calendar:()=>{const c=S.cal,b=(k,n,v,t,on,off)=>'<button class="act" type="button" data-k="'+k+n+v+'" data-do="'+k+'" data-n="'+n+'" data-v="'+v+'" aria-pressed="'+on+'"'+(off?' disabled':'')+'>'+t+'</button>';
+      const E=[...(D.huddle?[[D.huddle.m,15,'Video huddle','',m=>b('hud','','numbers',D.huddle.old,c.huddle==='numbers',m)+b('hud','','nova',D.huddle.topic,c.huddle==='nova',m)]]:[]),
+        ...(D.free.length?[S.m<D.free[0]||c.practice.includes(D.free[0])?D.free[0]:D.free[1]].map(t=>[t,15,'Free time','',m=>b('prac',t,'',c.practice.includes(t)?'Team practice added':'Add team practice',c.practice.includes(t),m)]):[]),
+        [D.late.m,5,'Mei and Ben start work','It\'s 7:00 AM where they live. The huddle is already over.',m=>b('notes','',c.notes?0:1,c.notes?'Huddle notes shared':'Share the huddle notes',!!c.notes,m)],
+        [D.rush[0],D.rush[1]-D.rush[0],D.busy[0],D.busy[1],null],
+        ...(D.meeting?[[D.meeting.m,Math.max(c.status,15),D.meeting.name,D.meeting.d,m=>b('stat','',60,'1 hour',c.status===60,m)+b('stat','',15,'15 minutes',c.status===15,m)+b('stat','',0,'Cancel it',c.status===0,m)]]:[])].sort((x,y)=>x[0]-y[0]);
+      const nx=E.find(e=>e[0]>S.m&&e[2]!=='Free time');return '<div class="appv"><h2>Calendar</h2>'+E.map(([t,l,h,d,f])=>{const gone=S.m>=t;return '<div class="ev'+(S.m>=t+l?' past':gone?' now':nx&&nx[2]===h?' next':'')+'"><time>'+clockOf(t)+'</time><div><b>'+h+(nx&&nx[2]===h&&!gone?'<em>Next</em>':'')+'</b>'+(d?'<p>'+d+'</p>':'')+(f?'<div class="opts" role="group" aria-label="'+h+'">'+f(gone)+'</div>':'')+'</div></div>'}).join('')+'</div>'},
+  };
+  const openD={},looked={};let noticed={};let opened=false;
+  const status=s=>{const un=s.msgs.filter(x=>!x.read).length,low=NAMES.filter(n=>s.people[n].energy<40&&!(s.people[n].off>s.m)).sort((a,b)=>s.people[a].energy-s.people[b].energy),h=heap(s),on=Object.values(s.nova).filter(Boolean).length,qt=isQuiet(s,D.quiet.who)&&here(s,D.quiet.who);
+    const next=[...(D.huddle?[[D.huddle.m,'Huddle']]:[]),[D.rush[0],D.busy[2]],...(D.meeting&&s.cal.status?[[D.meeting.m,'Meeting']]:[]),...s.cal.practice.map(t=>[t,'Practice']),[D.end,'Ends']].sort((a,b)=>a[0]-b[0]).find(x=>x[0]>s.m)||[D.end,'Ends'],soon=(next[1]==='Huddle'||next[1]==='Meeting')&&next[0]-s.m<=40;
+    /* An app stops glowing once the player has looked at the reason. A new reason lights it again. */
+    const why={calendar:next[1],team:(qt?'quiet':'')+(low.length?'low'+Math.ceil(low.length/3):'')+(h&&s.q[h]>=35?'pile':'')};
+    return {t:{messages:un?un+' new':'',team:low.length?low[0]+(low.length>1?' +'+(low.length-1):'')+' tired':qt?D.quiet.who+' is quiet':h?AREAS[h]+': '+Math.round(s.q[h])+' waiting':'',nova:on?on+' of 3 on':'Off',calendar:next[1]+' '+clockOf(next[0])},
+      why,glow:un?'messages':soon&&noticed.calendar!==why.calendar?'calendar':why.team&&noticed.team!==why.team?'team':!on&&!looked.nova&&D.traps&&Object.keys(D.traps).length&&s.m>D.start+25?'nova':null,warn:{messages:un,team:low.length||qt||(h&&s.q[h]>=35),calendar:soon}}};
+  let sig='';
+  const live=()=>{ // numbers that move every minute, changed in place so focus and scrolling stay put
+    document.querySelectorAll('[data-en]').forEach(e=>{const v=S.people[e.dataset.en].energy;e.firstChild.style.width=v+'%';e.classList.toggle('low',v<40)});
+    document.querySelectorAll('[data-q]').forEach(e=>e.textContent=Math.round(S.q[e.dataset.q])+' waiting');
+    const top=Math.max(40,...Object.values(S.q));document.querySelectorAll('[data-bar]').forEach(e=>e.style.width=S.q[e.dataset.bar]/top*100+'%');document.querySelectorAll('[data-num]').forEach(e=>e.textContent=Math.round(S.q[e.dataset.num]));
+    if(view==='home'){const st=status(S);calling=!!st.glow;document.querySelectorAll('[data-st]').forEach(e=>{const k=e.dataset.st,b=e.parentNode;if(e.textContent!==st.t[k])e.textContent=st.t[k];b.classList.toggle('glow',st.glow===k);b.classList.toggle('warn',!!st.warn[k]);b.classList.toggle('first',!opened&&st.glow===k)})}
+    const hp=heap(S);document.querySelectorAll('[data-hot]').forEach(e=>e.classList.toggle('hot',e.dataset.hot===hp));
+    const sh=$('[data-ship]');if(sh)sh.textContent=Math.round(S.shipped)};
+  const draw=(opening,to)=>{const h=V[view]();if(h!==sig||opening){const v=$('#view'),k=document.activeElement&&v.contains(document.activeElement)?document.activeElement.dataset.k:null,y=v.scrollTop;sig=h;v.innerHTML=h;v.scrollTop=opening?0:y;if(opening&&view==='calendar'){const e=v.querySelector('.ev.now')||v.querySelector('.ev.next');if(e&&S.m>=60)v.scrollTop=e.offsetTop-14}
+      if(opening&&!calm){v.classList.remove('opening');void v.offsetWidth;v.classList.add('opening');setTimeout(()=>v.classList.remove('opening'),350)}
+      const f=to?v.querySelector('[data-k="'+to+'"]'):k&&v.querySelector('[data-k="'+k+'"]');if(f&&!f.disabled)f.focus({preventScroll:true});else if(k||to)$('#tab').focus({preventScroll:true})}
+    live()};
+  let tt;const toast=f=>{const t=$('#toast');t.textContent=f.t;t.className='toast on'+(f.good===true?' good':f.good===false?' bad':'');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200)};
+  const sync=(opening,to,quiet)=>{
+    const news=S.feed.length>seenFeed&&!quiet?S.feed.at(-1):null;seenFeed=S.feed.length;
+    const L=left(S),set=(id,v,ok)=>{const e=$(id);e.textContent=v;e.parentNode.className=ok==null?'':ok?'ok':'no'};
+    $('#goal').textContent='Goal: '+D.goal+' or fewer at '+clockOf(D.end);set('#g-left',L,L<=D.goal);set('#g-trust',S.trust,S.trust>=60);set('#g-worn',S.worn.size,!S.worn.size);
+    const F=S.feed.slice(-4).reverse().map(f=>'<li><b>'+clockOf(f.m)+'</b><span>'+esc(f.t)+'</span></li>').join('')||'<li><b>'+clockOf(D.start)+'</b><span>Six people are online. Mei and Ben start at 10:00. '+(running?'What they do next is up to you.':'The day is about to start.')+'</span></li>';if(shown.feed!==F){shown.feed=F;$('#feed').innerHTML=F}
+    const five=Math.floor(S.m/5)*5,pc=S.m/LEN*100+'%';$('#clock').textContent=dayTime(five);$('#gone').style.width=pc;$('#sunny').style.left=pc;[['#hd',D.huddle.m],['#sl',D.rush[0]],['#mt',S.cal.status&&D.meeting&&D.meeting.m]].forEach(([q,m])=>{$(q).hidden=!m;if(m)$(q).style.left=m/LEN*100+'%'});$('#speed').textContent=!running?'':paused?'Paused':S.m<210?'Morning':S.m<270?'Midday':'Afternoon';
+    $('#pause').textContent=paused?'Resume':'Pause';$('.ctl').hidden=!running||(view!=='home'&&!paused);$('#home').hidden=view==='home'||!running;
+    $('#stage').classList.toggle('stopped',paused||!running);
+    effects(quiet&&opening);draw(opening,to);drawScene(opening&&quiet);light();if(news)say(news.t,news.at||'all',news.good)};
+  let trail=[];
+  const goBack=()=>{if(!running){location.href='index.html#work';return}if(view==='home'){running=false;view='start';save();return sync(true)}if(sheet){sheet=null;return sync(true,view==='team'?'pairo':'fwdo')}const t=trail.pop()||['home',null];open(t[0],t[1],true)};
+  /* If nobody taps for two and a half seconds, say what can be done here and point at it. It names the controls, never the best choice. */
+  const nextStep=()=>{const q=k=>'[data-k="'+k+'"]';
+    if(view==='start')return ['',q('go')];
+    if(paused)return ['Tap Resume','#pause'];
+    if(view==='home'){const g=status(S).glow;return g?['Tap '+APPS[g][0],q('app-'+g)]:['All quiet. The day moves on.',null]}
+    if(view==='messages'){if(sheet)return ['Pick a person',null];const x=sub&&S.msgs.find(y=>y.id===sub);
+      if(x)return x.done?['Done. Tap Back','#back']:['Pick a reply','.bar3'];
+      const n=[...S.msgs].reverse().find(y=>!y.read);return n?['Open the message',q('r-'+n.id)]:['Tap Back','#back']}
+    if(view==='team'){if(sheet)return ['Pick a person',null];if(sub)return ['Change something, or tap Back','#back'];const l=NAMES.filter(n=>S.people[n].energy<40)[0];return ['Pick a person',l?q('p-'+l):null]}
+    return ['Change something, or tap Back','#back']};
+  let idle;const unpoint=()=>document.querySelectorAll('.point').forEach(e=>e.classList.remove('point'));
+  const showNext=()=>{if($('#stage').hidden)return;unpoint();const [t,sel]=nextStep(),n=$('#next');if(n.textContent!==t)n.textContent=t;n.classList.add('on');const e=sel&&$(sel);if(e)e.classList.add('point')};
+  const wait=()=>{clearInterval(idle);unpoint();$('#next').classList.remove('on');idle=setTimeout(()=>{showNext();idle=setInterval(showNext,900)},2500)};
+  addEventListener('pointerdown',wait);addEventListener('keydown',wait);
+  let last=null;const effects=quiet=>{const now={left:left(S),trust:S.trust,worn:S.worn.size};
+    if(last&&!quiet&&running)[['trust',1,1],['worn',1,-1]].forEach(([k,min,up])=>{const d=now[k]-last[k];if(Math.abs(d)<min)return;const e=document.createElement('i');e.className='chg '+(d*up>0?'good':'bad');e.textContent=(d>0?'\u25b2 ':'\u25bc ')+Math.abs(d);e.setAttribute('aria-hidden','true');const c=$('#g-'+k).parentNode;c.querySelectorAll('.chg').forEach(x=>x.remove());c.appendChild(e);setTimeout(()=>e.remove(),2600)});
+    last=now};
+  const open=(v,s,keep)=>{if(!keep){if(v==='home'||(v===view&&!s))trail=[];else trail.push([view,sub])}if(v!=='home')opened=true;if(v==='nova')looked.nova=1;if(v==='calendar'||v==='team')noticed[v]=status(S).why[v];view=v;sub=s||null;sheet=null;sync(true);$('#tab').focus({preventScroll:true})};
+  const read=id=>{const x=S.msgs.find(y=>y.id===id);if(x)x.read=true;open('messages',id)};
+  $('#view').addEventListener('toggle',e=>{const d=e.target.dataset.d;if(d){openD[d]=e.target.open;if(e.target.open){looked[d]=1;const q=e.target.querySelector('.newdot');if(q)q.remove()}sig=V[view]()}},true);
+  $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b||b.disabled||flying)return;const bx=b.getBoundingClientRect(),P=[bx.left+bx.width/2,bx.top+bx.height/2],n=b.dataset.n,v=b.dataset.v;
+    ({go:()=>{running=true;paused=false;view='home';sync(true);$('#tab').focus({preventScroll:true})},open:()=>open(n),read:()=>read(n),who:()=>open('team',n),
+      fwdo:()=>{sheet='fwd';sync(true,'fwd'+NAMES.find(q=>q!==S.msgs.find(y=>y.id===sub).from))},pairo:()=>{sheet='pair';sync(true);$('#tab').focus({preventScroll:true})},nofwd:()=>{sheet=null;sync(true,view==='team'?'pairo':'fwdo')},
+      call:()=>doit({k:'msg',id:sub,how:'call'},P),like:()=>doit({k:'msg',id:sub,how:'like'},P),fwd:()=>{sheet=null;doit({k:'msg',id:sub,how:'fwd',to:n},P)},
+      move:()=>doit({k:'move',who:sub,to:n},P),chk:()=>doit({k:'checkin',who:sub},P),notes:()=>doit({k:'notes',on:+v},P),brk:()=>doit({k:'break',who:sub},P),pair:()=>{sheet=null;doit({k:'pair',who:sub,by:n},P)},
+      nova:()=>doit({k:'nova',job:n,mode:+v},P),hud:()=>doit({k:'huddle',topic:v},P),stat:()=>doit({k:'status',len:+v},P),prac:()=>doit({k:S.cal.practice.includes(+n)?'unpractice':'practice',at:+n},P)})[b.dataset.do]()});
+  $('#home').addEventListener('click',()=>{if(running)open('home');wait()});$('#back').addEventListener('click',()=>{goBack();wait()});
+  $('#pause').addEventListener('click',()=>{paused=!paused;sync()});
+  const pickPerson=e=>{const p=e.target.closest&&e.target.closest('[data-who]');if(!running)return;
+    const h=e.target.closest&&e.target.closest('[data-heap]');if(h){e.preventDefault();return open('team')}
+    if(p){e.preventDefault();const x=S.msgs.filter(q=>q.from===p.dataset.who&&!q.read&&!q.done).at(-1);x?read(x.id):open('team',p.dataset.who)}};
+  $('#scene').addEventListener('click',pickPerson);$('#scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')pickPerson(e)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused){paused=true;sync()}});
+
+  let acc=0,prev=0,calling=false;
+  const step=()=>{const n=S.feed.length,pace=capacity(S);tick(S);if(S.feed.slice(n).some(f=>/has it now/.test(f.t)))speed(pace,capacity(S));if(S.m%5===0)save();if(S.m>=D.end)return finish();sync()};
+  const beat=t=>{const dt=Math.min(250,t-prev);prev=t;if(running&&!paused&&view==='home'){acc+=dt;if(acc>=(calling?430:150)){acc=0;step()}}requestAnimationFrame(beat)};
+
+  /* ---------- the end of the day: every comparison below is a rerun of the same day with one thing changed ---------- */
+  const findings=()=>{
+    const base=run(log),out=[];
+    const add=(key,m,h,p,alt,other,goBack)=>{const a=run(alt);const size=Math.abs(left(a)-left(base))/1.5+Math.abs(a.trust-base.trust)*1.6+Math.abs(a.worn.size-base.worn.size)*9;if(size>5)out.push({key,m,h,p,a,other,size,goBack:goBack??m})};
+    const has=f=>log.filter(f),not=f=>log.filter(a=>!f(a)),ins=(...x)=>[...log,...x],F=base.flags;
+    const told=a=>(a.k==='msg'&&a.id==='jobs'&&a.how==='call')||(a.k==='huddle'&&a.topic==='nova');
+    if(D.ask){if(F.explained)add('explain',(has(told)[0]||{m:0}).m,'You told people what was changing','People heard it from you, including what you don\'t know yet. They stopped guessing.',not(told),'If you hadn\'t');
+      else add('explain',D.guess.m,D.guess.h,D.guess.p,ins({m:D.start+3,k:'huddle',topic:'nova'}),'If the huddle had covered it',D.ask.m)}
+    const cn=a=>a.k==='checkin'&&a.who===D.quiet.who,Q=D.quiet;
+    if(F.asked&&!F.stuck)add('quiet',(has(cn)[0]||{m:Q.m}).m,'You checked in with '+Q.who,Q.who+' hadn\'t said anything since yesterday. One five-minute call cleared up a problem '+Q.who+' hadn\'t mentioned.',not(cn),'If you hadn\'t checked in');
+    else if(F.stuck)add('quiet',Q.m+1,Q.who+' went quiet and nobody asked','In an office you might have seen it. On a virtual team, being stuck looks the same as being busy. '+Q.who+' guessed at the new return rule and 14 customers wrote back.',ins({m:Q.m+1,k:'checkin',who:Q.who}),'If you had checked in');
+    const nt=a=>a.k==='notes';
+    if(F.live)F.missed?add('notes',D.huddle.m-1,'Mei and Ben missed the news','They live on the West Coast and start at 10:00. Everyone else heard you at 9:00.',ins({m:D.huddle.m-1,k:'notes',on:1}),'If you had shared notes'):add('notes',(has(nt).at(-1)||{m:0}).m,'You wrote it down for Mei and Ben','They start at 10:00, after the huddle. Your notes gave them the same answers as everyone else.',not(nt),'Without the notes');
+    const X=D.learn,jam=a=>X&&((a.k==='msg'&&a.id==='jam'&&a.how==='fwd')||(a.k==='pair'&&(a.who===X.who||a.by===X.who)));
+    if(X){if(F.teacher)add('connect',(has(jam)[0]||{m:X.m+1}).m,F.teacher+' showed '+X.who+' how',F.teacher+' got to lead and '+X.who+' learned a new skill. It cost two people half an hour, and chats moved faster for the rest of the day.',not(jam),'If you hadn\'t connected them');
+      else add('connect',X.m+1,X.stuck,X.p,ins({m:X.m+2,k:'pair',who:X.who,by:X.best}),'If '+X.best+' had shown '+X.who)}
+    const st=a=>a.k==='status',ln=base.cal.status,mt=D.meeting&&D.meeting.name.toLowerCase();
+    if(mt){if(ln<60)add('meeting',(has(st).at(-1)||{m:0}).m,ln?'You cut the '+mt+' to 15 minutes':'You canceled the '+mt,'You gave eight people time back at the busiest part of the day, though they also lost a break from customers.',not(st),'With the full hour');
+      else add('meeting',D.meeting.m,'Everyone sat in the '+mt,'It took eight people away from customers for an hour in the rush.',ins({m:D.meeting.m-1,k:'status',len:0}),'If you had canceled it',D.meeting.m-15)}
+    const at=(j,t)=>log.filter(a=>a.k==='nova'&&a.job===j&&a.m<=t).at(-1);
+    const nv=a=>a.k==='nova',on=has(a=>nv(a)&&a.mode===1),TR=Object.entries(D.traps),hit=TR.filter(([j])=>F.trap[j]!=null);
+    hit.forEach(([j,t])=>{const f=a=>nv(a)&&a.job===j&&a.mode===2,h=at(j,t.m),first=(h||{m:D.start+8}).m;add('check',first,t.h,t.p+(F.unheard&&t.block?' Trust was too low for anyone to tell you.':''),h?log.map(a=>f(a)?{...a,mode:1}:a):ins({m:D.start+8,k:'nova',job:j,mode:1}),'If a person had checked')});
+    if(on.length&&TR.length&&!hit.length)add('check',on[0].m,'Nova worked with a person checking','Nova did the first draft and your team caught what it couldn\'t see, such as '+D.unseen+'.',log.map(a=>nv(a)&&a.mode===1?{...a,mode:2}:a),'If Nova had worked on its own');
+    if(!has(nv).length)add('unused',30,'Nova sat unused','The team wrote every answer by hand all day.',ins({m:30,k:'nova',job:'sort',mode:1},{m:30,k:'nova',job:'chat',mode:1},{m:30,k:'nova',job:'email',mode:1}),'If Nova had drafted and a person had checked');
+    const mv=a=>a.k==='move',mm=has(mv);if(mm.length)add('move',mm[0].m,'You changed what '+[...new Set(mm.map(a=>a.who))].join(', ').replace(/, ([^,]*)$/,' and $1')+' answered','Switching people helps the channel they join and slows the one they leave. It matters where customers are waiting.',not(mv),'If nobody had switched');
+    const bk=a=>a.k==='break'||(a.k==='msg'&&a.id==='tired'&&a.how!=='fwd'),bb=has(bk);
+    if(bb.length)add('rest',bb[0].m,'You gave people breaks','A break takes someone away from customers for 15 minutes. People who are worn out work at half speed.',not(bk),'Without the breaks');
+    else if(base.worn.size)add('rest',D.end-1,[...base.worn].join(', ').replace(/, ([^,]*)$/,' and $1')+' wore out','The energy bars in the Team app dropped all afternoon. Nobody got an extra break.',ins(...[...base.worn].map((w,i)=>({m:D.end-180+i*12,k:'break',who:w}))),'With one break each',D.end-218>D.start?D.end-218:D.start+5);
+    const pr=a=>a.k==='msg'&&a.id==='trick'&&a.how==='fwd'&&a.to===F.teacher;
+    if(F.praised)add('thanks',has(pr)[0].m,'You passed the thanks along',F.teacher+' found out that the help mattered. That made more people want to teach.',not(pr),'If you had kept it to yourself');
+    else if(F['m-trick'])add('thanks',X.thanks+1,'The thanks stopped with you',X.who+' told you it worked. '+F.teacher+' never found out.',ins({m:D.end-1,k:'msg',id:'trick',how:'fwd',to:F.teacher}).filter(a=>!(a.k==='msg'&&a.id==='trick'&&a.how!=='fwd')),'If you had forwarded it to '+F.teacher);
+    const pc=a=>a.k==='practice';if(F.practiced)add('practice',Math.min(...base.cal.practice),'You made time to practice','Everyone stepped away for 15 minutes. Chats and emails moved faster after that.',not(pc),'Without the practice',has(pc)[0].m);
+    return {base,list:out.sort((a,b)=>b.size-a.size).slice(0,6)}};
+  const chart=(you,none)=>{const W=860,H=290,l=40,b=30,r=6,mx=Math.max(80,...you,...none),top=Math.ceil(mx/40)*40,x=i=>l+i/(LEN-1)*(W-l-r),y=v=>10+(H-b-10)*(1-v/top),line=a=>'M'+a.map((v,i)=>i%4&&i!==a.length-1?'':x(i).toFixed(1)+' '+y(v).toFixed(1)).filter(Boolean).join('L');
+    let g='';for(let v=0;v<=top;v+=top>160?80:40)g+='<path d="M'+l+' '+y(v)+'H'+(W-r)+'" stroke="#dfe7e8"/><text x="'+(l-8)+'" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>';
+    for(let h=0;h<=8;h+=2)g+='<text x="'+x(Math.min(LEN-1,h*60))+'" y="'+(H-6)+'" text-anchor="'+(h===8?'end':h?'middle':'start')+'">'+clockOf(h*60)+'</text>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Customers waiting through the day. Yours ended at '+you.at(-1)+'. An untouched day ends at '+none.at(-1)+'.">'+g+'<path d="'+line(none)+'" fill="none" stroke="#d9480f" stroke-width="2.500" stroke-dasharray="7 5"/><path d="'+line(you)+'" fill="none" stroke="#0b8a7a" stroke-width="3" stroke-linejoin="round"/><g id="hair" visibility="hidden"><path d="M0 10V'+(H-b)+'" stroke="#14252b"/><circle r="5" fill="#0b8a7a" stroke="#fff" stroke-width="2"/><circle r="5" fill="#d9480f" stroke="#fff" stroke-width="2"/></g></svg><div class="tip" id="tip" hidden></div>'};
+  const cause=(f,base)=>'<div class="cause"><time>'+clockOf(f.m)+'</time><div><h3>'+f.h+'</h3><p>'+f.p+'</p><div class="cmp">'+cmp(base,f)+'</div><button class="act" type="button" data-back="'+f.goBack+'">Try again from '+clockOf(f.goBack)+'</button></div></div>';
+  /* The end of the day. The player says what stood out before the game shows its answer, and nothing here is scored. */
+  const finish=()=>{running=false;save();const {base,list}=findings(),none=run([]),L=left(base),g=[L<=D.goal,base.trust>=60,!base.worn.size],k=g.filter(Boolean).length;
+    /* When a goal was missed, one of the three moments shown is always one that would have helped reach it. */
+    const helps=f=>(L>D.goal?Math.max(0,L-left(f.a))/1.5:0)+(base.trust<60?Math.max(0,f.a.trust-base.trust)*1.6:0)+Math.max(0,base.worn.size-f.a.worn.size)*9;
+    if(!list.slice(0,3).some(f=>helps(f)>5)){const b=[...list].sort((x,y)=>helps(y)-helps(x))[0];if(b&&helps(b)>5){list.splice(list.indexOf(b),1);list.splice(2,0,b)}}
+    const R=$('#report'),picks=list.slice(0,3).sort((a,b)=>a.m-b.m),main=list.slice(0,3),rest=list.filter(f=>!main.includes(f));$('#stage').hidden=true;R.hidden=false;
+    R.innerHTML='<div class="band"><div class="in"><button class="act up" type="button" id="up">'+I('<path d="M30 10L16 24l14 14"/>')+'Back</button><h1 tabindex="-1" id="rh">'+['The day got away from you','A hard day, with one thing to build on','A good day, with one thing to try again','Customers helped, team steady'][k]+'</h1>'
+      +'<dl class="fin">'+[['Customers waiting',L,'Goal: '+D.goal+' or fewer'],['Team trust',base.trust,'Goal: 60 or more'],['Worn out',base.worn.size,base.worn.size?[...base.worn].join(', ')+'. Goal: nobody':'']].map(([t,v,s],i)=>'<div class="'+(g[i]?'ok':'')+'"><dt>'+t+'</dt><dd>'+v+'</dd><dd class="aim">'+(g[i]?'Goal met':s)+'</dd></div>').join('')+'</dl>'
+      +(picks.length>1?'<section id="look"><h2>What stood out to you?</h2><div class="stack">'+picks.map(f=>'<button class="act" type="button" data-see="'+list.indexOf(f)+'">'+f.h+'</button>').join('')+'</div></section>':'')
+      +'<div id="after"'+(picks.length>1?' hidden':'')+'><h2>What made the difference</h2><p class="lead" id="seen"></p>'+(main.length?main.map(f=>cause(f,base)).join(''):'<p class="lead">No single decision changed the day much.</p>')
+      +'<details class="more"><summary>See more about your day</summary>'+rest.map(f=>cause(f,base)).join('')
+        +'<h3>Customers waiting, all day</h3><div class="key"><span><i></i>Your day</span><span><i class="k2"></i>If you had done nothing</span></div><div class="cw" id="cw">'+chart(base.hist,none.hist)+'</div><details><summary>See the numbers</summary><table><tr><th>Time</th><th>Your day</th><th>Untouched</th></tr>'+[60,120,180,240,300,360,420,479].map(m=>'<tr><th>'+(m===479?'4:00':clockOf(m))+'</th><td>'+base.hist[m]+'</td><td>'+none.hist[m]+'</td></tr>').join('')+'</table></details></details>'
+      +'</div><div class="acts"><button class="btn alt" type="button" id="again">Start the day over</button><a class="btn alt" href="index.html#work">Back to the portfolio</a></div>'
+      +'<p class="fine">Wrenfield Home, its people and its numbers are made up, and so are the rules that decide what happens. They don\'t predict a real workplace. Designed by Nicole Reid, Ph.D.</p></div></div>';
+    scrollTo(0,0);$('#rh').focus({preventScroll:true});
+    $('#up').addEventListener('click',()=>startDay());$('#again').addEventListener('click',()=>startDay());
+    R.querySelectorAll('[data-see]').forEach(b=>b.addEventListener('click',()=>{const f=list[+b.dataset.see];$('#look').hidden=true;$('#after').hidden=false;$('#seen').textContent=f===list[0]?'You picked the one that changed the most.':'You picked "'+f.h+'." It mattered, and "'+list[0].h+'" changed even more.';$('#after h2').tabIndex=-1;$('#after h2').focus()}));
+    R.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>goto(+b.dataset.back)));
+    const cw=$('#cw'),svg=cw.querySelector('svg'),hair=$('#hair'),tip=$('#tip');
+    svg.addEventListener('pointermove',e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(LEN-1,Math.round(((e.clientX-b.left)/b.width*860-40)/814*(LEN-1)))),X=40+i/(LEN-1)*814,top=Math.ceil(Math.max(80,...base.hist,...none.hist)/40)*40,y=v=>10+250*(1-v/top);hair.setAttribute('visibility','visible');hair.setAttribute('transform','translate('+X+' 0)');hair.children[1].setAttribute('cy',y(base.hist[i]));hair.children[2].setAttribute('cy',y(none.hist[i]));tip.hidden=false;tip.innerHTML='<b>'+clockOf(i)+'</b><br>Your day: '+base.hist[i]+'<br>Untouched: '+none.hist[i];const px=X/860*b.width;tip.style.left=(px>b.width/2?px-tip.offsetWidth-12:px+12)+'px'});
+    svg.addEventListener('pointerleave',()=>{hair.setAttribute('visibility','hidden');tip.hidden=true})};
+  /* Compare the result that changed the most, and the orders whenever they moved too. */
+  const cmp=(s,f)=>{const o=f.a,d=[[Math.abs(left(s)-left(o))/1.5,left(s)+' waiting',left(o)+' waiting'],[Math.abs(s.trust-o.trust)*1.6,'trust '+s.trust,'trust '+o.trust],[Math.abs(s.worn.size-o.worn.size)*9,(s.worn.size||'nobody')+' worn out',(o.worn.size||'nobody')+' worn out']],top=[...d].sort((x,y)=>y[0]-x[0])[0],show=top!==d[0]&&d[0][0]>3?[d[0],top]:[top];return '<span>Your day: <b>'+show.map(x=>x[1]).join(', ')+'</b></span><span>'+f.other+': <b>'+show.map(x=>x[2]).join(', ')+'</b></span>'};
+  const begin=v=>{$('#toast').classList.remove('on');$('#report').hidden=true;$('#stage').hidden=false;running=v!=='start';paused=false;view=v;sub=null;sheet=null;shown={};acc=0;last=null;trail=[];noticed={};opened=v==='home';wait();lit=null;flying=false;$('#scene').innerHTML=scene()+'<div id="say" role="status" hidden></div>';seenFeed=S.feed.length;sync(true,null,true);scrollTo(0,0);$('#tab').focus({preventScroll:true})};
+  const goto=m=>{log=log.filter(a=>a.m<m);S=rebuild(log,m);S.msgs.forEach(x=>{if(x.done)x.read=true});begin('home');paused=true;sync();toast({t:'It\'s '+dayTime(m)+' again. Everything before this happened the same way. Press Resume when you\'re ready.'})};
+
+  const startDay=()=>{log=[];S=fresh();Object.keys(looked).concat(Object.keys(openD)).forEach(k=>{delete looked[k];delete openD[k]});begin('start')};
+  const old=store(KEY);
+  if(old&&Array.isArray(old.log)&&old.m>D.start&&old.m<D.end){try{log=old.log;S=rebuild(log,old.m);begin('home');paused=true;sync();toast({t:'Welcome back. It\'s '+dayTime(S.m)+'. Press Resume when you\'re ready.'})}catch(e){startDay()}}else startDay();
+  requestAnimationFrame(t=>{prev=t;beat(t)});
+})();
+</script>
+</body>
+</html>
