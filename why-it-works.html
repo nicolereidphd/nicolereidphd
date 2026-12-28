@@ -84,12 +84,16 @@ td:nth-child(3){font-weight:600}
 .fold[open]{padding-bottom:24px}
 .strip{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
 .strip li{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
+.bar b a{color:#fff;text-decoration:none}
+nav a{text-underline-offset:5px;text-decoration-color:transparent}
+nav a:hover,nav a[aria-current]{text-decoration-color:var(--gold);text-decoration-thickness:3px}
+@media(max-width:760px){.bar{margin-bottom:24px}nav{gap:0;justify-content:space-between;width:100%;max-width:420px;font-size:.95rem}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="band top"><div class="in">
-  <div class="bar"><b>Nicole Reid, Ph.D.</b><nav aria-label="Site"><a href="index.html">Back to portfolio</a></nav></div>
+  <div class="bar"><b><a href="index.html">Nicole Reid, Ph.D.</a></b><nav aria-label="Main"><a href="work.html">Work</a><a href="ai-enablement.html">AI enablement</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav></div>
   <h1 style="max-width:18ch">Designing for what people do at work</h1>
   <p class="lead">A course can cover every objective and still leave the job unchanged. So I design around real decisions, clear explanations and a plan for using the skill back at work.</p>
 </div></header>
@@ -165,7 +169,7 @@ td:nth-child(3){font-weight:600}
   <p style="margin-top:24px"><a class="btn" href="index.html#work">Try the labs</a></p>
 </div></section>
 </main>
-<footer class="band top contact"><div class="in">
+<footer class="band top contact" id="contact"><div class="in">
   <h2>Contact</h2>
   <p>Email: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a></p>
   <p><a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>

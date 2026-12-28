@@ -4,371 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicole Reid portfolio</title>
-<meta name="claude:search" content="Portfolio of Nicole Reid, Ph.D., who works in AI enablement. Covers what Nicole does, an overview video, product stories, AI at home, two leadership games, two interactive labs about using AI at work, publications and contact links.">
-<meta name="description" content="Nicole Reid, Ph.D. works in AI enablement: finding where AI can make work simpler, building the tools and practice people need, and measuring whether it made a difference.">
+<meta name="claude:search" content="Home page of the portfolio of Nicole Reid, Ph.D., who works in AI enablement, leadership development and skill building. Links to games and labs to try, AI enablement method, research, background and contact.">
+<meta name="description" content="Nicole Reid, Ph.D. helps leaders grow their own skills while they build up their people, through AI enablement, leadership development and skill building.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nicole Reid, Ph.D. | AI enablement">
-<meta property="og:description" content="Giving people an AI tool is the easy part. Helping them make good decisions with it is the work I love.">
+<meta property="og:description" content="Nicole Reid, Ph.D. helps leaders grow their own skills while they build up their people, through AI enablement, leadership development and skill building.">
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/">
 <meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-tech-lab.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-:root{color-scheme:light;--teal:#0b4a50;--ink:#14252b;--soft:#4a5d64;--line:#cfdadb;--gold:#ffd27a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.in{max-width:1160px;margin:0 auto}
-h1,h2,h3,p,ul,dl,dd{margin:0}
-h1{font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.08;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;font-weight:800}
-h3{font-size:1.1rem;line-height:1.3}
-img{display:block;width:100%;height:auto}
-a{color:var(--teal);overflow-wrap:anywhere}
-:focus-visible{outline:3px solid #d9480f;outline-offset:3px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;padding:12px;z-index:2}
-.top{background:var(--teal);color:#fff}
-.top :focus-visible{outline-color:var(--gold)}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-bottom:clamp(28px,4vw,56px)}
-.bar b{font-size:1.1rem}
-nav{display:flex;flex-wrap:wrap;gap:0 22px}
-nav a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{margin-top:18px;font-size:1.15rem;max-width:50ch;color:#e3f0f0}
-.hero img{border-radius:10px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--teal);color:#fff}
-.btn:hover{background:#08363b}
-.top .btn{background:var(--gold);color:#14252b;margin-top:26px}
-.top .btn:hover{background:#ffe0a3}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(32px,4vw,56px)}
-.work.flip>a{order:2}
-.work img{border-radius:10px;border:1px solid var(--line)}
-.work p,.work ul{margin-top:12px}
-.work ul{padding-left:20px;margin-bottom:22px}
-.work li{margin:6px 0}
-.work h3{font-size:1.5rem;font-weight:800}
-.about{background:#eaf3f1}
-.study h3{font-size:1.25rem;font-weight:800}
-.study p{margin-top:8px}
-.study a{display:inline-block;padding:8px 0}
-.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:28px}
-@media(max-width:900px){.papers{grid-template-columns:minmax(0,1fr)}}
-.use{color:var(--soft)}
-.cols h3{font-size:1.4rem;font-weight:800}
-.cols ul{margin-top:12px;padding-left:20px}
-.cols li{margin:10px 0}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
-dt{font-weight:600;margin-top:16px}dt:first-child{margin-top:0}
-dd{color:var(--soft)}
-.contact a{color:#fff}
-.contact p{margin-top:12px}
-video{display:block;width:100%;height:auto;border-radius:10px;margin-top:24px}
-@media(max-width:760px){.hero,.work,.cols{grid-template-columns:minmax(0,1fr)}.work.flip>a{order:0}}
-.link{display:grid;gap:16px;margin:24px 0 8px}
-.link b{display:block}
-.track{display:grid;grid-template-columns:minmax(0,1fr) 3.5rem;align-items:center;gap:12px;font-weight:800;font-size:1.25rem}
-.track i{display:block;height:22px;border-radius:4px;background:linear-gradient(90deg,#d9480f var(--v),#dbe6e6 var(--v))}
-.note{color:var(--soft);max-width:72ch}
-.lead{font-size:1.1rem;max-width:68ch;margin-top:14px}
-.fold{margin-top:24px;border-top:1px solid #b9cfcc;border-bottom:1px solid #b9cfcc}
-.fold+.fold{margin-top:-1px}
-.fold summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--teal);min-height:44px}
-.fold summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.fold[open]{padding-bottom:24px}
-.strip{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
-.strip li{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
-.trip{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:start}
-.phone{background:#0d2436;border-radius:34px;padding:12px;margin:0}
-.phone>div{background:#fff;border-radius:24px;padding:20px 18px;color:#12262a}
-.phone b{display:block}
-.phone .day{font-size:1.25rem;font-weight:800}
-.phone ul{list-style:none;padding:0;margin:14px 0 0}
-.phone li{border-top:1px solid #cddcda;padding:12px 0}
-.phone small{display:block;font-size:.9rem;color:#3d5357;margin-top:2px}
-.phone .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700;background:#0b4a50;color:#fff;margin-bottom:6px}
-.phone .t2{background:#ffd27a;color:#12262a}.phone .t3{background:#dfe9e7;color:#12262a}
-.phone figcaption{color:#fff;font-size:.9rem;text-align:center;padding:12px 6px 6px}
-@media(max-width:900px){.trip{grid-template-columns:minmax(0,1fr);gap:32px}.phone{max-width:340px}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="band top"><div class="in">
-  <div class="bar"><b>Nicole Reid, Ph.D.</b>
-    <nav aria-label="Page sections"><a href="#me">About me</a><a href="#video">Video</a><a href="#focus">What I do</a><a href="#enablement">AI enablement</a><a href="#work">Work</a><a href="#research">Research</a><a href="#about">Background</a><a href="#contact">Contact</a></nav></div>
+  <div class="bar"><b>Nicole Reid, Ph.D.</b><nav aria-label="Main"><a href="work.html">Work</a><a href="ai-enablement.html">AI enablement</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav></div>
   <div class="hero">
     <div>
-      <h1>Giving people an AI tool is the easy part</h1>
-      <p>Helping them make good decisions with it is the work I love.</p>
-      <p>I work in AI enablement. I help leaders and teams figure out where AI can make their work simpler, build the tools and practice they need, and find out whether it made a difference.</p>
-      <a class="btn" href="ai-enablement.html">See how I do it</a>
+      <h1>I help leaders grow their own skills while they build up their people</h1>
+      <p>I work in AI enablement, leadership development and skill building. I find where AI can make work simpler, build the tools and practice people need, and check whether it made a difference.</p>
+      <div class="acts"><a class="btn" href="#work">Try my work</a><a class="btn alt" href="about.html">About me</a></div>
     </div>
-    <img src="images/ai-tech-lab.png" width="1000" height="460" alt="The AI Tech Lab scene: Nova, a friendly white robot coach, waves beside four glowing stations named Prompt, Verify, Learn and Workflow.">
-  </div>
-</div></header>
-
-<main>
-<section class="band" id="me"><div class="in">
-      <h2>About me</h2>
-      <p class="lead">I love exploring AI. I try different tools and different models, figure out how to get the most from each one, and start with a minimum viable product. Then I share what I learn to lift other people up.</p>
-      <p class="lead">I help leaders put AI to work, and I build tools and systems that make their work simpler. I've heard so many incredible stories about how that spark changed the way they manage their teams or think about AI.</p>
-      <p class="lead">I build bots at home too, including travel bots and cooking bots. When I'm not building, I'm playing flag football, volleyball or softball. I love sports in general.</p>
-</div></section>
-
-<section class="band" id="video" style="padding-top:0"><div class="in" style="max-width:960px">
-  <h2>Watch the overview</h2>
-  <p class="note" style="margin-top:8px">Under two minutes, with captions.</p>
-  <video id="overview" controls playsinline preload="none" width="1920" height="1080" poster="images/overview.jpg" aria-label="Portfolio overview video, with captions">
+    <div><video id="overview" controls playsinline preload="none" width="1920" height="1080" poster="images/overview.jpg" aria-label="Portfolio overview video, with captions">
     <source src="overview.mp4" type="video/mp4">
     <track kind="captions" src="overview.vtt" srclang="en" label="English" default>
   </video>
-</div></section>
+    <p class="cap">Watch the overview. Under two minutes, with captions.</p></div>
+  </div>
+</div></header>
 
-<section class="band about" id="focus"><div class="in">
+<main id="main">
+<section class="band" id="focus"><div class="in">
   <h2>What I do</h2>
-  <div class="cols">
-    <div>
-      <h3>Find where AI helps, and build it</h3>
-      <ul>
-        <li><b>Find the work AI can simplify</b> by mapping the steps with the people who do them.</li>
-        <li><b>Build apps, agents and skills</b> that take on repeated steps, with a person reviewing the result.</li>
-        <li><b>Write specs</b> that engineering teams build from, and support the product from testing to rollout.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Help people use it, and prove it worked</h3>
-      <ul>
-        <li><b>Help leaders and teams get started</b> with hands-on programs where they build their own prototypes.</li>
-        <li><b>Give people realistic practice</b> through simulations and paths that fit what they already know.</li>
-        <li><b>Measure the difference</b> with verified usage data and pilots compared with a similar group.</li>
-      </ul>
-    </div>
+  <div class="three">
+    <div><h3>AI enablement</h3><p>I find the work AI can simplify, build apps and agents that help, and support AI products from the spec to rollout.</p><a href="ai-enablement.html">See how I do it</a></div>
+    <div><h3>Leadership development</h3><p>I design leadership programs, help managers coach the skill their team needs most, and help leaders use AI in their own work.</p><a href="run-the-day.html">Play a leadership game</a></div>
+    <div><h3>Skill building</h3><p>I give people realistic practice and hands-on programs, then measure whether the work changed.</p><a href="why-it-works.html">See the evidence behind it</a></div>
   </div>
 </div></section>
 
-<section class="band" id="enablement"><div class="in">
-  <h2>AI enablement, from product spec to daily use</h2>
-  <article class="work" style="margin-top:28px">
-    <a href="ai-lab-village.html"><img src="images/ai-lab-village.png" width="1000" height="640" alt="Open the AI Lab Village. Screenshot of small robots grouped into zones, with one robot's steps shown."></a>
-    <div>
-      <p style="margin-top:0">I treat every AI agent, app and simulation as a product, and I support product managers and engineering teams across its lifecycle.</p>
-      <ul>
-        <li><b>Seven stages:</b> discover, define, design, build, pilot, measure and scale.</li>
-        <li><b>A gate at each stage:</b> an idea moves on only when the evidence supports it.</li>
-        <li><b>From spec to rollout:</b> I worked with engineering teams on the spec, testing, running and rollout of an AI agent.</li>
-        <li><b>Fourteen apps</b> built with AI, from idea intake to pilot tracking.</li>
-      </ul>
-      <p style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="ai-enablement.html">See how I do it</a><a class="btn" href="ai-lab-village.html">Explore the AI Lab Village</a></p>
-    </div>
-  </article>
-</div></section>
-
-<section class="band" id="stories" style="padding-top:0"><div class="in">
-  <h2>Product stories</h2>
-  <p class="lead">I start with a problem, build a small first version and let the results decide what comes next.</p>
-  <div class="cols">
-    <article class="study"><h3>Turning audit scores into coaching</h3><dl><dt>The problem</dt><dd>Teams kept missing the same few skills, and the audit results sat unused in spreadsheets.</dd><dt>The first version</dt><dd>An AI skill that reads the audit files and gives each manager one skill to coach. I built it with a quality team, and a person reviews every page.</dd><dt>How it proves itself</dt><dd>The next audit shows whether that skill's score moved.</dd></dl><p><a href="ai-enablement.html">See the case study</a></p></article>
-    <article class="study"><h3>Showing that an AI tool is worth using</h3><dl><dt>The problem</dt><dd>When people report their own AI use, the number comes out too high and cannot prove impact.</dd><dt>What I did</dt><dd>I partnered with engineering on a data pipeline that shows impact from real use, and I supported the people using the tool.</dd><dt>What went back to the product team</dt><dd>Success stories from the people using it.</dd></dl><p><a href="ai-enablement.html#prove">See the method</a></p></article>
+<section class="band about" id="work"><div class="in">
+  <h2>Try my work</h2>
+  <p class="lead">I built these games and labs to demonstrate my work.</p>
+  <div class="cards">
+    <a class="card" href="run-the-day.html"><img src="images/run-the-day.png" width="1000" height="640" alt="" loading="lazy"><div><small>Leadership game</small><b>Run the Day</b><span>Run one working day from a tablet and see what your choices cause.</span></div></a>
+    <a class="card" href="run-the-day-virtual.html"><img src="images/run-the-day-virtual.png" width="1000" height="640" alt="" loading="lazy"><div><small>Leadership game</small><b>Run the Day: Virtual support team</b><span>Lead eight people who work from home while customers line up.</span></div></a>
+    <a class="card" href="ai-proficiency-lab.html"><img src="images/ai-proficiency-lab.png" width="1000" height="640" alt="" loading="lazy"><div><small>AI lab</small><b>AI Proficiency Lab</b><span>Make five decisions about using AI before a Friday leadership meeting.</span></div></a>
+    <a class="card" href="ai-tech-lab.html"><img src="images/ai-tech-lab-question.png" width="1000" height="640" alt="" loading="lazy"><div><small>AI lab</small><b>AI Tech Lab</b><span>Visit four short stations with Nova, the robot lab coach.</span></div></a>
   </div>
 </div></section>
 
-<section class="band about" id="home-ai"><div class="in">
-  <h2>How I use AI at home</h2>
-  <p class="lead">I used Claude to help my parents plan a trip to Utah, and I made them an app and a widget. I worked the way I do on any AI product.</p>
-  <div class="trip">
-    <dl>
-      <dt>Discover</dt><dd>My parents needed a plan for a national parks road trip, laid out day by day.</dd>
-      <dt>Define</dt><dd>Each stop had to answer practical questions. How hard is the walk? Where are the restrooms? How do we get there?</dd>
-      <dt>Design</dt><dd>Every stop is marked must do, if time allows or skip if tired. A code opens directions on a phone, and each day prints on its own page.</dd>
-      <dt>Build</dt><dd>I built it with Claude. An edit mode makes it easy to add, move or remove stops.</dd>
-    </dl>
-    <figure class="phone"><div>
-      <span class="day">Day 2</span>
-      <small>Pack water and a hat.</small>
-      <ul><li><span class="tag ">Must do</span><b>Canyon overlook</b><small>Short, flat walk. Restrooms at the lot.</small></li><li><span class="tag t2">If time allows</span><b>River trail</b><small>Easy, one mile. Restrooms at the start.</small></li><li><span class="tag t3">Skip if tired</span><b>Sunset ridge</b><small>Steep steps. No restrooms.</small></li></ul>
-    </div><figcaption>Mockup with made-up stops</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="band" id="work"><div class="in">
-  <h2>Two games and two labs you can try</h2>
-  <p class="lead">I built these to demonstrate my work.</p>
-  <article class="work">
-    <a href="run-the-day.html"><img src="images/run-the-day.png" width="1000" height="640" alt="Open Run the Day. Screenshot of an animated order floor with eight people and a robot at work, next to a tablet with four apps."></a>
-    <div>
-      <h3>Run the Day</h3>
-      <p>You run one working day from a tablet while your team works in front of you. There are no quiz questions. A second day brings new problems and fewer hints, and you finish with one plan to use at work. Short challenges follow on days 3, 10 and 30.</p>
-      <ul>
-        <li>Four apps, and the day waits while you use one.</li>
-        <li>People on the floor react to what you do, and to what you leave alone.</li>
-        <li>At the end, the game replays your day with each decision changed, so you can see what it caused.</li>
-        <li>Go back to any of those moments and try it another way.</li>
-        <li>A one-page guide helps your manager support your plan at work.</li>
-      </ul>
-      <p class="use" style="margin-bottom:22px"><b>Design principles:</b> learning by doing, visible consequences, safe practice, reflection on evidence.</p>
-      <a class="btn" href="run-the-day.html">Play Run the Day</a>
-      <p><a href="run-the-day-guide.html">Read the manager guide</a></p>
-    </div>
-  </article>
-  <article class="work flip">
-    <a href="run-the-day-virtual.html"><img src="images/run-the-day-virtual.png" width="1000" height="640" alt="Open Run the Day: Virtual support team. Screenshot of eight people working from their own homes, with customers waiting by phone, chat and email, next to a tablet with four apps."></a>
-    <div>
-      <h3>Run the Day: Virtual support team</h3>
-      <p>The same tablet, with a team you can't see. You lead eight people who work from home while customers line up by phone, chat and email. This one is a single day.</p>
-      <ul>
-        <li>One teammate goes quiet, and you only find out why if you check in.</li>
-        <li>Two people start later on the West Coast, so they miss the morning news unless you share it.</li>
-        <li>The ending replays your day with each decision changed.</li>
-      </ul>
-      <p class="use" style="margin-bottom:22px"><b>Design principles:</b> learning by doing, visible consequences, safe practice, reflection on evidence.</p>
-      <a class="btn" href="run-the-day-virtual.html">Play the virtual team version</a>
-    </div>
-  </article>
-  <article class="work">
-    <a href="ai-proficiency-lab.html"><img src="images/ai-proficiency-lab.png" width="1000" height="640" alt="Open the AI Proficiency Lab. Screenshot of a dark lab console with five stations, a work scenario and live meters."></a>
-    <div>
-      <h3>AI Proficiency Lab</h3>
-      <p>You play an operations manager with a leadership meeting on Friday. Five decisions about using AI shape the week.</p>
-      <ul>
-        <li>The story and three meters react to every choice.</li>
-        <li>Your answers build a learning path that skips what you already do well.</li>
-        <li>Includes a job aid, a sample dashboard and a measurement plan.</li>
-      </ul>
-      <p class="use" style="margin-bottom:22px"><b>Design principles:</b> realistic decisions, visible consequences, personalized path, support on the job.</p>
-      <a class="btn" href="ai-proficiency-lab.html">Open the AI Proficiency Lab</a>
-    </div>
-  </article>
-  <article class="work flip">
-    <a href="ai-tech-lab.html"><img src="images/ai-tech-lab-question.png" width="1000" height="640" alt="Open the AI Tech Lab. Screenshot of a station question with three answers, feedback and a research note."></a>
-    <div>
-      <h3>AI Tech Lab</h3>
-      <p>Nova, the lab coach, walks you through four short stations: Prompt, Verify, Learn and Workflow. Each has one tip and one decision.</p>
-      <ul>
-        <li>Every answer ends with the published research behind it.</li>
-        <li>Partly right answers get their own feedback.</li>
-        <li>Nova can read the coaching aloud.</li>
-        <li>The summary gives you a next step to try at work.</li>
-      </ul>
-      <p class="use" style="margin-bottom:22px"><b>Design principles:</b> one skill at a time, detailed feedback, partial credit, evidence for every answer.</p>
-      <a class="btn" href="ai-tech-lab.html">Open the AI Tech Lab</a>
-    </div>
-  </article>
-</div></section>
-
-<section class="band about" id="why"><div class="in">
-  <h2>Why I design around practice</h2>
-  <div class="cols">
-    <div>
-  <div class="link" role="group" aria-label="Average change in behavior at work, where 0 is no change">
-    <div><b>With a plan for using it at work</b><div class="track"><i style="--v:44%" aria-hidden="true"></i><span>0.44</span></div></div>
-    <div><b>Without a plan</b><div class="track"><i style="--v:10%" aria-hidden="true"></i><span>0.10</span></div></div>
-  </div>
-  <p class="note">Average effect of workplace diversity programs on behavior at work, across 12 studies, 7 with a plan and 5 without. 0 means no change, 0.2 is usually called small and 0.5 medium. <a href="https://kops.uni-konstanz.de/server/api/core/bitstreams/f228f81a-9744-4378-ab56-4971706e1b22/content">Zirn and Wisshak, Journal of Workplace Learning, 2025</a></p>
-    </div>
-    <div>
-      <p>Finishing a course does not mean the job changes. In a study of about 19,500 health system employees, how recently someone took the yearly security course made no clear difference to whether they clicked a fake phishing link. <a href="https://people.cs.uchicago.edu/~grantho/papers/oakland2025_phishing-training.pdf">Ho and colleagues, 2025</a></p>
-      <p style="margin-top:14px">These labs are built around the decision itself. People make the call, see what follows, learn why and leave with something to try at work.</p>
-      <p style="margin-top:22px"><a class="btn" href="why-it-works.html">See the design principles and evidence</a></p>
-    </div>
-  </div>
-</div></section>
-
-<section class="band" id="research"><div class="in">
-  <h2>My published research</h2>
-  <p class="lead">My research looks at how people start, stay with and grow through online learning.</p>
-  <div class="papers">
-    <article class="study">
-      <h3>How online doctoral students are changed by their programs</h3>
-      <p>I interviewed online doctoral students at public institutions about the moments that changed them. Curriculum design, cohorts and faculty mentoring made room for reflection and for using new knowledge. Students came to see themselves as both scholars and practitioners.</p>
-      <p class="use">The Transformational Moments of Online Students in Doctoral Programs: A Lived Experience. Dissertation, Florida Atlantic University, 2025.</p>
-      <a href="https://digitalcommons.fau.edu/etd_general/220/">Read the dissertation record</a>
-    </article>
-    <article class="study">
-      <h3>A better first week for online courses</h3>
-      <p>Many barriers show up before the learning starts. This peer-reviewed article proposes a course lead-in: readiness checklists, a self-check, a course FAQ and a virtual coffee chat that prepare students early.</p>
-      <p class="use">The Online Course Lead-In: Reimagining the First Weeks of School. Alford, Vaughan and Salzman, Journal of Educators Online, 2022.</p>
-      <a href="https://eric.ed.gov/?id=EJ1347027">Read it on ERIC</a>
-    </article>
-    <article class="study">
-      <h3>Teaching sleep health online</h3>
-      <p>A five-module online course on sleep health for social work students, built with 25 collaborators from seven universities. Ninety students took part, and 96.7% said they were very satisfied with its structure and curriculum.</p>
-      <p class="use">Developing an Online Sleep Education Training: Lessons Learned and Future Directions. Groton, Spadola and Alford, conference abstract in Sleep, 2022.</p>
-      <a href="https://doi.org/10.1093/sleep/zsac079.370">Read the abstract</a>
-    </article>
-  </div>
-  <p class="note" style="margin-top:20px">The two 2022 publications appear under the name Nicole Alford.</p>
-</div></section>
-
-<section class="band" id="ai-research" style="padding-top:0"><div class="in">
-  <h2>AI research behind the labs</h2>
-  <p class="lead">These studies are by other researchers. I use them to shape the labs.</p>
-  <details class="fold"><summary>See four recent findings and how I use them</summary>
-  <div class="cols">
-    <article class="study">
-      <h3>AI can lower accuracy on tasks that look easy</h3>
-      <p>On a business problem with key details hidden in interview notes, consultants were right about 84% of the time without AI and 60% to 71% with it.</p>
-      <p class="use"><b>What it means for design:</b> build in a check against evidence the AI did not use.</p>
-      <a href="https://pubsonline.informs.org/doi/full/10.1287/orsc.2025.21838">Dell'Acqua and colleagues, Organization Science, 2026</a>
-    </article>
-    <article class="study">
-      <h3>Trust in AI goes with less critical thinking</h3>
-      <p>In a survey of 319 knowledge workers, higher confidence in AI was linked to less critical thinking. Higher self-confidence was linked to more.</p>
-      <p class="use"><b>What it means for design:</b> build people's own judgment along with their tool skills.</p>
-      <a href="https://www.microsoft.com/en-us/research/?p=1135061">Lee and colleagues, CHI 2025</a>
-    </article>
-    <article class="study">
-      <h3>Design decides whether AI helps people learn</h3>
-      <p>Students with an open AI chat scored 17% worse on a later exam without it. In a separate study of 194 college physics students, a carefully structured AI tutor beat an active-learning class in less time.</p>
-      <p class="use"><b>What it means for design:</b> give hints and structure, and keep the thinking with the learner.</p>
-      <a href="https://doi.org/10.1073/pnas.2422633122">Bastani and colleagues, PNAS, 2025</a><br>
-      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/">Kestin and colleagues, Scientific Reports, 2025</a>
-    </article>
-    <article class="study">
-      <h3>AI access alone leaves shared work the same</h3>
-      <p>In a six-month trial with 7,137 workers, regular AI users spent 3.6 fewer hours a week on email. Time in meetings did not change significantly.</p>
-      <p class="use"><b>What it means for design:</b> redesign the handoffs between people as well as the individual tasks.</p>
-      <a href="https://www.hbs.edu/ris/Publication%20Files/w33795_dd1e2857-d195-4333-86ba-6a8953119ed4.pdf">Dillon and colleagues, NBER Working Paper 33795, 2025</a>
-    </article>
-  </div>
-  </details>
-</div></section>
-
-<section class="band about" id="about"><div class="in">
-  <h2>Background</h2>
-  <div class="cols">
-    <dl>
-      <dt>Ph.D., Curriculum and Instruction</dt><dd>Florida Atlantic University</dd>
-      <dt>M.S., Instructional Systems and Learning Technologies</dt><dd>Florida State University</dd>
-      <dt>B.S., Psychology, Summa Cum Laude</dt><dd>Florida State University</dd>
-    </dl>
-    <dl>
-      <dt>Teaching the teachers</dt><dd>At Florida Atlantic University I selected, prepared and coached 700+ faculty and staff. Faculty eLearning participation grew 225% in a year.</dd>
-      <dt>Design</dt><dd>Simulations, scenario-based assessments, e-learning, blended and instructor-led learning, accessibility</dd>
-      <dt>Tools</dt><dd>Articulate Storyline and Rise 360, Adobe Creative Suite, Camtasia, Vyond, HTML and JavaScript, ChatGPT, Claude, Microsoft Copilot</dd>
-      <dt>Evaluation</dt><dd>Kirkpatrick levels and comparison-group studies (difference in differences)</dd>
-    </dl>
-  </div>
-</div></section>
-
-<section class="band" id="collaborate"><div class="in">
-      <h2>How I collaborate</h2>
-      <p class="lead">I work as a team player across functions, levels and regions.</p>
-      <details class="fold"><summary>I share credit and put others forward</summary>
-  <ul><li>I recruit teammates to demo their own work.</li><li>I name the people behind the work in recaps and shout-outs.</li><li>I nominate peers for recognition and share their wins with senior leaders.</li></ul>
-  </details><details class="fold"><summary>I build capability in others</summary>
-  <ul><li>I teach new tools and methods through workshops, office hours and short tips.</li><li>I turn my methods into skills, templates and guides that others can use without me.</li><li>I mentor peers and newer teammates, and hand off work with a clear owner.</li></ul>
-  </details><details class="fold"><summary>I make partnership easy</summary>
-  <ul><li>I send regular updates, so stakeholders do not need extra meetings.</li><li>I adapt quickly and ship changes based on what users ask for.</li><li>I connect people across teams, so the same work is not built twice.</li><li>I step in when other teams ask for help.</li></ul>
-  </details><details class="fold"><summary>I co-own the work</summary>
-  <ul><li>I run pilots jointly with operations, quality and engineering partners.</li><li>I check my work with subject matter experts before launch.</li><li>I disagree respectfully and use data to reach a shared decision.</li></ul>
-  </details><details class="fold"><summary>I create a safe, supportive space</summary>
-  <ul><li>I make people comfortable when they learn something new.</li><li>I respect other people's time zones, workloads and well-being.</li></ul>
-  </details>
-</div></section>
-<section class="band about" id="ai-note"><div class="in">
-  <h2>How I used AI here</h2>
-  <p class="lead">I used AI tools to help write, code and illustrate this site, including its games, labs and videos. The ideas, design direction and final decisions are mine. AI can make mistakes, so if something looks wrong, please email me.</p>
+<section class="band" id="more"><div class="in">
+  <h2>Get to know me</h2>
+  <ul class="rows">
+    <li id="stories"><a href="work.html#stories"><b>Product stories</b><span>Two problems, what I built and how it proves itself</span></a></li>
+    <li id="research"><a href="research.html"><b>Research</b><span>My publications, and the studies behind my designs</span></a></li>
+    <li id="about"><a href="about.html"><b>About me</b><span>My background, how I collaborate and how I use AI at home</span></a></li>
+  </ul>
 </div></section>
 </main>
 
@@ -376,6 +68,7 @@ video{display:block;width:100%;height:auto;border-radius:10px;margin-top:24px}
   <h2>Contact</h2>
   <p>Email: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a></p>
   <p><a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>
+  <p class="fine"><a href="about.html#ai-note">How I used AI on this site</a></p>
 </div></footer>
 </body>
 </html>
