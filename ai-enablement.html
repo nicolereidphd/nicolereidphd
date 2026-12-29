@@ -3,264 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI enablement</title>
-<meta name="claude:search" content="How Nicole Reid supports AI products from spec to daily use. Shows seven stages of the AI product lifecycle with a gate at each one, a case study, what AI enablement includes, six checks for proving real use, and a small time-saved calculator with sample numbers.">
-<meta name="description" content="How Nicole Reid supports AI products from the first spec to daily use.">
+<title>AI enablement | Nicole Reid, Ph.D.</title>
+<meta name="claude:search" content="AI enablement page of the Nicole Reid, Ph.D. portfolio: three AI projects told from start to finish, how an idea gets to daily use, how results are checked and work with engineering teams.">
+<meta name="description" content="How Nicole Reid, Ph.D. takes AI tools from a product spec to daily use, and checks that they work.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI enablement | Nicole Reid, Ph.D.">
-<meta property="og:description" content="How Nicole Reid supports AI products from the first spec to daily use.">
+<meta property="og:description" content="How Nicole Reid, Ph.D. takes AI tools from a product spec to daily use, and checks that they work.">
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/ai-enablement.html">
 <meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-lab-village.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
-<style>
-:root{color-scheme:light;--teal:#0b4a50;--ink:#14252b;--soft:#4a5d64;--line:#cfdadb;--gold:#ffd27a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.in{max-width:1160px;margin:0 auto}
-h1,h2,h3,p,ul,dl,dd{margin:0}
-h1{font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.08;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;font-weight:800}
-h3{font-size:1.1rem;line-height:1.3}
-img{display:block;width:100%;height:auto}
-a{color:var(--teal);overflow-wrap:anywhere}
-:focus-visible{outline:3px solid #d9480f;outline-offset:3px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;padding:12px;z-index:2}
-.top{background:var(--teal);color:#fff}
-.top :focus-visible{outline-color:var(--gold)}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-bottom:clamp(28px,4vw,56px)}
-.bar b{font-size:1.1rem}
-nav{display:flex;flex-wrap:wrap;gap:0 22px}
-nav a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{margin-top:18px;font-size:1.15rem;max-width:50ch;color:#e3f0f0}
-.hero img{border-radius:10px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:600;text-decoration:none;background:var(--teal);color:#fff}
-.btn:hover{background:#08363b}
-.top .btn{background:var(--gold);color:#14252b;margin-top:26px}
-.top .btn:hover{background:#ffe0a3}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(32px,4vw,56px)}
-.work.flip>a{order:2}
-.work img{border-radius:10px;border:1px solid var(--line)}
-.work p,.work ul{margin-top:12px}
-.work ul{padding-left:20px;margin-bottom:22px}
-.work li{margin:6px 0}
-.work h3{font-size:1.5rem;font-weight:800}
-.about{background:#eaf3f1}
-.study h3{font-size:1.25rem;font-weight:800}
-.study p{margin-top:8px}
-.study a{display:inline-block;padding:8px 0}
-.use{color:var(--soft)}
-.cols h3{font-size:1.4rem;font-weight:800}
-.cols ul{margin-top:12px;padding-left:20px}
-.cols li{margin:10px 0}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
-dt{font-weight:600;margin-top:16px}dt:first-child{margin-top:0}
-dd{color:var(--soft)}
-.contact a{color:#fff}
-.contact p{margin-top:12px}
-video{display:block;width:100%;border-radius:10px;margin-top:24px}
-@media(max-width:760px){.hero,.work,.cols{grid-template-columns:minmax(0,1fr)}.work.flip>a{order:0}}
-
-.link{display:grid;gap:16px;margin:24px 0 8px}
-.link b{display:block}
-.track{display:grid;grid-template-columns:minmax(0,1fr) 3.5rem;align-items:center;gap:12px;font-weight:800;font-size:1.25rem}
-.track i{display:block;height:22px;border-radius:4px;background:linear-gradient(90deg,#d9480f var(--v),#dbe6e6 var(--v))}
-.note{color:var(--soft);max-width:72ch}
-.lead{font-size:1.1rem;max-width:68ch;margin-top:14px}
-
-table{border-collapse:collapse;width:100%;margin-top:24px}
-th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
-thead th{border-bottom:2px solid var(--teal)}
-tbody th{width:15%}
-td:nth-child(3){font-weight:600}
-@media(max-width:760px){thead{position:absolute;left:-9999px}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}tbody th,td{display:block;width:auto;border:0;padding:4px 0}tbody th{font-size:1.15rem}td::before{content:attr(data-l) ": ";font-weight:600;color:var(--teal)}}
-
-.life{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px);counter-reset:s}
-.life li{counter-increment:s;border-top:4px solid var(--teal);padding-top:14px;position:relative}
-.life h3{font-size:1.35rem;font-weight:800}.life h3::before{content:counter(s) ". "}
-.life p{margin-top:8px}.life.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ask{font-weight:600;color:var(--teal)}.out{color:var(--soft)}
-.calc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:24px}
-.calc label{display:block;font-weight:600;margin-top:18px}
-.calc input{width:100%;height:44px;accent-color:var(--teal);margin:0;display:block}
-.calc output{font-weight:800}
-.res{background:var(--teal);color:#fff;border-radius:10px;padding:28px}
-.res b{display:block;font-size:clamp(2.6rem,6vw,4rem);line-height:1.05;font-weight:800}
-.res p+p{margin-top:12px}
-@media(max-width:900px){.life,.life.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.life,.life.four,.calc{grid-template-columns:minmax(0,1fr)}}
-.fold{margin-top:24px;border-top:1px solid #b9cfcc;border-bottom:1px solid #b9cfcc}
-.fold+.fold{margin-top:-1px}
-.fold summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--teal);min-height:44px}
-.fold summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.fold[open]{padding-bottom:24px}
-.strip{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
-.strip li{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
-.bar b a{color:#fff;text-decoration:none}
-nav a{text-underline-offset:5px;text-decoration-color:transparent}
-nav a:hover,nav a[aria-current]{text-decoration-color:var(--gold);text-decoration-thickness:3px}
-@media(max-width:760px){.bar{margin-bottom:24px}nav{gap:0;justify-content:space-between;width:100%;max-width:420px;font-size:.95rem}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
-<header class="band top"><div class="in">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="band top page"><div class="in">
   <div class="bar"><b><a href="index.html">Nicole Reid, Ph.D.</a></b><nav aria-label="Main"><a href="work.html">Work</a><a href="ai-enablement.html" aria-current="page">AI enablement</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav></div>
-  <h1 style="max-width:20ch">AI enablement, from product spec to daily use</h1>
-  <p class="lead">An AI tool only helps when it solves a real problem and people know how to use it well. I support product managers and engineering teams across the AI product lifecycle, and I design the learning that turns a launch into daily use.</p>
+  <h1>AI enablement, from product spec to daily use</h1>
+  <p>An AI tool only helps when it solves a real problem and people know how to use it well. I work on both.</p>
 </div></header>
+
 <main id="main">
-<section class="band"><div class="in">
-  <h2>Build what the data proves</h2>
-  <p class="lead">I treat every AI agent, app and simulation as a product. Each one starts with a business problem and a baseline, proves its value against a control group, and scales only when the data shows it works. The goal is tasks removed and hours returned.</p>
-  <p class="note" style="margin-top:8px">The seven stages in 47 seconds, with captions.</p>
-  <video controls playsinline preload="none" width="1920" height="1080" poster="images/lifecycle.jpg" aria-label="The seven stages of the AI product lifecycle, with captions" style="height:auto;max-width:960px">
+<section class="band" id="stories"><div class="in">
+  <h2>Three AI projects, start to finish</h2>
+  <div class="cards trio">
+  <a class="card" href="ai-skills-agent.html?from=ai"><img src="images/ai-skills-agent.png" width="1000" height="640" alt=""><div><b>An AI agent that shows which skills to coach</b><span>Reading cases by hand took hours every week. I worked with engineers on an AI agent that does it in minutes, and sent it back when it scored good work too low.</span></div></a>
+  <a class="card" href="ai-bootcamp.html?from=ai"><img src="images/ai-bootcamp.png" width="1000" height="640" alt=""><div><b>Helping people use AI in their own work</b><span>People had AI tools and weren't using them. I ran a bootcamp where they built prototypes for problems from their own work.</span></div></a>
+  <a class="card" href="ai-time-saved.html?from=ai"><img src="images/ai-time-saved.png" width="1000" height="640" alt=""><div><b>Finding out how much time AI really saves</b><span>Nobody could be sure how much time AI saved. I replaced a long form with data leaders can trust.</span></div></a>
+  </div>
+</div></section>
+<section class="band about"><span id="stages"></span><span id="strategy"></span><span id="practice"></span><span id="principles"></span><div class="in">
+  <h2>How I take an idea to daily use</h2>
+  <ol class="life four">
+    <li><h3>Start with a problem</h3><p>I find the work that costs the most time or causes the most errors, and measure where it stands today.</p></li>
+    <li><h3>Build it small</h3><p>AI makes the first version, and a person reviews it.</p></li>
+    <li><h3>Pilot it fairly</h3><p>One group uses it and a similar group doesn't, so we can see the difference.</p></li>
+    <li><h3>Scale what works</h3><p>I share it with other teams, and someone owns keeping it current.</p></li>
+  </ol>
+  <h3 class="sub">Watch all seven stages in 47 seconds</h3>
+  <video controls playsinline preload="none" width="1920" height="1080" poster="images/lifecycle.jpg" aria-label="The seven stages of the AI product lifecycle, with captions" style="height:auto;max-width:960px;margin-top:14px">
     <source src="lifecycle.mp4" type="video/mp4">
     <track kind="captions" src="lifecycle.vtt" srclang="en" label="English" default>
   </video>
-  <details class="fold"><summary>See what happens at each stage and the gate to move on</summary>
-  <table><thead><tr><th scope="col">Stage</th><th scope="col">What happens</th><th scope="col">How AI helps</th><th scope="col">Gate to move on</th><th scope="col">Example from my work</th></tr></thead><tbody><tr><th scope="row">1. Discover</th><td data-l="What happens">Find the work that costs the most time or causes the most errors.</td><td data-l="How AI helps">Finds patterns in quality data and ranks ideas.</td><td data-l="Gate to move on">A clear problem and the hours involved</td><td data-l="Example from my work">An AI idea intake app</td></tr>
-<tr><th scope="row">2. Define</th><td data-l="What happens">Set a measurable goal and capture the baseline before building.</td><td data-l="How AI helps">Pulls current metrics and drafts the goal.</td><td data-l="Gate to move on">Goal approved and baseline captured</td><td data-l="Example from my work">Each course tied to one measure that needs to move</td></tr>
-<tr><th scope="row">3. Design</th><td data-l="What happens">Pick the right product: agent, app, simulation or coaching.</td><td data-l="How AI helps">Drafts the outline and maps it to the process.</td><td data-l="Gate to move on">The design traces back to the goal</td><td data-l="Example from my work">Simulations for procedures, live sessions for judgment</td></tr>
-<tr><th scope="row">4. Build</th><td data-l="What happens">AI builds version 1 from reusable templates, and a person reviews it.</td><td data-l="How AI helps">Writes the code or content. Scripts check quality.</td><td data-l="Gate to move on">Passes automated checks and human review</td><td data-l="Example from my work">Simulation builder and course designer skills</td></tr>
-<tr><th scope="row">5. Pilot</th><td data-l="What happens">Launch to a pilot group and compare it with a control group.</td><td data-l="How AI helps">Pulls weekly results and drafts updates.</td><td data-l="Gate to move on">Enough weeks of data to compare fairly</td><td data-l="Example from my work">Leadership and AI assistant pilots, each with a control group</td></tr>
-<tr><th scope="row">6. Measure</th><td data-l="What happens">Measure tasks removed, hours returned and quality gained.</td><td data-l="How AI helps">Captures real use automatically.</td><td data-l="Gate to move on">The metric moved, and the data is trusted</td><td data-l="Example from my work">Weekly metrics skills and prompt scoring</td></tr>
-<tr><th scope="row">7. Scale</th><td data-l="What happens">Package what worked for other teams and keep it current.</td><td data-l="How AI helps">Flags content that drifts from the process.</td><td data-l="Gate to move on">An owner is assigned, and lessons feed the next Discover</td><td data-l="Example from my work">Reusable skills, templates and a central learning library</td></tr>
-</tbody></table>
-  </details>
 </div></section>
-<section class="band about"><div class="in">
-  <h2>My work with AI product and engineering teams</h2>
-  <p class="lead">On one AI agent, I worked with engineering teams from the spec through the rollout.</p>
-  <ol class="life four">
-    <li><h3>Spec</h3><p>What the agent should do, who it is for and what good output looks like.</p></li>
-    <li><h3>Test</h3><p>Whether it does what the spec says, before people rely on it.</p></li>
-    <li><h3>Run</h3><p>How it performs in real use.</p></li>
-    <li><h3>Roll out</h3><p>Getting it to the people who need it, ready to use.</p></li>
-  </ol>
-  <p class="lead" style="margin-top:32px">On another AI tool, I partnered with the engineering team on the data side and with the people using it.</p>
-  <dl style="margin-top:16px">
-    <dt>Show the impact</dt><dd>I supported the data pipeline that demonstrates measurable impact from tool usage.</dd>
-    <dt>Support the users</dt><dd>I supported team members as they put the tool to use.</dd>
-    <dt>Bring back the stories</dt><dd>I gave the product team success stories from the people using it.</dd>
-  </dl>
-</div></section>
-<section class="band"><div class="in">
-  <h2>Case study: from quality audits to focused coaching</h2>
-  <p class="lead">Quality audits score how well people handle real work, skill by skill. The results showed where people needed help, but they sat unused in spreadsheets.</p>
-  <details class="fold"><summary>Read the case study stage by stage</summary>
-  <div class="cols">
-    <dl><dt>Discover</dt><dd>Audit results showed teams missing the same few skills, and the data sat unused in spreadsheets.</dd><dt>Define</dt><dd>Give every manager one clear skill to coach, measured by that skill's score in the next audit.</dd><dt>Design</dt><dd>An on-demand AI skill that reads audit files and makes one coaching page per manager.</dd></dl>
-    <dl><dt>Build</dt><dd>AI ranks the skill gaps, picks the focus skill and builds the page with examples. A person reviews it before it goes out.</dd><dt>Pilot and measure</dt><dd>Managers coach the focus skill, and the next audit shows whether its score moved.</dd><dt>Scale</dt><dd>Any team can upload its audit files and run the same skill, with no new build.</dd></dl>
-  </div>
-  </details>
-  <p class="lead"><b>Why it matters:</b> the audit is both the starting signal and the proof.</p>
-</div></section>
-<section class="band about"><div class="in">
-  <h2>How it connects to business strategy</h2>
-  <details class="fold"><summary>See the five strategy goals, with the product and proof for each</summary>
-  <table><thead><tr><th scope="col">Strategy goal</th><th scope="col">AI product</th><th scope="col">Proof</th></tr></thead><tbody><tr><th scope="row">Do more with less</th><td data-l="AI product">Agents that remove manual tasks</td><td data-l="Proof">Hours eliminated</td></tr>
-<tr><th scope="row">Raise quality</th><td data-l="AI product">Practice and coaching built from real situations</td><td data-l="Proof">Pilot and control results</td></tr>
-<tr><th scope="row">Change behavior</th><td data-l="AI product">The right AI tool for each task</td><td data-l="Proof">Prompt quality and repeat use</td></tr>
-<tr><th scope="row">Decide faster</th><td data-l="AI product">Live dashboards that replace status reports</td><td data-l="Proof">Report prep time</td></tr>
-<tr><th scope="row">Build capacity</th><td data-l="AI product">Reusable templates and specs</td><td data-l="Proof">Reuse rate</td></tr>
-</tbody></table>
-  </details>
-</div></section>
-<section class="band"><div class="in">
-  <h2>What AI enablement means in practice</h2>
-  <p class="lead">AI enablement helps people use AI safely and well in their own work. It has four parts.</p>
-  <div class="cols">
-    <dl><dt>Learning programs</dt><dd>Hands-on programs where people bring a real problem and build a working prototype.</dd><dt>Prompt practice and coaching</dt><dd>Practice with a clear rubric, so feedback points to one thing to change.</dd></dl>
-    <dl><dt>Agents, skills and apps</dt><dd>Tools that take on repeated steps in reporting, course building and coaching, with a person reviewing the result.</dd><dt>Adoption support</dt><dd>Reports that show where a team is comfortable with AI and where it needs help.</dd></dl>
-  </div>
-  <p style="margin-top:28px"><a class="btn" href="ai-lab-village.html">Explore the AI Lab Village</a></p>
-</div></section>
-<section class="band about" id="prove"><div class="in">
-  <h2>How to prove an AI tool is really being used</h2>
-  <p class="lead">When people report their own AI use, the number comes out too high. My method records use where it happens, then compares a pilot group with a control group.</p>
-  <p class="note" style="margin-top:8px">The method in under a minute, with captions.</p>
-  <video controls playsinline preload="none" width="1920" height="1080" poster="images/usage-checks.jpg" aria-label="How to check AI usage data, with captions" style="height:auto;max-width:960px">
+<section class="band" id="check"><span id="together"></span><span id="time"></span><div class="in">
+  <h2>How I check that it worked</h2>
+  <p class="lead">I look for three kinds of proof that point the same way.</p>
+  <ul class="strip"><li>People use it</li><li>The pilot group did better</li><li>The work improved</li></ul>
+  <details class="fold" id="prove"><summary>How I check the usage data</summary><span id="mcp"></span>
+  <p class="lead">I record use where it happens, wherever I can, instead of asking people to report it. Every record then goes through six checks, including data from an MCP server, which links an AI assistant to outside tools.</p>
+  <video controls playsinline preload="none" width="1920" height="1080" poster="images/usage-checks.jpg" aria-label="Six checks for AI usage data, with captions" style="height:auto;max-width:960px">
     <source src="usage-checks.mp4" type="video/mp4">
     <track kind="captions" src="usage-checks.vtt" srclang="en" label="English" default>
   </video>
-  <details class="fold"><summary>What to record for each kind of AI tool</summary>
-  <table><thead><tr><th scope="col">AI tool</th><th scope="col">What to record</th><th scope="col">Where to record it</th></tr></thead><tbody><tr><th scope="row">MCP server</th><td data-l="What to record">Each tool call, who made it, the app they used, whether it worked and how long it took</td><td data-l="Where to record it">In the server, one record per call</td></tr>
-<tr><th scope="row">AI skill</th><td data-l="What to record">Each time a skill loads and each time it finishes</td><td data-l="Where to record it">A logging step at the start and finish</td></tr>
-<tr><th scope="row">Tool call</th><td data-l="What to record">The tool's name, the type of request and the result</td><td data-l="Where to record it">A wrapper around every tool the AI can call</td></tr>
-<tr><th scope="row">Agent or scheduled automation</th><td data-l="What to record">Each run, what started it, the steps completed and what it delivered</td><td data-l="Where to record it">The agent's run logs</td></tr>
-<tr><th scope="row">AI app or simulation</th><td data-l="What to record">Sessions, key actions, decisions and completions</td><td data-l="Where to record it">App analytics or a learning record store</td></tr>
-</tbody></table>
   </details>
-  <details class="fold"><summary>Six checks on the data</summary>
-  <ol class="life"><li><h3>Is it a real person?</h3><p>Take the name from the company sign-in. Never let people type it in.</p></li><li><h3>Are they in the group we measure?</h3><p>Send a test from outside the group. It should never reach the data.</p></li><li><h3>Is anything counted twice?</h3><p>Force a retry. There should be one record for each try.</p></li><li><h3>Did it work?</h3><p>Count only successful uses that returned a result.</p></li><li><h3>Can the data be faked?</h3><p>Let only one approved sender write to the data, and let test data expire.</p></li><li><h3>Do the totals match?</h3><p>Compare daily totals with the source, and look into sudden zeros or spikes.</p></li></ol>
-  </details>
-  <details class="fold"><summary>How a pilot proves the impact</summary>
-  <ol class="life"><li><h3>Set the goal and baseline</h3><p>Pick one business measure and record at least four weeks before launch.</p></li><li><h3>Match two groups</h3><p>The pilot group gets the AI tool. A similar control group keeps the current process.</p></li><li><h3>Tag each group</h3><p>Mark every usage record as pilot or control.</p></li><li><h3>Run four to eight weeks</h3><p>This lets the novelty wear off and enough work build up.</p></li><li><h3>Compare the change</h3><p>Take the pilot group's change and subtract the control group's change.</p></li><li><h3>Decide</h3><p>Scale it, fix it or stop, and write down why.</p></li></ol>
-  </details>
-  <p class="lead">Privacy comes first. Collect as little as possible, review it before recording any prompt text, and share results by team.</p>
-</div></section>
-<section class="band" id="mcp"><div class="in">
-  <h2>How I check data from an MCP server</h2>
-  <p class="lead">MCP stands for <a href="https://modelcontextprotocol.io">Model Context Protocol</a>. It is an open standard that lets an AI assistant connect to outside tools and data. The server handles every request, so it is the right place to record who used what and whether it worked.</p>
-  <details class="fold"><summary>The test plan, from first call to pilot start</summary>
-  <ol class="life"><li><h3>Small test</h3><p>Two or three people make known calls. Each one should land once, with the right person, status and time.</p></li><li><h3>Scope test</h3><p>Someone outside the group makes a call. Nothing should reach the data.</p></li><li><h3>Retry test</h3><p>Force a retry. There should still be one record per try.</p></li><li><h3>Field check</h3><p>Every agreed field is there and in the right format.</p></li><li><h3>Go live</h3><p>Switch to live data, and compare the first full week with the source count.</p></li><li><h3>Pilot start</h3><p>Confirm that everyone is tagged as pilot or control before week one.</p></li></ol>
-  </details>
-</div></section>
-<section class="band about" id="together"><div class="in">
-  <h2>Three kinds of proof, read together</h2>
-  <p class="lead">No single number proves that AI made a difference. A result holds up when all three point the same way.</p>
-  <ul class="strip"><li>Usage: is it adopted?</li><li>Pilot: did it make the difference?</li><li>Job results: did the work improve?</li></ul>
-  <details class="fold"><summary>What each pattern means and what to do next</summary>
-  <table><thead><tr><th scope="col">Usage</th><th scope="col">Pilot vs control</th><th scope="col">Job results</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">High</th><td data-l="Pilot vs control">Ahead</td><td data-l="Job results">Improving</td><td data-l="What it means">A strong result the AI tool can claim</td><td data-l="What to do">Scale it</td></tr>
-<tr><th scope="row">High</th><td data-l="Pilot vs control">No gap</td><td data-l="Job results">Flat</td><td data-l="What it means">Convenient, with no impact yet</td><td data-l="What to do">Redesign the use or the learning</td></tr>
-<tr><th scope="row">Low</th><td data-l="Pilot vs control">Ahead</td><td data-l="Job results">Improving</td><td data-l="What it means">A few heavy users drive the result</td><td data-l="What to do">Grow adoption, then measure again</td></tr>
-<tr><th scope="row">Low</th><td data-l="Pilot vs control">No gap</td><td data-l="Job results">Flat</td><td data-l="What it means">People have not adopted it</td><td data-l="What to do">Find the barrier or stop</td></tr>
-<tr><th scope="row">High</th><td data-l="Pilot vs control">Ahead</td><td data-l="Job results">A safeguard measure got worse</td><td data-l="What it means">A trade-off, such as faster work with lower quality</td><td data-l="What to do">Fix quality before scaling</td></tr>
-</tbody></table>
-  </details>
-  <p class="lead">Check the job results again 30 to 60 days after the pilot to confirm the change lasts.</p>
-</div></section>
-<section class="band"><div class="in">
-  <h2>Usage is a fact. Time saved is an estimate.</h2>
-  <p class="lead">Move the sliders to see how much the estimate depends on one agreed number: the minutes saved per use. These are sample numbers.</p>
-  <div class="calc">
-    <div>
-      <label for="uses">Uses in a week: <output id="usesO" for="uses">400</output></label><input type="range" id="uses" min="50" max="2000" step="50" value="400">
-      <label for="ok">Uses with a helpful result: <output id="okO" for="ok">80%</output></label><input type="range" id="ok" min="10" max="100" step="5" value="80">
-      <label for="mins">Minutes saved per use: <output id="minsO" for="mins">6</output></label><input type="range" id="mins" min="1" max="30" step="1" value="6">
-    </div>
-    <div class="res" role="status">
-      <p><b id="hrs">32 hours</b> estimated time saved in a week</p>
-      <p id="how">320 helpful uses x 6 minutes, divided by 60</p>
-    </div>
-  </div>
-  <p class="lead">Set the minutes from a time study, and show that number beside every total.</p>
 </div></section>
 <section class="band about"><div class="in">
-  <h2>Principles I work by</h2>
-  <div class="cols">
-    <ul><li>Set the goal before the build.</li><li>People own the outcome.</li><li>Prove it with a control group.</li></ul>
-    <ul><li>Trust system data over self-reports.</li><li>Build once and reuse it everywhere.</li><li>Let what scales feed the next idea.</li></ul>
-  </div>
+  <h2>What I do with engineering teams</h2>
+  <p class="lead">I write down the problem and what a good result looks like, test each version with the people who'll use it, and help roll it out. Then I bring their questions and success stories back to the product team.</p>
 </div></section>
 </main>
+
 <footer class="band top contact" id="contact"><div class="in">
   <h2>Contact</h2>
   <p>Email: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a></p>
   <p><a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>
+  <p class="fine"><a href="about.html#ai-note">How I used AI on this site</a></p>
 </div></footer>
 <script>
 {
-  const $=i=>document.getElementById(i);
-  const draw=()=>{const u=+$('uses').value,o=+$('ok').value,m=+$('mins').value,v=Math.round(u*o/100),h=Math.round(v*m/6)/10;
-    $('usesO').textContent=u.toLocaleString('en-US');$('okO').textContent=o+'%';$('minsO').textContent=m;
-    $('hrs').textContent=h.toLocaleString('en-US')+(h===1?' hour':' hours');
-    $('how').textContent=v.toLocaleString('en-US')+' helpful uses x '+m+(m===1?' minute':' minutes')+', divided by 60'};
-  ['uses','ok','mins'].forEach(i=>$(i).addEventListener('input',draw));draw();
+  const show=()=>{if(/^#audit/.test(location.hash))return location.replace('work.html#audit');const e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(!e)return;for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;e.scrollIntoView()};
+  addEventListener('hashchange',show);show();
 }
 </script>
 </body>

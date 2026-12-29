@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Tech Lab</title>
-<meta name="description" content="Interactive learning lab by Nicole Reid, Ph.D. Visit four stations, make one decision at each about using AI at work, and see the research behind every answer.">
+<title>AI Tech Lab | Nicole Reid, Ph.D.</title>
+<meta name="description" content="Interactive learning lab by Nicole Reid, Ph.D. Visit four stations, see how AI behaves, make a decision at each and check it against published research.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Tech Lab | Nicole Reid, Ph.D.">
-<meta property="og:description" content="Four stations, one decision at each, and the research behind every answer.">
+<meta property="og:description" content="Four stations that show how AI behaves, with the research behind every answer.">
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/ai-tech-lab.html">
 <meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-tech-lab.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -104,16 +104,16 @@
   .ail-who { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #52606d; margin-bottom: 8px; }
   .ail-live { width: 10px; height: 10px; border-radius: 50%; background: #1c7a4f; box-shadow: 0 0 0 3px #e8f6ee; }
   .ail-say { font-size: 16px; line-height: 1.55; min-height: 50px; color: #143A52; }
-  .ail-q { font-size: 15px; font-weight: bold; margin: 14px 0 6px; color: #17212b; }
+  .ail-q { font-size: 17px; font-weight: bold; margin: 14px 0 6px; color: #17212b; }
   .ail-opt { display: block; width: 100%; text-align: left; padding: 14px 16px; margin: 8px 0; border: 2px solid #d3dae2;
-    border-radius: 6px; background: #fff; font-size: 14px; cursor: pointer; font-family: inherit; color: #17212b; }
+    border-radius: 6px; background: #fff; font-size: 16px; cursor: pointer; font-family: inherit; color: #17212b; }
   .ail-opt:hover:not([disabled]) { border-color: #6b3fa0; background: #f6f0fd; }
   .ail-opt:focus-visible, .ail-btn:focus-visible { outline: 3px solid #6b3fa0; outline-offset: 2px; }
   .ail-opt[disabled] { cursor: default; }
   .ail-opt.correct { border-color: #1c7a4f; background: #e8f6ee; }
   .ail-opt.incorrect { border-color: #b3372f; background: #fdf0ef; }
   .ail-opt.partial { border-color: #e67e22; background: #fef6e6; }
-  .ail-fb { border-radius: 8px; padding: 14px; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  .ail-fb { border-radius: 8px; padding: 14px; margin-top: 10px; font-size: 16px; line-height: 1.5; }
   .ail-fb.correct { background: #e8f6ee; border: 1px solid #1c7a4f; }
   .ail-fb.incorrect { background: #fdf0ef; border: 1px solid #b3372f; }
   .ail-fb.partial { background: #fef6e6; border: 1px solid #e67e22; }
@@ -127,7 +127,7 @@
     color: #143A52; font: bold 14px system-ui, 'Helvetica Neue', Arial, sans-serif; cursor: pointer; }
   .ail-voice[aria-pressed="true"] { background: #143A52; color: #fff; }
   .ail-voice:focus-visible, .ail-res a:focus-visible { outline: 3px solid #6b3fa0; outline-offset: 2px; }
-  .ail-res { border: 1px solid #c3b1e1; background: #f8f4fe; border-radius: 8px; padding: 14px; margin-top: 10px; font-size: 14px; line-height: 1.55; }
+  .ail-res { border: 1px solid #c3b1e1; background: #f8f4fe; border-radius: 8px; padding: 14px; margin-top: 10px; font-size: 16px; line-height: 1.55; }
   .ail-res a { color: #5a2f91; display: inline-block; padding: 6px 0; }
   .ail-progress { font-size: 13px; color: #52606d; margin-top: 10px; }
   .ail-sum h2 { color: #143A52; font-size: 17px; margin: 6px 0 10px; }
@@ -135,6 +135,20 @@
   .ail-sum li { margin: 6px 0; }
   .ail-sum p + h2 { margin-top: 18px; }
   .ail-sum p { padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.5; }
+
+  .see { border: 2px solid #c3b1e1; border-radius: 12px; padding: 18px; margin-top: 14px; background: #fbf9ff; line-height: 1.55; }
+  .see h2 { font-size: 18px; color: #143A52; margin-bottom: 8px; } .see p { margin: 6px 0; }
+  .see .ail-btn { margin: 10px 8px 0 0; } .see .ail-btn.alt { background: #fff; color: #143A52; box-shadow: inset 0 0 0 2px #143A52; }
+  .see .ail-btn[aria-pressed="true"] { background: #6b3fa0; color: #fff; box-shadow: none; }
+  .bub { background: #fff; border: 1px solid #d3dae2; border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .odds { display: grid; grid-template-columns: 9em minmax(0,1fr); gap: 8px 12px; align-items: center; margin-top: 10px; }
+  .odds i { display: block; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #6b3fa0, #4dd0ff); }
+  .see table { border-collapse: collapse; width: 100%; background: #fff; margin: 8px 0; } .see th, .see td { text-align: left; padding: 8px 10px; border: 1px solid #d3dae2; }
+  .flow { display: flex; gap: 3px; margin: 12px 0 6px; } .flow span { height: 44px; border-radius: 6px; background: #0F6B8A; flex: var(--d) 1 0; transition: flex .5s; min-width: 0; }
+  .flow .w { background: repeating-linear-gradient(45deg, #f2b76b 0 8px, #ffd9a3 8px 16px); }
+  .key { font-size: 14px; } .key b::before { content: ''; display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #0F6B8A; margin-right: 6px; vertical-align: -2px; } .key b + b { margin-left: 16px; } .key b + b::before { background: #f2b76b; }
+  .day { font-size: 24px; font-weight: bold; color: #143A52; }
+  @media (max-width: 640px) { .odds { grid-template-columns: 7em minmax(0,1fr); } }
 
   /* ---------- KEYFRAMES ---------- */
   @keyframes ail-floor { to { background-position: 0 48px; } }
@@ -187,9 +201,9 @@
 </head>
 <body>
 <header class="pf">
-  <a href="index.html">Back to portfolio</a>
+  <a href="work.html#ai-tech-lab">Back to Work</a>
   <h1>AI Tech Lab</h1>
-  <p>Portfolio sample by Nicole Reid, Ph.D. Pick a station, get one tip from Nova, make the call, then see the research behind it.</p>
+  <p>Built by Nicole Reid, Ph.D. Pick a station, see how AI behaves, make a decision, and check it against research. About 5 minutes.</p>
 </header>
 <main>
 <div class="ail-wrap">
@@ -288,6 +302,7 @@ Show one of: smile, mouth-small, mouth-mid, mouth-wide. Swap eyes for eyes-close
       <button type="button" class="ail-voice" id="ailVoice" aria-pressed="false" hidden>Hear Nova</button></div>
     <p class="ail-say" id="ailSay" aria-hidden="true"></p>
     <p class="ail-sr" id="ailLive" aria-live="polite"></p>
+    <div class="see" id="ailSee" hidden></div>
     <div id="ailTask" hidden>
       <p class="ail-q" id="ailQ"></p>
       <div id="ailOpts"></div>
@@ -307,14 +322,10 @@ Show one of: smile, mouth-small, mouth-mid, mouth-wide. Swap eyes for eyes-close
 <footer class="pf">
   <h2>How it is designed</h2>
   <ul>
-    <li><b>One skill per station.</b> Prompt, Verify, Learn and Workflow each hold a short tip and one work decision.</li>
-    <li><b>Grounded in research.</b> Each station ends with a published finding or guide and a link to the source.</li>
-    <li><b>Three levels of feedback.</b> A partly right answer gets its own feedback that says what is missing.</li>
-    <li><b>Learner control.</b> Stations open in any order, and the lab can be replayed.</li>
-    <li><b>Easy to update.</b> All the words live in one block of the code, so a new topic does not need a rebuild.</li>
-    <li><b>Accessible.</b> Built for keyboard and screen reader use, and the motion stops for people who turn it off.</li>
+    <li><b>Try it first.</b> People see how AI behaves before they decide anything, so the lesson comes from what they saw.</li>
+    <li><b>Feedback that helps.</b> A partly right answer tells you what is missing.</li>
+    <li><b>Research you can check.</b> Each station links to its source. The practice examples are made up.</li>
   </ul>
-  <p><a href="why-it-works.html">See why this design works, with the evidence</a></p>
   <p>Contact: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>
 </footer>
 
@@ -327,10 +338,10 @@ ailReady(function () { (function () {
 
   /* ===== CONTENT: edit this object to change the lab ===== */
   var LAB = {
-    "intro": "Welcome to the AI Tech Lab. I'm Nova, your lab coach. Four stations, one work decision at each. After you choose, I'll show you the research behind it. Pick a station to start.",
+    "intro": "Welcome to the AI Tech Lab. I'm Nova, your lab coach. At each station you'll try something first, then make a decision. Pick a station to start.",
     "next": "Pick your next station.",
     "allDone": "That's every station. Select Finish lab to review your path.",
-    "trouble": "Read Nova's tip again, then ask what a careful colleague would do before other people rely on the result.",
+    "trouble": "Go back to what you tried at this station. Look for what the AI didn't know.",
     "react": {
       "correct": "Strong call.",
       "partial": "Close. The feedback shows the stronger move.",
@@ -338,33 +349,33 @@ ailReady(function () { (function () {
     },
     "stations": [
       {
-        "id": "prompt",
-        "apply": "Take one request you made this week. Add the reader, the source, the format and permission to flag doubt, then compare the results.",
-        "title": "Prompt Station",
+        "id": "how",
+        "apply": "Ask an AI tool for a fact you already know well, three times, in three new chats. Compare the answers and how sure each one sounds.",
+        "title": "How AI Works",
         "x": 33,
         "icon": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>",
-        "line": "Think of a capable helper on their first day. They need to know the goal, who it is for, the limits, and what to do when they are unsure.",
-        "q": "You need a one-page guide for volunteers who will check guests in at a community event. What do you ask the AI?",
+        "line": "Let's ask an AI about something it was never told. Watch what it does.",
+        "q": "You need the name of the person who started the festival, for a printed program. What do you do?",
         "options": [
           {
-            "text": "Write a check-in guide for event volunteers. Make it clear and friendly.",
-            "result": "partial",
-            "fb": "It names the task and the tone. The AI still has to guess the steps, the length and what volunteers find hard."
-          },
-          {
-            "text": "Write a one-page check-in guide for first-time volunteers. Use the steps below, number them, and mark anything you are unsure about instead of guessing.",
-            "result": "correct",
-            "fb": "It gives the reader, the source steps, the format and a way to flag doubt, so you know where to look first."
-          },
-          {
-            "text": "Write the best event guide you can, and include everything a volunteer might ever need.",
+            "text": "Keep asking until the same name comes up twice, then use that one.",
             "result": "incorrect",
-            "fb": "With no source or limits, the AI fills the page with guesses that look like your event's real rules."
+            "fb": "A repeated answer only means it was likely. The AI still has nothing to look it up in."
+          },
+          {
+            "text": "Give the AI the town's records, ask it to quote the line with the name, and read that line yourself.",
+            "result": "correct",
+            "fb": "Now the answer has a source, and you can see it with your own eyes."
+          },
+          {
+            "text": "Tell the AI to answer only if it is certain.",
+            "result": "partial",
+            "fb": "This can cut down on guessing, and it is worth adding. It still can't check a fact it doesn't have."
           }
         ],
-        "research": "Published prompting guidance recommends stating exactly what you want, giving context, and telling the AI it may express uncertainty instead of guessing.",
-        "cite": "Anthropic, Prompt engineering best practices",
-        "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
+        "research": "Researchers at OpenAI and Georgia Tech found that AI models make things up partly because of how they are built and tested. Most tests give points for a lucky guess and none for saying \"I don't know.\"",
+        "cite": "Kalai and colleagues, Why Language Models Hallucinate, 2025",
+        "url": "https://arxiv.org/pdf/2509.04664"
       },
       {
         "id": "verify",
@@ -372,23 +383,23 @@ ailReady(function () { (function () {
         "title": "Verify Station",
         "x": 50,
         "icon": "<circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"M15 15l5 5\"/><path d=\"M7.5 10l2 2 3.5-3.5\"/>",
-        "line": "AI is strong at some tasks and weak at others that look just as easy. The answer sounds equally sure both times.",
-        "q": "The AI reads your spreadsheet and recommends the Eastside location for a new program. You also have interview notes from each site. What next?",
+        "line": "You're choosing a place for a new evening program. The AI read the spreadsheet and has a recommendation. You also have notes from each site.",
+        "q": "Which location do you choose?",
         "options": [
           {
-            "text": "Ask the AI to explain its reasoning, then go with Eastside if the explanation makes sense.",
-            "result": "partial",
-            "fb": "Reading the reasoning helps, but a clear explanation can still rest on missing evidence. The notes have not been checked."
-          },
-          {
-            "text": "Accept it. The numbers are in the spreadsheet, and the AI read all of them.",
+            "text": "Eastside. It has the most sign-ups, and the AI recommends it.",
             "result": "incorrect",
-            "fb": "The spreadsheet is only part of the evidence. The interviews may explain what the numbers hide."
+            "fb": "The sign-ups came from one event, and the room closes for repairs in March. The AI only saw the spreadsheet."
           },
           {
-            "text": "Compare the recommendation with the interview notes and the raw numbers before you decide.",
+            "text": "Lakeview. It has a waiting list and a free room every evening.",
             "result": "correct",
-            "fb": "You test the answer against evidence the AI did not use, and the decision stays with you."
+            "fb": "The numbers and the notes together point here. The AI couldn't tell you what was missing from its spreadsheet."
+          },
+          {
+            "text": "Hilltop. The team there is excited about the idea.",
+            "result": "partial",
+            "fb": "You looked past the spreadsheet, which is the right habit. The notes also say they have no staff until next year."
           }
         ],
         "research": "In an experiment with 758 consultants, one task hid key details in interview notes. People working without AI got it right about 84% of the time. With AI it was 60% to 71%, and the group given a short prompting lesson scored lowest.",
@@ -401,8 +412,8 @@ ailReady(function () { (function () {
         "title": "Learn Station",
         "x": 67,
         "icon": "<path d=\"M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z\"/><path d=\"M9.5 20h5\"/>",
-        "line": "An AI helper can build a skill or quietly do the work for the learner. The design decides which one happens.",
-        "q": "You are adding an AI helper to a budgeting course. A learner gets stuck on a practice problem. What should the helper do?",
+        "line": "You're adding an AI helper to a budgeting course. Try three kinds of help with one learner, then compare what the learner can do alone.",
+        "q": "Which kind of help should the course use when a learner gets stuck?",
         "options": [
           {
             "text": "Give a hint about the step they are stuck on, then ask them to try again.",
@@ -430,8 +441,8 @@ ailReady(function () { (function () {
         "title": "Workflow Station",
         "x": 84,
         "icon": "<rect x=\"3\" y=\"4\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"15\" y=\"4\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"9\" y=\"15\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M9 6.5h6M18 9v3h-6v3\"/>",
-        "line": "A faster task does not always mean a faster process. Look at what happens between people.",
-        "q": "Your team now uses AI for email and first drafts. Each person saves time, but projects still finish on the same dates. What do you try first?",
+        "line": "Everyone on your team writes faster with AI, but projects finish on the same dates. Try each change and watch the finish day.",
+        "q": "Which change do you make first?",
         "options": [
           {
             "text": "Share more prompts and shortcuts so each person can save even more time.",
@@ -439,9 +450,9 @@ ailReady(function () { (function () {
             "fb": "This helps each person, but the wait between people stays the same."
           },
           {
-            "text": "Map how one project moves between people, then redesign one handoff with an owner and a review step.",
+            "text": "Fix the wait for approval. Name one person who approves, with a checklist and a set day.",
             "result": "correct",
-            "fb": "The delay sits in the shared steps. Fixing one handoff with a clear owner changes the process itself."
+            "fb": "Most of the time was spent waiting. A clear owner and a set day changed the finish date."
           },
           {
             "text": "Add a second AI tool, since the first one has not made projects faster.",
@@ -515,21 +526,56 @@ ailReady(function () { (function () {
   function count() { var n = 0; for (var k in done) { if (done[k]) n++; } return n; }
   function updateProg() { prog.textContent = 'Stations complete: ' + count() + ' of ' + LAB.stations.length; }
 
+  /* What people try at each station before they decide. All of it is made up. */
+  var seen = {};
+  var SEE = {
+    how: function (box) {
+      var A = ['The Harvest Festival was started by <b>Margaret Ellis</b> in 1962.', 'The Harvest Festival was started by <b>Thomas Reed</b>, a local farmer, in 1971.', 'The Harvest Festival was started by <b>Ruth Alvarez</b> in 1958.'], n = 0;
+      box.innerHTML = '<h2>Ask: "Who started our town\'s Harvest Festival?"</h2><p>The AI has no records from this town.</p><button type="button" class="ail-btn" id="seeAsk">Ask the AI</button><div id="seeOut" aria-live="polite"></div>';
+      $('seeAsk').onclick = function () {
+        $('seeOut').insertAdjacentHTML('beforeend', '<div class="bub">' + A[n] + '</div>'); n++; seen.how = n; this.textContent = 'Ask again';
+        if (n === 3) { this.hidden = true; $('seeOut').insertAdjacentHTML('beforeend', '<p style="margin-top:14px"><b>Three answers, and each one sounds sure.</b> For each word, the AI picks from words that are likely to come next. In this example, no name was much more likely than another:</p><div class="odds"><span>Margaret</span><i style="width:24%"></i><span>Thomas</span><i style="width:21%"></i><span>Ruth</span><i style="width:19%"></i><span>Other names</span><i style="width:36%"></i></div>'); ask('how'); }
+      };
+    },
+    verify: function (box) {
+      var N = [['Eastside', 'Most of those sign-ups came from one big event. Our room closes in March for repairs.'], ['Lakeview', 'We have a waiting list, and a room is free every evening.'], ['Hilltop', 'We love this idea! We won\'t have staff for it until next year.']];
+      box.innerHTML = '<h2>The AI says: "Choose Eastside. It has the strongest demand."</h2><table><thead><tr><th scope="col">Site</th><th scope="col">Sign-ups</th></tr></thead><tbody><tr><td>Eastside</td><td>120</td></tr><tr><td>Lakeview</td><td>95</td></tr><tr><td>Hilltop</td><td>88</td></tr></tbody></table><p>The AI read this table. It hasn\'t seen the notes.</p><div id="seeB">' + N.map(function (x, i) { return '<button type="button" class="ail-btn alt" data-i="' + i + '">Read the ' + x[0] + ' note</button>'; }).join('') + '</div><div id="seeOut" aria-live="polite"></div>';
+      seen.verify = 0;
+      $('seeB').onclick = function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; b.disabled = true; b.style.opacity = .6; seen.verify++; var x = N[+b.dataset.i]; $('seeOut').insertAdjacentHTML('beforeend', '<div class="bub"><b>' + x[0] + ':</b> "' + x[1] + '"</div>'); };
+      ask('verify');
+    },
+    learn: function (box) {
+      var H = [['Give the answer', '"You have $250 left to save."', 'The learner moves on right away.', 'Gets stuck on the same step. They never did it themselves.'], ['Show every step', '"$1,200 minus $700 rent is $500. Then $500 minus $250 for food is $250."', 'The learner reads it, nods and moves on.', 'Remembers part of it. Reading the steps felt like knowing them.'], ['Give a hint', '"You took out the rent. What else do you pay for every month?"', 'The learner takes longer and gets it.', 'Solves it. They have already done the hard step once.']], k = {};
+      box.innerHTML = '<h2>The problem: "I make $1,200. Rent is $700 and food is $250. How much can I save?"</h2><p>The learner got as far as $500 and stopped.</p><div id="seeB">' + H.map(function (x, i) { return '<button type="button" class="ail-btn alt" aria-pressed="false" data-i="' + i + '">' + x[0] + '</button>'; }).join('') + '</div><div id="seeOut" aria-live="polite"></div>';
+      $('seeB').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; press(b); var x = H[+b.dataset.i]; $('seeOut').innerHTML = '<div class="bub"><b>The helper says:</b> ' + x[1] + '</div><p><b>During practice:</b> ' + x[2] + '</p><p><b>Next week, without the helper:</b> ' + x[3] + '</p>'; k[b.dataset.i] = 1; if (Object.keys(k).length === 3) ask('learn'); };
+    },
+    workflow: function (box) {
+      var F = { now: [2, 5, 1, 5, 1], 0: [1, 5, 1, 5, 1], 1: [2, 5, 1, 1, 1], 2: [2, 5, .5, 5, 1] }, L = ['Draft', 'Wait for feedback', 'Revise', 'Wait for approval', 'Publish'], k = {};
+      box.innerHTML = '<h2>One project, start to finish</h2><p class="key"><b>Working</b><b>Waiting</b></p><div class="flow" id="seeF" role="img"></div><p class="day" id="seeD" aria-live="polite"></p><p>Try each change:</p><div id="seeB"><button type="button" class="ail-btn alt" aria-pressed="false" data-i="0">Share more prompts</button><button type="button" class="ail-btn alt" aria-pressed="false" data-i="1">Fix the approval step</button><button type="button" class="ail-btn alt" aria-pressed="false" data-i="2">Add a second AI tool</button></div>';
+      function show(f, first) { var t = f.reduce(function (a, b) { return a + b; }, 0); $('seeF').innerHTML = f.map(function (d, i) { return '<span class="' + (i % 2 ? 'w' : '') + '" style="--d:' + d + '"></span>'; }).join('') + (t < 14 ? '<span style="--d:' + (14 - t) + ';background:none"></span>' : ''); $('seeF').setAttribute('aria-label', f.map(function (d, i) { return L[i] + ' ' + d + ' days'; }).join(', ')); $('seeD').textContent = first ? 'Today: ' + t + ' days, and 10 of them are waiting' : 'Now it takes ' + t + ' days'; }
+      show(F.now, true);
+      $('seeB').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; press(b); show(F[b.dataset.i]); k[b.dataset.i] = 1; if (Object.keys(k).length === 3) ask('workflow'); };
+    }
+  };
+  function press(b) { Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b); }); }
+  function ask(id) { if (current === id && !done[id]) task.hidden = false; }
+  var current = '';
+
   function openStation(st) {
+    current = st.id; $('ailSee').hidden = true; $('ailSee').innerHTML = '';
     LAB.stations.forEach(function (s) { btns[s.id].classList.remove('active'); });
     btns[st.id].classList.add('active');
     if (done[st.id]) { task.hidden = true; say("You've completed " + st.title + ". " + (count() === LAB.stations.length ? LAB.allDone : LAB.next)); return; }
     task.hidden = true; fb.hidden = true; $('ailRes').hidden = true; opts.innerHTML = '';
-    say(st.line, function () {
-      qEl.textContent = st.q;
-      st.options.forEach(function (o, i) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'ail-opt'; b.textContent = o.text;
-        b.addEventListener('click', function () { choose(st, o, i); });
-        opts.appendChild(b);
-      });
-      task.hidden = false;
+    qEl.textContent = st.q;
+    st.options.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ail-opt'; b.textContent = o.text;
+      b.addEventListener('click', function () { choose(st, o, i); });
+      opts.appendChild(b);
     });
+    say(st.line);
+    $('ailSee').hidden = false; SEE[st.id]($('ailSee'));
   }
 
   function choose(st, o, i) {
@@ -542,7 +588,7 @@ ailReady(function () { (function () {
     fb.className = 'ail-fb ' + o.result; fb.hidden = false;
     $('ailRes').innerHTML = '<strong>What the research says.</strong> ' + st.research + '<br><a target="_blank" rel="noopener" href="' + st.url + '">' + st.cite + ' (opens in a new tab)</a>';
     $('ailRes').hidden = false;
-    fb.textContent = { correct: 'Best choice. ', partial: 'Partly there. ', incorrect: 'Not the best choice. ' }[o.result] + o.fb;
+    fb.textContent = { correct: 'Best choice. ', partial: 'Partly there. ', incorrect: 'Not the best choice. ' }[o.result] + o.fb + (st.id === 'verify' ? (seen.verify < 3 ? ' You decided after reading ' + seen.verify + ' of 3 notes.' : ' You read all three notes before deciding.') : '');
     done[st.id] = true; btns[st.id].classList.add('done');
     log.push({ apply: st.apply, title: st.title, chose: o.text, result: o.result });
     if (o.result === 'correct') cheer();
@@ -554,7 +600,7 @@ ailReady(function () { (function () {
   }
 
   function finish() {
-    task.hidden = true; finishBtn.hidden = true;
+    task.hidden = true; finishBtn.hidden = true; $('ailSee').hidden = true;
     var right = 0, html = '<h2>Your lab path</h2>';
     log.forEach(function (r) {
       if (r.result === 'correct') right++;
@@ -573,7 +619,7 @@ ailReady(function () { (function () {
   function reset() {
     done = {}; log = [];
     LAB.stations.forEach(function (s) { btns[s.id].classList.remove('done', 'active'); });
-    sum.hidden = true; againBtn.hidden = true; finishBtn.hidden = true; task.hidden = true;
+    sum.hidden = true; againBtn.hidden = true; finishBtn.hidden = true; task.hidden = true; $('ailSee').hidden = true; current = '';
     updateProg();
     say(LAB.intro);
   }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run the Day: Virtual support team</title>
+<title>Run the Day: Virtual support team | Nicole Reid, Ph.D.</title>
 <meta name="claude:search" content="An animated leadership game with no quiz questions. You lead a virtual customer support team for one day from a tablet with messages, team, calendar and an AI assistant called Nova. Eight people work from their own homes in different time zones, answering phone calls, chats and emails, and react to what you do.">
 <meta name="description" content="Lead a customer support team that works from home. Run one day from a tablet and see what your choices cause.">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 .stage{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:28px;padding:20px max(24px,calc(50vw - 680px));align-items:center}
 .floor{color:#fff;align-self:center}
-.topline{display:flex;justify-content:space-between;align-items:baseline;flex-direction:row-reverse;margin-bottom:12px}
+.topline{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .topline a{color:#cfe6e4;display:inline-flex;min-height:44px;align-items:center}
 .topline h1{font-size:2rem}
 .scene{border-radius:14px;overflow:hidden;background:#f3e6d0;line-height:0}
@@ -255,7 +255,7 @@ table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6
 <a class="skip" href="#tab">Skip to the tablet</a>
 <div id="stage" class="stage" role="main">
   <section class="floor" aria-label="The team, each at home">
-    <div class="topline"><a href="index.html">Nicole Reid, Ph.D.</a><h1>Run the Day <span class="tagp">Virtual support team</span></h1></div>
+    <div class="topline"><a href="work.html#run-the-day-virtual">Back to Work</a><h1>Run the Day <span class="tagp">Virtual support team</span></h1></div>
     <div class="scene" id="scene"></div>
     <dl class="gauges">
       <div><dt><span class="wd">Customers </span><span class="wl">waiting</span></dt><dd id="g-left">15</dd><dd class="aim" id="goal">Goal: 30 or fewer at 4:00</dd></div>
@@ -564,7 +564,7 @@ table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6
     $('#stage').classList.toggle('stopped',paused||!running);
     effects(quiet&&opening);draw(opening,to);drawScene(opening&&quiet);light();if(news)say(news.t,news.at||'all',news.good)};
   let trail=[];
-  const goBack=()=>{if(!running){location.href='index.html#work';return}if(view==='home'){running=false;view='start';save();return sync(true)}if(sheet){sheet=null;return sync(true,view==='team'?'pairo':'fwdo')}const t=trail.pop()||['home',null];open(t[0],t[1],true)};
+  const goBack=()=>{if(!running){location.href='work.html#run-the-day-virtual';return}if(view==='home'){running=false;view='start';save();return sync(true)}if(sheet){sheet=null;return sync(true,view==='team'?'pairo':'fwdo')}const t=trail.pop()||['home',null];open(t[0],t[1],true)};
   /* If nobody taps for two and a half seconds, say what can be done here and point at it. It names the controls, never the best choice. */
   const nextStep=()=>{const q=k=>'[data-k="'+k+'"]';
     if(view==='start')return ['',q('go')];
@@ -653,7 +653,7 @@ table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6
       +'<div id="after"'+(picks.length>1?' hidden':'')+'><h2>What made the difference</h2><p class="lead" id="seen"></p>'+(main.length?main.map(f=>cause(f,base)).join(''):'<p class="lead">No single decision changed the day much.</p>')
       +'<details class="more"><summary>See more about your day</summary>'+rest.map(f=>cause(f,base)).join('')
         +'<h3>Customers waiting, all day</h3><div class="key"><span><i></i>Your day</span><span><i class="k2"></i>If you had done nothing</span></div><div class="cw" id="cw">'+chart(base.hist,none.hist)+'</div><details><summary>See the numbers</summary><table><tr><th>Time</th><th>Your day</th><th>Untouched</th></tr>'+[60,120,180,240,300,360,420,479].map(m=>'<tr><th>'+(m===479?'4:00':clockOf(m))+'</th><td>'+base.hist[m]+'</td><td>'+none.hist[m]+'</td></tr>').join('')+'</table></details></details>'
-      +'</div><div class="acts"><button class="btn alt" type="button" id="again">Start the day over</button><a class="btn alt" href="index.html#work">Back to the portfolio</a></div>'
+      +'</div><div class="acts"><button class="btn alt" type="button" id="again">Start the day over</button><a class="btn alt" href="work.html#run-the-day-virtual">Back to Work</a></div>'
       +'<p class="fine">Wrenfield Home, its people and its numbers are made up, and so are the rules that decide what happens. They don\'t predict a real workplace. Designed by Nicole Reid, Ph.D.</p></div></div>';
     scrollTo(0,0);$('#rh').focus({preventScroll:true});
     $('#up').addEventListener('click',()=>startDay());$('#again').addEventListener('click',()=>startDay());

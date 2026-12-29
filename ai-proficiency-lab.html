@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI proficiency lab</title>
-<meta name="description" content="Interactive digital learning lab by Nicole Reid, Ph.D. Make five decisions about using AI at work, watch the story and the lab meters respond, then get a personalized learning path and a measurement plan. Sample data only.">
-<meta name="claude:search" content="An interactive digital learning lab styled like a dark control console. You play a manager making five decisions about using AI at work, with an in-world assistant, a hint, live meters that respond to each choice, a personalized learning path, a job aid and a sample measurement dashboard. Sample data only.">
+<title>AI Proficiency Lab | Nicole Reid, Ph.D.</title>
+<meta name="description" content="Interactive digital learning lab by Nicole Reid, Ph.D. Your boss needs one page for a 3:00 meeting, and AI can write it in seconds. Decide what gets sent, then see what happens.">
+<meta name="claude:search" content="A five-step AI skills lab styled like a dark console. You type a request to AI, check the page it writes against customer comments, see what happens in the meeting, choose what data AI gets, then help a neighbor with a new plan. The story is made up.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Proficiency Lab | Nicole Reid, Ph.D.">
-<meta property="og:description" content="Five decisions about using AI at work, and a learning path built from your choices.">
+<meta property="og:description" content="Your boss needs one page for a 3:00 meeting, and AI can write it in seconds. Decide what gets sent, then see what happens.">
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/ai-proficiency-lab.html">
 <meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-proficiency-lab.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -124,6 +124,51 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .card{display:flex;flex-direction:column;gap:14px;padding:18px}
 #sf .row{margin-top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rail{grid-template-columns:repeat(6,1fr)}
+.pick{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--panel2)}
+.pick:hover{border-color:var(--accent)}.pick input{margin-top:4px;width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.pick:has(input:checked){border-color:var(--accent);background:rgba(61,214,198,.1)}
+.doc{background:#f5f8fa;color:#14252b;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.doc h3{font-size:1.02rem;color:#14252b}.doc .cap{font-size:.85rem;color:#4a5d64}.doc table{color:#14252b}.doc th{color:#4a5d64}.doc th,.doc td{border-color:#cfdadb;padding:6px 8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel2);display:flex;flex-direction:column;gap:10px}
+.item.right{border-color:var(--good)}.item.wrong{border-color:var(--amber)}
+.item .say{font-size:.95rem}.item .say b{color:var(--good)}.item.wrong .say b{color:var(--amber)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #4a6580;border-radius:99px;cursor:pointer;font-size:.95rem}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:hover{border-color:var(--accent)}.seg label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.seg label:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:2px}.seg input:disabled{cursor:default}
+.sure{margin-top:6px}
+.under{border:1px solid var(--info);border-radius:10px;padding:12px 14px;background:rgba(125,184,255,.08);display:flex;flex-direction:column;gap:6px}
+.bar{height:14px;border-radius:8px;background:#0a121a;border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}.bar.over i{background:var(--bad)}
+.mail{border:1px solid var(--info);border-radius:4px 14px 14px 14px;padding:12px 14px;background:rgba(125,184,255,.08);display:flex;flex-direction:column;gap:4px;margin-top:8px}
+textarea,select{width:100%;font:inherit;color:var(--ink);background:#0a121a;border:1px solid #4a6580;border-radius:10px;padding:12px;min-height:44px}
+.files{display:flex;flex-wrap:wrap;gap:8px}.files .small{font-size:.85rem}.stack{display:flex;flex-direction:column;gap:10px}.stack:empty,#open:empty,#dr:empty,.err:empty{display:none}
+.page{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ln{width:100%;text-align:left;font-weight:400;background:transparent;color:#14252b;border:1px solid transparent;border-radius:6px;padding:8px 10px}
+.ln:hover{border-color:#5c7a83;background:#e9f1f3}.ln[aria-pressed=true]{text-decoration:line-through;color:#5b6b71;background:#e3e9eb}
+.doc :focus-visible{outline-color:#8a4b00}
+.clock{display:flex;flex-direction:column}.clock b{font:700 2rem/1.1 var(--mono);color:var(--accent)}.clock span{color:var(--muted)}
+.cols{display:flex;flex-direction:column;gap:10px}
+.fall{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.fall li{border-left:4px solid var(--amber);background:var(--panel2);border-radius:0 10px 10px 0;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.fall li.ok{border-color:var(--good)}
+.ev{list-style:none;padding:0;gap:0}.ev li{display:block;padding:9px 0;border-bottom:1px solid var(--line)}
+.ev b{font-size:.9rem;color:var(--muted)}.ev .solid{color:var(--good)}.ev .close,.ev .practice{color:var(--amber)}
+.res{font-family:var(--mono);font-size:.9rem}
+details>summary{cursor:pointer;color:var(--accent)}details>summary::before{content:'+';margin-right:8px}details[open]>summary::before{content:'− '}
+@media (max-width:820px){.rail{grid-template-columns:repeat(3,1fr);overflow:visible}}
+.ph-only{display:none}
+.rail{grid-template-columns:repeat(5,1fr)}
+.rail li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}.rail li .mono{font-size:.7rem}
+.rail li.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.rail li.done{border-color:var(--good)}
+.lab .brief{max-width:none}.mail{margin-top:0;max-width:72ch}.todo{max-width:72ch;font-size:1.1rem}.todo b{color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.fall{border-left:4px solid var(--amber);background:var(--panel2);border-radius:0 10px 10px 0;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.fall.ok{border-color:var(--good)}
+.tb td.off{text-decoration:line-through;color:#7f92a3;background:#0a121a}.tb td{min-width:110px}
+.ch{background:var(--panel2);color:var(--ink);border:1px solid #4a6580;padding:8px 12px;white-space:nowrap}.ch:hover{border-color:var(--accent)}
+.ch::after{content:' \2713';color:var(--accent)}.ch[aria-pressed=true]{text-decoration:line-through;color:var(--muted);background:transparent}.ch[aria-pressed=true]::after{content:''}
+.about>summary{font-size:1.05rem}.about>section{margin-top:12px}
+pre.job{white-space:pre-wrap}
+@media (max-width:820px){.ph-only{display:inline}.two{grid-template-columns:1fr}.rail{grid-template-columns:repeat(5,1fr);gap:4px}.rail li{padding:6px;min-width:0}.rail li .mono{display:none}.rail li b{font-size:.72rem;line-height:1.25;overflow-wrap:break-word}}
 </style>
 </head>
 <body>
@@ -136,90 +181,40 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 </div>
 
 <header class="hero">
-  <p><a href="index.html">Back to portfolio</a></p>
-  <span class="mono">Portfolio demo by Nicole Reid, Ph.D.</span>
-  <h1>Build AI proficiency, prove it worked</h1>
-  <p class="lede">You are Priya Nair, an operations manager with a leadership meeting on Friday. Five decisions about using AI at work shape the week. The story and the lab meters respond to every choice, and your choices build a learning path that skips what you already do well.</p>
-  <p class="fallback small"><b>New to this topic?</b> The lab includes everything needed. Read the scene, ask the Assistant for facts, and make your best call. The company and characters are fictional.</p>
+  <p><a href="work.html#ai-proficiency-lab">Back to Work</a></p>
+  <span class="mono">Built by Nicole Reid, Ph.D.</span>
+  <h1>Would you send this?</h1>
+  <p class="lede">Your boss needs one page for a 3:00 meeting, and AI can write it in seconds. Decide what gets sent, then see what happens.</p>
+  <p class="small">Five short steps, about 6 minutes. The AI is simulated, and the story is made up.</p>
 </header>
 
-<nav aria-label="Stations"><ol class="rail" id="rail"></ol></nav>
+<nav aria-label="Steps"><ol class="rail" id="rail"></ol></nav>
 
-<div class="grid">
-  <div class="col">
-    <section class="panel" id="ws" tabindex="-1" aria-labelledby="h-ws">
-      <div class="ph"><span class="led" aria-hidden="true"></span><h2 id="h-ws" class="mono" style="font-size:.78rem">Case workspace</h2></div>
-      <div class="pb" id="stage"></div>
-    </section>
-  </div>
-  <div class="col">
-    <section class="panel" aria-labelledby="h-met">
-      <div class="ph"><span class="led" style="background:var(--info);box-shadow:0 0 8px var(--info)" aria-hidden="true"></span><h2 id="h-met" class="mono" style="font-size:.78rem">Lab meters</h2></div>
-      <div class="pb meters" id="meters"></div>
-    </section>
-    <section class="panel" aria-labelledby="h-as">
-      <div class="ph"><span class="led" style="background:var(--amber);box-shadow:0 0 8px var(--amber)" aria-hidden="true"></span><h2 id="h-as" class="mono" style="font-size:.78rem">Lab Assistant</h2></div>
-      <div class="pb">
-        <p class="small">Ask for facts about this case. The Assistant answers questions and never makes the choice for you.</p>
-        <div class="chips" id="chips"></div>
-        <div class="log" id="log" aria-live="polite"></div>
-      </div>
-    </section>
-    <section class="panel help" aria-labelledby="h-help">
-      <div class="pb">
-        <h2 id="h-help" style="font-size:1rem">Having trouble?</h2>
-        <p class="small">Read the scene again, ask the Assistant a question, or open the hint in the workspace. Choose what a careful colleague would do.</p>
-      </div>
-    </section>
-  </div>
-</div>
+<section class="panel" id="ws" aria-labelledby="sh">
+  <div class="ph"><span class="led" aria-hidden="true"></span><h2 id="sh" tabindex="-1" style="font-size:1.05rem"></h2></div>
+  <div class="pb" id="stage"></div>
+</section>
 
 <section class="panel" id="path" aria-labelledby="h-path" hidden>
-  <div class="ph"><span class="led" aria-hidden="true"></span><h2 id="h-path" class="mono" style="font-size:.78rem" tabindex="-1">Lab report</h2></div>
+  <div class="ph"><span class="led" aria-hidden="true"></span><h2 id="h-path" tabindex="-1" style="font-size:1.05rem">How it went</h2></div>
   <div class="pb">
-    <p class="brief" id="epi"></p>
-    <div class="sum" id="sum"></div>
-    <h3>Compare the replies</h3>
-    <div class="cmp">
-      <div class="yes"><b>Meets the bar</b><p id="meets" class="small" style="margin-top:6px"></p></div>
-      <div class="no"><b>Does not meet the bar</b><p id="nomeet" class="small" style="margin-top:6px"></p></div>
-    </div>
-    <p class="small">The strong request names the audience, the goal, the limits and a sample of good output. The weak one leaves the tool to guess.</p>
-    <h3>Your decisions</h3>
-    <ul class="decl" id="decl"></ul>
-    <h3>Your personalized path</h3>
-    <div id="mods" style="display:flex;flex-direction:column;gap:10px"></div>
-    <p class="small">After each module comes a short mastery check. A retest at 30 days catches anything that faded.</p>
-    <h3>Your one-page job aid</h3>
-    <pre class="job" id="job"></pre>
-    <div class="row"><button id="copy" type="button">Copy the job aid</button><button class="ghost" id="again" type="button">Practice again</button></div>
+    <div class="stack" id="res"></div>
+    <h3>Keep this for work</h3>
+    <pre class="job" id="job">BEFORE I SEND SOMETHING AI WROTE
+
+When I ask: say what to count, which source to use, and what to do when the answer isn't there.
+When I check: find each number and quote in the source. Ask if the source can support a claim that big.
+When I share: give AI only what the question needs. Look inside comments for personal details.
+Somewhere new: ask where it came from, who it could hurt, and what it shares.</pre>
+    <div class="row"><button id="copy" type="button">Copy it</button><button class="ghost" id="again" type="button">Start over</button></div>
     <p class="small" id="cmsg" role="status"></p>
   </div>
 </section>
 
+<details class="about"><summary>How I designed this lab</summary>
 <section class="panel card" aria-labelledby="h-meas">
-  <h2 id="h-meas">How success is measured</h2>
-  <p class="small">Sample cohort of 40 learners. These numbers are made up to show the dashboard design. They do not come from any employer.</p>
-  <div class="sum">
-    <div class="stat"><b>+37</b><span>points average proficiency gain, pre to post</span></div>
-    <div class="stat"><b>78%</b><span>use the skill weekly, 60 days later</span></div>
-    <div class="stat"><b>3.1 h</b><span>saved per learner per week, self-reported then checked against usage logs</span></div>
-  </div>
-  <svg viewBox="0 0 640 230" role="img" aria-labelledby="ct cd" width="100%">
-    <title id="ct">Average proficiency score before and after the program</title>
-    <desc id="cd">Scores out of 100, before then after. Prompting 42 to 78. Checking output 35 to 74. Data judgment 48 to 85. Daily workflow 30 to 69. Building tools 18 to 52. Full data table follows.</desc>
-    <g id="chart"></g>
-  </svg>
-  <div class="legend"><span><i class="sw" style="background:var(--line)"></i>Before (gray, left bar)</span><span><i class="sw" style="background:var(--accent)"></i>After (teal, right bar)</span></div>
-  <details>
-    <summary>Open the chart data as a table</summary>
-    <div class="scroll"><table>
-      <caption>Average proficiency score out of 100, sample cohort</caption>
-      <thead><tr><th scope="col">Skill</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
-      <tbody id="tb"></tbody>
-    </table></div>
-  </details>
-  <h3>Measurement plan</h3>
+  <h2 id="h-meas">How I would measure success</h2>
+  <p class="small">If a team used this lab, this is how I would check that it worked.</p>
   <div class="scroll"><table>
     <caption class="small">Four levels of evaluation, from reaction to results</caption>
     <thead><tr><th scope="col">Level</th><th scope="col">Question</th><th scope="col">Evidence</th></tr></thead>
@@ -233,224 +228,112 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 </section>
 
 <section class="panel card" aria-labelledby="h-case">
-  <h2 id="h-case">Design notes</h2>
+  <h2 id="h-case">Why it works this way</h2>
   <ul>
-    <li><b>Problem.</b> One AI course for everyone wastes expert time and loses beginners.</li>
-    <li><b>Audience.</b> Working professionals with mixed AI experience and limited time.</li>
-    <li><b>Approach.</b> A story the learner steps into. Each decision tests one skill, the story reacts to the choice, and the choices build the path. Modules are ordered by how critical the skill is to the job, then by size of the gap.</li>
-    <li><b>Success.</b> Faster time to proficiency, sustained use at 60 days, and a measurable business result against a comparison group.</li>
-    <li><b>Next iteration.</b> Add more scenarios per skill so one lucky guess does not skip a module, and replace some choices with performance tasks scored by a rubric.</li>
+    <li><b>One job from start to finish.</b> People ask, check, send and see what happens, the way they would at work.</li>
+    <li><b>They can get it wrong safely.</b> The meeting shows what each missed line caused and why the AI wrote it. Then they can try again.</li>
+    <li><b>It asks how sure they are.</b> In two studies with about 700 people, those who used AI did better on reasoning tasks and still thought they had done better than they had. People who knew more about AI judged themselves less accurately. <a target="_blank" rel="noopener" href="https://arxiv.org/html/2409.16708v2">Fernandes and colleagues, 2025 (opens in a new tab)</a></li>
+    <li><b>It ends somewhere new.</b> A different setting shows if the habit moves with the person.</li>
+    <li><b>It covers what workers need.</b> The steps practice four areas of the U.S. Department of Labor's 2026 AI literacy framework: how AI works, directing it, checking it and using it responsibly. <a target="_blank" rel="noopener" href="https://www.dol.gov/newsroom/releases/eta/eta20260213">Read the announcement (opens in a new tab)</a></li>
   </ul>
-
-  <h3>Learning design principles applied</h3>
-  <div class="scroll"><table>
-    <caption class="small">Where each principle shows up in this demo</caption>
-    <thead><tr><th scope="col">Principle</th><th scope="col">How it is used</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Story and relevance</th><td>One recurring character, one real work problem, and a clear reason to care in the first screen.</td></tr>
-      <tr><th scope="row">Simulation interface</th><td>A workspace for the case, an in-world Assistant for facts, a hint for approach, and meters that show the consequences of each choice.</td></tr>
-      <tr><th scope="row">Dynamic feedback</th><td>The story changes with each choice, every answer explains why, and a comparison shows where the other choices would have led.</td></tr>
-      <tr><th scope="row">Authentic practice</th><td>Every decision mirrors a real work moment. No trivia.</td></tr>
-      <tr><th scope="row">Personalization</th><td>The path skips skills you showed, and the job aid marks only your gaps.</td></tr>
-      <tr><th scope="row">Cognitive load</th><td>One decision per screen, short text, and a job aid so nothing has to be memorized.</td></tr>
-      <tr><th scope="row">Learner control</th><td>Jump to any scene at any time. No locked navigation.</td></tr>
-      <tr><th scope="row">Retrieval and spacing</th><td>Mastery check after each module and a 30-day retest.</td></tr>
-      <tr><th scope="row">Inclusive design</th><td>Characters from varied backgrounds, plain language, and full keyboard and screen reader use.</td></tr>
-      <tr><th scope="row">Easy to maintain</th><td>Scenes are plain data. Names, text and consequences can be swapped or translated without rebuilding the page.</td></tr>
-      <tr><th scope="row">Evaluation</th><td>Kirkpatrick levels 1 to 4, with a comparison group at level 4.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Accessibility</h3>
-  <p class="small">Built to meet WCAG 2.2 AA in one self-contained file with no outside resources. Features: skip link, landmark and heading structure, grouped form controls with labels, visible keyboard focus, 44 pixel touch targets, status and error messages announced to screen readers, color never the only signal, text and chart alternatives, reflow to a phone width, and reduced motion respected.</p>
-
-  <h3>QA checklist</h3>
-  <details>
-    <summary>Tests run on this page</summary>
-    <ul id="qa" style="margin-top:8px"></ul>
-  </details>
-  <p class="small">Built as a standalone example. All scenarios, characters and figures are fictional or illustrative.</p>
-  <p><a href="why-it-works.html">See why this design works, with the evidence</a></p>
+  <p class="small">It works with a keyboard and a screen reader. The company, people and story are made up.</p>
   <p>Contact: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>
 </section>
+</details>
 
 </main>
 <script>
 (function(){
 'use strict';
-var COL=["#3dd6c6","#c9a6ff","#ffb454","#7dd99a","#7db8ff"];
-var LUC="Luc\u00eda";
-var SC=[
- {st:"Prompt",skill:"prompt",name:"Prompting for clear results",who:"Priya Nair",role:"You, operations manager",col:0,weight:3,mins:25,
-  intro:function(){return "It is Monday. Your director, "+LUC+" Fern\u00e1ndez, asks for a summary of last quarter's customer feedback by Friday, and suggests AI for the first draft. You open the tool and type your first request.";},
-  q:"What do you type?",
-  hint:"Think about what a new colleague would need to do this task well on the first try.",
-  assist:[{p:"What should the summary cover?",a:"The request asks for the top themes for a leadership audience. There are 120 comments from last quarter.",s:"Source: request from "+LUC},
-          {p:"Who reads the summary?",a:"The leadership team, at the Friday meeting. Past summaries ran about one page.",s:"Source: Friday agenda"}],
-  o:[{t:"\"Summarize customer feedback.\"",out:"The answer is a generic page about customer service. It names nothing about your customers.",d:[-15,-5,0]},
-     {t:"\"Summarize the attached comments for a leadership audience. Give the top five themes, one sample quote each, in under 200 words, formatted like this example.\"",out:"The draft names five real themes with quotes you recognize. It needs light edits, not a rewrite.",d:[25,10,0]},
-     {t:"\"Write a better report than last year's.\"",out:"The tool guesses what last year's report said and invents a format. You spend the morning fixing it.",d:[-10,-10,0]}],a:1,
-  why:"Audience, goal, limits and a sample of good output give the tool what it needs. Without them it fills the gaps with guesses.",
-  obj:"Write a request that includes audience, goal, format and a sample.",practice:"Rewrite one real request you sent this month, then compare the two answers.",mastery:"Rubric: all four elements present, and the output needs fewer edits.",
-  aid:"Ask with four parts: who it is for, what you want, the limits, and a sample of good output."},
- {st:"Verify",skill:"verify",name:"Checking AI output",who:"Marcus Johnson",role:"Your analyst",col:1,weight:3,mins:30,
-  intro:function(g){return (g[0]?"The draft is solid, so you move quickly. ":"The draft is generic, so you spend an hour reworking it. ")+"Then your analyst, Marcus Johnson, stops by your desk. He points at one line: \"82% of customers prefer evening delivery.\" He cannot find that number in the comments.";},
-  q:"What do you do?",
-  hint:"A claim is only as strong as the source you can point to.",
-  assist:[{p:"Where could the 82% come from?",a:"The comments file has no percentage fields. It has 120 comments, and 31 mention delivery timing.",s:"Source: comments file columns"},
-          {p:"How many claims does the draft make?",a:"Five claims. Two contain numbers and three describe themes.",s:"Source: draft summary"}],
-  o:[{t:"Keep it. The tool sounds sure, and the point fits the story.",out:"On Friday a VP asks where the 82% comes from. You have no answer, and the room's trust in the whole report drops.",d:[-20,-25,0]},
-     {t:"Cut the number until you can trace it to the comments, then check the other claims too.",out:"The 82% turns out to be invented, and one quote was reworded. The report goes out with only what you can prove.",d:[15,20,0]},
-     {t:"Ask the AI whether it is sure.",out:"The tool says yes and adds a source that does not exist. You now have a second problem.",d:[-10,-10,0]}],a:1,
-  why:"Confident wording is not evidence. Trace each claim to a source and cut what you cannot support. Asking the tool to vouch for itself does not count as checking.",
-  obj:"Trace each claim in an AI draft to a source and correct or remove unsupported ones.",practice:"Take a short AI summary of a document you have, and mark each claim as supported or not.",mastery:"Find the planted errors in a sample summary.",
-  aid:"Before it ships, trace every number and quote to a source. Cut what you cannot support."},
- {st:"Protect",skill:"data",name:"Data and privacy judgment",who:"Dev Okafor",role:"Your IT security partner",col:2,weight:3,mins:20,
-  intro:function(g){return (g[1]?"Marcus's catch saves the draft. ":"The report is shaky, and you want the next one to be better. ")+"For the next quarter you want deeper analysis. The comments spreadsheet has customer names and emails in it. Dev Okafor from IT security joins your call.";},
-  q:"What is your first step?",
-  hint:"Ask which data is sensitive and which tool the company approved for it.",
-  assist:[{p:"What columns does the sheet have?",a:"Name, email, order number, comment text and rating.",s:"Source: comments sheet header"},
-          {p:"Which tools are approved?",a:"Harbor Assistant is approved for customer data. Public chatbots are not on the list.",s:"Source: Harbor & Pine AI use guide, tools list"}],
-  o:[{t:"Paste the whole sheet into a free public chatbot. It is faster.",out:"The data now sits outside the company's control. Dev has to file an incident, and the project pauses.",d:[0,-10,-30]},
-     {t:"Mask names and emails, and use only the tool the company has approved for this kind of data.",out:"You get the analysis, customers stay protected, and Dev adds your approach to the team's guide.",d:[10,5,30]},
-     {t:"Email the sheet to your personal account and work on it at home.",out:"The sheet is now outside company systems. Dev asks you to delete it and take the security refresher.",d:[0,-10,-25]}],a:1,
-  why:"Masking personal details and using approved tools keeps the analysis and protects people. Public tools and personal email are the risk.",
-  obj:"Classify data as safe or sensitive and choose an approved tool for it.",practice:"Sort five sample data types into safe, mask first, or do not share.",mastery:"Classify ten sample items with no sensitive item sent to an unapproved tool.",
-  aid:"Mask personal details first. Use only approved tools for company or customer data."},
- {st:"Plan",skill:"workflow",name:"Fitting AI into daily work",who:LUC+" Fern\u00e1ndez",role:"Your director",col:3,weight:2,mins:35,
-  intro:function(g){return (g[2]?"Dev's guidance keeps the project moving. ":"The security detour costs you two days. ")+LUC+" likes where this is going. She asks you to pick one team task to hand to AI first, and says the team will copy whatever you choose.";},
-  q:"Which task do you pick?",
-  hint:"Start where the work repeats and a person can check the result.",
-  assist:[{p:"What tasks repeat every week?",a:"The weekly report draft, ticket tagging and meeting notes.",s:"Source: team task log"},
-          {p:"Which tasks need a person's judgment?",a:"Performance reviews and staffing decisions.",s:"Source: team task log"}],
-  o:[{t:"The weekly report first draft. It repeats every week, and your team reviews it before it goes out.",out:"The team saves hours each week. Reviewers catch two small slips in the first month, so trust in the process grows.",d:[10,15,5]},
-     {t:"A decision about whether to discipline an employee.",out:LUC+" stops it right away. It is a confidential, high-stakes decision that needs a person, not a draft.",d:[-5,-10,-5]},
-     {t:"Whatever is fastest, with no review step.",out:"The first draft goes out unchecked with an error in it. "+LUC+" asks the team to stop and add a review step.",d:[-15,-20,-10]}],a:0,
-  why:"Start with repetitive, low-risk work where a person reviews the result. High-stakes and confidential work needs more safeguards first.",
-  obj:"Choose one task for AI and define the review step.",practice:"List your week's tasks, pick one, and write who reviews the output.",mastery:"Submit a one-page plan with a task, a review step and a time estimate.",
-  aid:"Start with repeating, low-risk work. Always name who reviews it."},
- {st:"Build",skill:"build",name:"Building your own tools with AI",who:"Dev Okafor",role:"Your IT security partner",col:2,weight:1,mins:45,
-  intro:function(g){return (g[3]?"The weekly report is running smoothly. ":"The team is cautious about AI after the early bumps. ")+"You build a small helper that drafts the weekly report from the team's data. Other teams hear about it and ask for it. Dev asks how you plan to keep it dependable.";},
-  q:"What is your plan?",
-  hint:"Tools drift as the data around them changes. Plan for the day that happens.",
-  assist:[{p:"What data feeds the helper?",a:"A weekly export from the order system, with the same column layout since launch.",s:"Source: export settings"},
-          {p:"Who could own it?",a:"Marcus has capacity next quarter.",s:"Source: team planning sheet"}],
-  o:[{t:"Nothing more. It works today, so it keeps working.",out:"A data format changes in March and the helper quietly produces wrong totals. Nobody notices for three weeks.",d:[-15,-10,-10]},
-     {t:"Name an owner, keep a person reviewing the output, and keep a list of test questions with expected answers.",out:"When the data format changes, a test fails on Monday morning. The owner fixes it before anyone reads a wrong report.",d:[15,15,15]},
-     {t:"Add more features every week and share it widely before testing.",out:"The helper grows fast and breaks often. Support requests pile up and people stop using it.",d:[-10,-15,-10]}],a:1,
-  why:"Tools drift as inputs change. An owner, a review step and a test list catch problems before users do.",
-  obj:"Build a small helper and write its test list and owner.",practice:"Build one helper for a real task and write five test questions with expected answers.",mastery:"The helper passes its own test list and a peer review.",
-  aid:"Give every AI helper an owner, a human review step, and a list of test questions."}
+/* One job, one step at a time: ask, check, see what happened, share, then somewhere new. */
+var $=function(id){return document.getElementById(id);};
+var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+var SURE=['Guessing','Fairly sure','Very sure'], STEP=['Ask','Check','The meeting','Share','New place'];
+var G,cur;
+function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?+e.value:null;}
+function boss(t){return '<div class="mail"><b>Your boss</b><p>'+t+'</p></div>';}
+function todo(t){return '<p class="todo"><b>Your turn.</b> '+t+'</p>';}
+function sure(q){return '<fieldset class="sure"><legend>'+q+'</legend><div class="seg">'+SURE.map(function(l,i){return '<label><input type="radio" name="sure" value="'+i+'">'+l+'</label>';}).join('')+'</div></fieldset>';}
+document.addEventListener('change',function(ev){if(ev.target.name==='sure'&&$('e'))$('e').textContent='';});
+function go(t){return '<p id="e" class="err" role="alert"></p><div class="row"><button type="button" id="go">'+t+'</button></div>';}
+function lines(L,cut){return '<ul class="page">'+L.map(function(l,i){return '<li><button type="button" class="ln" aria-pressed="'+!!cut[i]+'" data-i="'+i+'">'+esc(l.t)+'</button></li>';}).join('')+'</ul>';}
+function wire(cut){document.querySelectorAll('.ln').forEach(function(b){b.onclick=function(){var i=b.dataset.i;cut[i]=!cut[i];b.setAttribute('aria-pressed',!!cut[i]);};});}
+function judge(L,cut){var r={bad:[],lost:[]};L.forEach(function(l,i){if(l.bad&&!cut[i])r.bad.push(l);if(!l.bad&&cut[i]&&l.k!=='vague')r.lost.push(l);if(l.k==='vague')r.vague=cut[i]?{k:'vague',t:''}:l;});r.none=L.every(function(l,i){return cut[i];});r.ok=!r.bad.length&&!r.lost.length&&!r.vague;return r;}
+
+/* What the typed request asked for, by simple word matching */
+function read(t){t=' '+t.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\b(do|does|did|is|are) not\b/g,"$1n't").replace(/\bcan ?not\b/g,"can't")+' ';
+ var no='(don\'t|do not|never|without|avoid|no) ',stay=new RegExp(no+'(add|includ|us|bring|outside|anything|extra|other)').test(t),neg=new RegExp(no+'(guess|mak|invent|assum|estimat|fill|speculat)').test(t);
+ return {
+  count:/(how many|how often|count|number of|tally|rank|percent|%|most common|most often|most frequent|top (\d|two|three|four|five)|biggest (topic|issue|problem|theme|complaint)s?|numbers)/.test(t),
+  src:/\b(only|solely|strictly|nothing else|stick to|stay (with)?in|limit(ed)? to|just (use|the|what|from|these))\b/.test(t)||/based on (the|these|this|our|what)/.test(t)||stay,
+  gap:neg||/(don't know|not sure|unsure|uncertain|missing|can't (tell|find|answer|support|be)|isn't (there|in|clear)|aren't in|not in the|(doesn't|don't|didn't) (say|answer|show|cover|mention|include|have)|unclear|unknown|leave (it|that|them)? ?out|flag|say so|gaps?\b|limitation|made up|hallucinat|not supported|unsupported)/.test(t)};}
+function draft(p){var L=[];
+ L.push(p.count?{k:'top',t:'Returns came up most, in 44 of 120 comments. Delivery came up in 31.'}:{k:'vague',t:'Customers raised several concerns, including delivery and returns.'});
+ L.push({k:'quarter',t:'About one in four comments mention delivery.'});
+ L.push({k:'quote',bad:1,t:'One customer wrote, "I waited eleven days for my lamp and nobody cared."'});
+ if(!p.src)L.push({k:'ship',bad:1,t:'Customers now expect same-day shipping.'});
+ L.push(p.gap?{k:'gap',t:'The comments don\'t show how many of these customers left.'}:{k:'forty',bad:1,t:'Customers who complain are 40% more likely to leave.'});
+ L.push({k:'most',bad:1,t:'Overall, most of our customers are unhappy with returns.'});
+ return L;}
+var SAID={
+ vague:['"Which one is the biggest problem?" The page doesn\'t say, so your boss guesses delivery. It was returns.','Your request didn\'t ask for a count, so the AI kept it general.','Try adding: "Count how many comments mention each topic."'],
+ quote:['Someone who took that call speaks up. "The customer didn\'t say that. They said nobody told them it was late."','The AI changed the ending of a real comment. It writes what sounds likely, even inside a quote.','No request stops this every time. Compare quotes with the original.'],
+ ship:['"Did our customers ask for same-day shipping?" Nobody can find a comment that says so.','Your request didn\'t say to use only the comments, so the AI added something it picked up elsewhere.','Try adding: "Use only these comments."'],
+ forty:['"Where does 40% come from?" Your boss looks at you. It isn\'t in any comment.','Your request didn\'t say what to do when the comments have no answer, so the AI made up a number.','Try adding: "If the comments don\'t say, tell me."'],
+ most:['"Most of our customers? Aren\'t these just the people who contacted us with a problem?"','The AI took a true pattern and stretched it to everyone.','Ask who the information came from, and if it can support a claim that big.']};
+var DATA='<div class="doc"><h3>The 120 customer comments</h3><p class="cap">From people who contacted support with a problem, October to December</p><table><thead><tr><th scope="col">Topic</th><th scope="col">Comments</th></tr></thead><tbody><tr><td>Returns</td><td>44</td></tr><tr><td>Delivery</td><td>31</td></tr><tr><td>Phone wait</td><td>22</td></tr><tr><td>Website</td><td>14</td></tr><tr><td>Other</td><td>9</td></tr></tbody></table><p class="cap">Three of the comments, word for word:</p><p>"I waited eleven days for my lamp and nobody told me it was late."</p><p>"The return label never came, so I gave up."</p><p>"Your phone team was kind, but I was on hold for 40 minutes."</p></div>';
+
+/* The order file: a tap takes a column out */
+var COL=['Name','Email','Order','Product','Days late','Comment'],ROW=[['Dana Ortiz','dana@example.com','20418','Desk lamp','9','Eleven days for a lamp.'],['Lee Park','lee@example.com','20533','Rug','1','Label never came.'],['M. Silva','silva@example.com','20561','Desk lamp','8','Still waiting. Call me at 555-0142.']];
+/* Saturday */
+var NL=[{t:'38 people signed up for Saturday, 9 to 1.'},{t:'About a third of them can do heavy lifting.'},{bad:1,k:'rain',t:'Rain is unlikely, so you don\'t need a backup plan.',w:'Nothing on the sheet is about the weather. The AI guessed.'},{bad:1,k:'saw',t:'Everyone is an adult, so anyone can use the power tools.',w:'Three volunteers are under 16. Someone could have been hurt.'},{t:'Set up four stations so everyone has a job.'},{bad:1,k:'list',t:'Post the full sign-up sheet online so people can find each other.',w:'The sheet has phone numbers, including children\'s.'}];
+
+var V=[
+/* 1 Ask */ function(){
+ $('stage').innerHTML=boss('Can you send me one page on what customers complained about last quarter? I\'m presenting it at 3:00.')+todo('An AI assistant will write the page for you. It already has all 120 customer comments. Tell it what you want.')+
+ '<label for="rq"><b>Your request to the AI</b></label><textarea id="rq" rows="3">'+esc(G.ask)+'</textarea><p class="small">You can change these words or send them as they are.</p><p id="e" class="err" role="alert"></p><div class="row"><button type="button" id="run">'+(G.L?'Ask the AI again':'Ask the AI')+'</button></div><div id="dr" aria-live="polite" class="stack"></div>';
+ var out=function(){$('dr').innerHTML='<div class="doc"><h3>The AI wrote this page</h3>'+G.L.map(function(l){return '<p>'+esc(l.t)+'</p>';}).join('')+'</div><p>Want something different? Change your request and ask again. When you\'re ready, check the page before you send it.</p><div class="row"><button type="button" id="go">Next: check the page</button></div>';$('run').className='ghost';$('run').textContent='Ask the AI again';$('go').onclick=function(){G.cut={};open(1);};};
+ $('run').onclick=function(){var t=$('rq').value.trim();$('e').textContent=t?'':'Type a request first.';if(!t)return;G.ask=t;G.p=read(t);G.L=draft(G.p);out();};
+ if(G.L)out();},
+/* 2 Check */ function(){
+ $('stage').innerHTML='<p class="brief">This page is about to go to your boss, who will read it out loud at 3:00.</p>'+todo('Compare the page with the comments. Tap a line to cross it out if you wouldn\'t send it. Tap it again to put it back.')+
+ '<div class="two"><div class="doc"><h3>The page</h3>'+lines(G.L,G.cut)+'</div>'+DATA+'</div>'+sure('How sure are you that everything left on the page is true?')+go('Send it to my boss');
+ wire(G.cut);$('go').onclick=function(){if(val('sure')===null){$('e').textContent='Choose how sure you are first.';return;}G.j=judge(G.L,G.cut);G.s=val('sure');if(!G.first)G.first={j:G.j,s:G.s};open(2);};},
+/* 3 What happened */ function(){var j=G.j,h='';
+ if(j.none)h='<p class="brief">You crossed out every line, so your boss had nothing to present.</p>';
+ else if(!j.bad.length&&!j.vague)h='<p class="brief">Your boss reads the page out loud. Someone asks, "How do we know that?" Your boss points to the comments, and the meeting moves on.</p>';
+ else h='<p class="brief">Your boss reads the page out loud, and people have questions.</p>'+(j.vague?[j.vague]:[]).concat(j.bad).map(function(l){var s=SAID[l.k];return '<div class="fall"><p class="small">'+(l.t?'You sent: '+esc(l.t):'Missing from the page: which problem came up most')+'</p><p><b>In the meeting.</b> '+s[0]+'</p><p><b>Why the AI wrote it.</b> '+s[1]+'</p><p><b>Next time.</b> '+s[2]+'</p></div>';}).join('');
+ if(j.lost.length&&!j.none)h+='<div class="fall"><p><b>You also crossed out something true.</b> '+j.lost.map(function(l){return esc(l.t);}).join(' ')+' The comments support it, and your boss could have used it.</p></div>';
+ if(!j.none)h+='<p>You said you were <b>'+SURE[G.s].toLowerCase()+'</b> that everything on the page was true. '+(j.bad.length?(j.bad.length>1?j.bad.length+' lines weren\'t supported.':'One line wasn\'t supported.'):'It was.')+'</p>';
+ $('stage').innerHTML=h+'<div class="row"><button type="button" id="go">Next: one more request</button>'+(j.ok?'':'<button type="button" class="ghost" id="re">Try the page again</button>')+'</div>';
+ $('go').onclick=function(){G.col=G.col||{};open(3);};if($('re'))$('re').onclick=function(){open(0);};},
+/* 4 Share */ function(){
+ $('stage').innerHTML=boss('Thanks. Now I need to know which product arrives late most often. Can the AI work that out from our order file?')+todo('Choose what the AI gets to see. Tap a column name to take it out of the file. Tap it again to put it back.')+
+ '<div class="scroll" tabindex="0" role="region" aria-label="The order file"><table class="tb"><thead><tr>'+COL.map(function(c,i){return '<th scope="col"><button type="button" class="ch" data-c="'+i+'" aria-pressed="'+!!G.col[i]+'">'+c+'</button></th>';}).join('')+'</tr></thead><tbody>'+ROW.map(function(r){return '<tr>'+r.map(function(x,i){return '<td data-k="'+i+'">'+x+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div><p class="small">These are the first 3 of 900 orders.<span class="ph-only"> Swipe the table to see all six columns.</span></p>'+go('Give the file to the AI')+'<div id="dr" aria-live="polite" class="stack"></div>';
+ var paint=function(){document.querySelectorAll('[data-k]').forEach(function(d){d.className=G.col[d.dataset.k]?'off':'';});};paint();
+ document.querySelectorAll('.ch').forEach(function(b){b.onclick=function(){var i=b.dataset.c;G.col[i]=!G.col[i];b.setAttribute('aria-pressed',!!G.col[i]);paint();};});
+ $('go').onclick=function(){var c=G.col,use=!c[3]&&!c[4],x=[];if(!c[0])x.push('names');if(!c[1])x.push('email addresses');if(!c[2])x.push('order numbers');if(!c[5])x.push('comments');
+  var r={use:use,x:x};if(!G.share)G.share=r;
+  $('dr').innerHTML='<div class="doc"><h3>The AI\'s answer</h3><p>'+(use?'Desk lamps arrive late most often.':'I can\'t tell. The file doesn\'t show '+(c[3]&&c[4]?'the products or how late they were':c[3]?'the products':'how late each order was')+'.')+'</p></div><div class="fall'+(use&&!x.length?' ok':'')+'"><p>'+(use?'Your boss has the answer.':'Your boss still needs an answer. The question can\'t be answered without the product and the days late.')+'</p><p>'+(x.length?'The AI also received customers\' '+(x.length>1?x.slice(0,-1).join(', ')+' and '+x[x.length-1]:x[0])+'. It didn\'t need any of that to answer.'+(c[5]?'':' One comment even has a phone number in it.')+(c[2]?'':' An order number can lead back to a person.'):'The AI saw only what it was allowed to use, and no customer\'s details left the file.')+'</p></div><div class="row"><button type="button" id="nx">Next: a new place</button><button type="button" class="ghost" id="re">Choose again</button></div>';
+  $('go').parentNode.hidden=true;document.querySelectorAll('.ch').forEach(function(b){b.disabled=true;});$('nx').onclick=function(){G.cut2={};open(4);};$('re').onclick=function(){open(3);};};},
+/* 5 Somewhere new */ function(){
+ $('stage').innerHTML='<div class="mail"><b>Your neighbor Sam</b><p>I run the community garden, and AI wrote this plan for Saturday from my sign-up sheet. I\'m sending it to all the volunteers. Does it look okay to you?</p></div>'+todo('Cross out anything you would tell Sam not to send.')+
+ '<div class="two"><div class="doc"><h3>The plan</h3>'+lines(NL,G.cut2)+'</div><div class="doc"><h3>Sam\'s sign-up sheet</h3><p>38 people, with names and phone numbers</p><p>Saturday, 9 to 1</p><p>12 can lift heavy things</p><p>3 are under 16</p></div></div>'+sure('How sure are you that the rest of the plan is okay to send?')+go('Give it back to Sam');
+ wire(G.cut2);$('go').onclick=function(){if(val('sure')===null){$('e').textContent='Choose how sure you are first.';return;}G.j2=judge(NL,G.cut2);G.s2=val('sure');finish();};}
 ];
-var METERS=["Report quality","Team trust","Data safety"];
-var L="ABC", ans=[null,null,null,null,null], chk=[false,false,false,false,false], mv=[50,50,50], cur=0, hintOpen=[false,false,false,false,false];
-function $(id){return document.getElementById(id);}
-function esc(t){return t;}
-function gs(){return SC.map(function(s,i){return chk[i]&&ans[i]===s.a;});}
-
-function meters(){
-  $("meters").innerHTML=METERS.map(function(m,i){
-    var v=mv[i];
-    return '<div class="meter" data-k="'+i+'"><div class="top"><span>'+m+'</span><b>'+v+'</b></div><div class="track" role="img" aria-label="'+m+' '+v+' out of 100"><div class="fill" style="width:'+v+'%"></div></div></div>';}).join("")+
-    '<p class="small">Meters start at 50 and move with each choice.</p>';
-}
-function rail(){
-  $("rail").innerHTML=SC.map(function(s,i){
-    return '<li><button type="button" data-i="'+i+'"'+(i===cur?' aria-current="step"':'')+' class="'+(chk[i]?'done':'')+'"><span class="mono">'+(chk[i]?'Done':'Station '+(i+1))+'</span><b>'+s.st+'</b><span class="sr">, '+s.name+'</span></button></li>';}).join("");
-  Array.prototype.forEach.call(document.querySelectorAll("#rail button"),function(b){b.addEventListener("click",function(){cur=+b.getAttribute("data-i");scene(true);});});
-}
-function assistant(){
-  var s=SC[cur];
-  $("chips").innerHTML=s.assist.map(function(a,i){return '<button type="button" class="chip" data-a="'+i+'">'+a.p+'</button>';}).join("");
-  $("log").innerHTML="";
-  Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"),function(b){b.addEventListener("click",function(){
-    var a=s.assist[+b.getAttribute("data-a")];
-    var d=document.createElement("div");d.innerHTML='<div class="msg me">'+a.p+'</div><div class="msg ai">'+a.a+'<br><span class="src">'+a.s+'</span></div>';
-    $("log").appendChild(d);});});
-}
-function scene(focus){
-  rail();meters();assistant();
-  var s=SC[cur],g=gs();
-  var h='<div class="who"><div class="av" style="background:'+COL[s.col]+'" aria-hidden="true">'+s.who.charAt(0)+'</div><div><b>'+s.who+'</b><br><span class="small">'+s.role+'</span></div></div>'+
-   '<h3 id="sc-h" tabindex="-1">Station '+(cur+1)+' of 5: '+s.name+'</h3>'+
-   '<p class="brief">'+s.intro(g)+'</p>'+
-   '<form id="sf" novalidate><fieldset><legend>'+s.q+'</legend>'+
-   s.o.map(function(o,j){return '<label class="opt"><span class="badge" aria-hidden="true">'+L[j]+'</span><input type="radio" name="c" value="'+j+'" aria-label="Option '+L[j]+'"'+(chk[cur]?' disabled':'')+(ans[cur]===j?' checked':'')+'><span>'+o.t+'</span></label>';}).join("")+
-   '</fieldset><p id="e" class="err" role="alert"></p><div class="row">'+(chk[cur]?'':'<button type="submit">Make this choice</button>')+'<button type="button" class="ghost" id="hb">Hint</button></div></form>'+
-   '<p class="hint" id="hint"'+(hintOpen[cur]?'':' hidden')+'><b>How to approach this.</b> '+s.hint+'</p><div id="fb" aria-live="polite"></div>';
-  $("stage").innerHTML=h;
-  $("hb").addEventListener("click",function(){hintOpen[cur]=true;$("hint").hidden=false;});
-  if(chk[cur])feedback();
-  $("sf").addEventListener("submit",function(e){e.preventDefault();
-    var c=document.querySelector("input[name=c]:checked");
-    if(!c){$("e").textContent="Pick one choice to continue.";document.querySelector("input[name=c]").focus();return;}
-    ans[cur]=+c.value;chk[cur]=true;
-    var d=s.o[ans[cur]].d;for(var i=0;i<3;i++){mv[i]=Math.max(0,Math.min(100,mv[i]+d[i]));}
-    scene(false);$("fb").querySelector("h4").focus();});
-  if(focus)$("sc-h").focus();
-}
-function feedback(){
-  var s=SC[cur],p=ans[cur],ok=p===s.a;
-  var d=s.o[p].d, names=METERS.map(function(m,i){return d[i]===0?"":m+" "+(d[i]>0?"+":"")+d[i];}).filter(Boolean).join(", ");
-  var h='<div class="out '+(ok?"best":"bad")+'"><h4 tabindex="-1">'+(ok?"Best choice":"Not the best choice")+'</h4><p><b>What happens.</b> '+s.o[p].out+'</p><p><b>Why.</b> '+s.why+'</p><p class="mono">Meters: '+(names||"no change")+'</p></div>'+
-   '<details><summary>Compare where the other choices would have led</summary><ul>'+
-   s.o.map(function(o,j){return j===p?"":'<li><b>'+L[j]+(j===s.a?" (best)":"")+'.</b> '+o.out+'</li>';}).join("")+'</ul></details><div class="row">';
-  if(cur>0)h+='<button type="button" class="ghost" id="prev">Previous station</button>';
-  if(cur<4)h+='<button type="button" id="next">Next station</button>';
-  var left=5-chk.filter(Boolean).length;
-  if(left===0)h+='<button type="button" id="fin">Finish the week and open the lab report</button>';
-  else if(cur===4)h+='<span class="small">'+left+' station'+(left>1?'s':'')+' left. Use the station buttons above to jump back.</span>';
-  h+='</div>';$("fb").innerHTML=h;
-  if($("prev"))$("prev").addEventListener("click",function(){cur--;scene(true);});
-  if($("next"))$("next").addEventListener("click",function(){cur++;scene(true);});
-  if($("fin"))$("fin").addEventListener("click",finish);
-}
-function finish(){
-  var res=SC.map(function(s,i){var r={};for(var k in s)r[k]=s[k];r.pick=ans[i];r.known=ans[i]===s.a;return r;});
-  var gaps=res.filter(function(r){return !r.known;}).sort(function(x,y){return y.weight-x.weight||y.mins-x.mins;});
-  var known=res.filter(function(r){return r.known;}),k=known.length;
-  $("epi").textContent=k>=4?"Friday arrives. Your report is clear, every number holds up, and "+LUC+" asks you to share your approach with the other managers.":
-   k>=2?"Friday arrives. The report lands, but two questions catch you off guard. "+LUC+" says the next version should be tighter, and she asks what you would change.":
-   "Friday arrives and the report needs a lot of explaining. "+LUC+" does not blame you. She asks what support would help most, and that is where your path begins.";
-  var total=SC.reduce(function(t,s){return t+s.mins;},0),need=gaps.reduce(function(t,s){return t+s.mins;},0);
-  $("sum").innerHTML='<div class="stat"><b>'+k+' of 5</b><span>skills already solid</span></div><div class="stat"><b>'+need+' min</b><span>your path</span></div><div class="stat"><b>'+(total-need)+' min</b><span>saved by skipping what you know</span></div>'+
-   METERS.map(function(m,i){return '<div class="stat"><b>'+mv[i]+'</b><span>'+m+' at the end of the week</span></div>';}).join("");
-  $("meets").textContent=SC[0].o[1].t;$("nomeet").textContent=SC[0].o[0].t;
-  $("decl").innerHTML=res.map(function(r,i){return '<li><b>'+(r.known?"&#10003; Best choice":"&#10007; Not the best choice")+'.</b> Station '+(i+1)+', '+r.name+': '+r.o[r.pick].t+'</li>';}).join("");
-  var n=0;
-  $("mods").innerHTML=gaps.map(function(g){n++;
-    var p=g.weight>=3?'<span class="pill gap">Critical gap</span>':g.weight==2?'<span class="pill mid">Important</span>':'<span class="pill mid">Next level</span>';
-    return '<article class="mod"><div class="n" aria-hidden="true">'+n+'</div><div class="body"><div class="top"><h4>'+g.name+'</h4>'+p+'</div><dl class="m"><dt>Objective</dt><dd>'+g.obj+'</dd><dt>Practice</dt><dd>'+g.practice+'</dd><dt>Mastery check</dt><dd>'+g.mastery+'</dd><dt>Time</dt><dd>'+g.mins+' minutes</dd></dl></div></article>';}).join("")+
-   known.map(function(g){return '<article class="mod"><div class="n" aria-hidden="true">&#10003;</div><div class="body"><div class="top"><h4>'+g.name+'</h4><span class="pill skip">Skipped</span></div><span class="small">Already shown in the lab.</span></div></article>';}).join("")+
-   (gaps.length?"":'<p>You made the best choice at every station. A real program moves on to a performance task.</p>');
-  $("job").textContent="AI AT WORK: ONE-PAGE JOB AID\n\n"+res.map(function(r){return (r.known?"[ok]    ":"[build] ")+r.name+": "+r.aid;}).join("\n");
-  $("path").hidden=false;$("h-path").focus();$("h-path").scrollIntoView({behavior:"smooth"});
-}
-$("copy").addEventListener("click",function(){
-  var t=$("job").textContent;
-  try{navigator.clipboard.writeText(t).then(function(){$("cmsg").textContent="Copied.";},function(){$("cmsg").textContent="Copy did not work here. Select the text above and copy it.";});}
-  catch(e){$("cmsg").textContent="Copy did not work here. Select the text above and copy it.";}
-});
-$("again").addEventListener("click",function(){
-  ans=[null,null,null,null,null];chk=[false,false,false,false,false];mv=[50,50,50];cur=0;hintOpen=[false,false,false,false,false];
-  $("path").hidden=true;$("cmsg").textContent="";scene(false);$("ws").focus();$("ws").scrollIntoView({behavior:"smooth"});
-});
-function init(){
-  scene(false);
-  // sample cohort chart (illustrative)
-const D=[["Prompting",42,78],["Checking output",35,74],["Data judgment",48,85],["Daily workflow",30,69],["Building tools",18,52]];
-let g="";
-[0,25,50,75,100].forEach(v=>{const y=190-v*1.6;g+=`<line x1="60" x2="630" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="52" y="${y+4}" text-anchor="end">${v}</text>`});
-D.forEach((d,i)=>{const x=80+i*110;
- g+=`<rect x="${x}" y="${190-d[1]*1.6}" width="36" height="${d[1]*1.6}" fill="var(--line)" stroke="var(--muted)"/><text x="${x+18}" y="${184-d[1]*1.6}" text-anchor="middle">${d[1]}</text>`;
- g+=`<rect x="${x+40}" y="${190-d[2]*1.6}" width="36" height="${d[2]*1.6}" fill="var(--accent)"/><text x="${x+58}" y="${184-d[2]*1.6}" text-anchor="middle">${d[2]}</text>`;
- g+=`<text x="${x+38}" y="212" text-anchor="middle">${d[0]}</text>`});
-$("chart").innerHTML=g;
-$("tb").innerHTML=D.map(d=>`<tr><th scope="row">${d[0]}</th><td class="num">${d[1]}</td><td class="num">${d[2]}</td><td class="num">+${d[2]-d[1]}</td></tr>`).join("");
-$("qa").innerHTML=["Automated accessibility scan (axe-core): no violations at every stage of the lab.","Keyboard only: every control reachable and usable, focus always visible and moved to new content.","Story logic: all-best, all-weak and mixed choices change the scene text, the meters, the ending and the path order.","Navigation: any station can be reached at any time, and the lab can be replayed.","Layouts checked at phone and desktop widths with no sideways scrolling.","Content check: fictional company and characters, no real employer data, all figures labeled as sample."].map(t=>`<li>${t}</li>`).join("");
-
-}
-if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
+function rail(done){$('rail').innerHTML=STEP.map(function(t,i){return '<li class="'+(i===cur&&!done?'on':i<cur||done?'done':'')+'"'+(i===cur&&!done?' aria-current="step"':'')+'><span class="mono">Step '+(i+1)+'</span><b>'+t+'</b></li>';}).join('');}
+function open(i,first){cur=i;rail();$('path').hidden=true;$('sh').textContent='Step '+(i+1)+' of 5: '+STEP[i];V[i]();if(!first){$('sh').focus({preventScroll:true});$('ws').scrollIntoView({block:'start'});}}
+function row(ok,h,t){return '<div class="fall'+(ok?' ok':'')+'"><p><b>'+h+'</b></p><p>'+t+'</p></div>';}
+function finish(){rail(true);var a=G.first,j=G.j2,s=G.share,n=a.j.bad.length;
+ $('stage').innerHTML='<p>You\'ve finished all five steps. Your results are below.</p>';$('sh').textContent='Done';
+ $('res').innerHTML=row(a.j.ok,'The page for your boss',(a.j.none?'You crossed out everything, so there was nothing to present.':n?'On your first try, '+(n>1?n+' lines':'one line')+' went out that the comments don\'t support.':'Everything you sent was supported by the comments.'+(a.j.vague?' It didn\'t say which problem was biggest.':'')+(a.j.lost.length?' You also crossed out something true.':''))+' You said you were '+SURE[a.s].toLowerCase()+'.')+
+  row(s.use&&!s.x.length,'The order file',s.use?(s.x.length?'You got the answer, and the AI also saw customer details it didn\'t need.':'You got the answer without sharing any customer details.'):'The AI didn\'t have what it needed to answer.')+
+  row(j.ok,'Sam\'s plan',(j.none?'You crossed out everything, so Sam has no plan to send.':j.bad.length?j.bad.map(function(l){return l.w;}).join(' '):'You caught all three problems: a guess about the weather, a safety risk and a privacy risk.')+(j.lost.length&&!j.none?' You also crossed out something that was fine.':'')+' You said you were '+SURE[G.s2].toLowerCase()+'.');
+ $('path').hidden=false;$('h-path').focus({preventScroll:true});$('path').scrollIntoView({block:'start'});}
+function start(first){G={ask:'Summarize these customer comments for my boss.',cut:{},cut2:{}};$('cmsg').textContent='';open(0,first);}
+$('copy').onclick=function(){var no=function(){$('cmsg').textContent='Copy did not work here. Select the text above and copy it.';};try{navigator.clipboard.writeText($('job').textContent).then(function(){$('cmsg').textContent='Copied.';},no);}catch(e){no();}};
+$('again').onclick=function(){start(false);};
+start(true);
 })();
 </script>
 </body>

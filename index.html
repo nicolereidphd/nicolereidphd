@@ -4,71 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicole Reid portfolio</title>
-<meta name="claude:search" content="Home page of the portfolio of Nicole Reid, Ph.D., who works in AI enablement, leadership development and skill building. Links to games and labs to try, AI enablement method, research, background and contact.">
+<meta name="claude:search" content="Home page of the portfolio of Nicole Reid, Ph.D. Opens with a short video, shows a leadership game, an AI lab and a set of AI helpers in large pictures, tells one leadership story, and ends with contact links.">
 <meta name="description" content="Nicole Reid, Ph.D. helps leaders grow their own skills while they build up their people, through AI enablement, leadership development and skill building.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Newsreader:opsz,wght@6..72,500&display=swap">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nicole Reid, Ph.D. | AI enablement">
+<meta property="og:title" content="Nicole Reid, Ph.D.">
 <meta property="og:description" content="Nicole Reid, Ph.D. helps leaders grow their own skills while they build up their people, through AI enablement, leadership development and skill building.">
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/">
-<meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/ai-tech-lab.png">
+<meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/home-video.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="band top"><div class="in">
+<header class="wide dark open"><div class="in">
   <div class="bar"><b>Nicole Reid, Ph.D.</b><nav aria-label="Main"><a href="work.html">Work</a><a href="ai-enablement.html">AI enablement</a><a href="research.html">Research</a><a href="about.html">About</a><a href="#contact">Contact</a></nav></div>
-  <div class="hero">
-    <div>
-      <h1>I help leaders grow their own skills while they build up their people</h1>
-      <p>I work in AI enablement, leadership development and skill building. I find where AI can make work simpler, build the tools and practice people need, and check whether it made a difference.</p>
-      <div class="acts"><a class="btn" href="#work">Try my work</a><a class="btn alt" href="about.html">About me</a></div>
-    </div>
-    <div><video id="overview" controls playsinline preload="none" width="1920" height="1080" poster="images/overview.jpg" aria-label="Portfolio overview video, with captions">
-    <source src="overview.mp4" type="video/mp4">
-    <track kind="captions" src="overview.vtt" srclang="en" label="English" default>
-  </video>
-    <p class="cap">Watch the overview. Under two minutes, with captions.</p></div>
-  </div>
+  <h1>I help leaders grow their own skills while they build up their people</h1>
+  <div class="lede"><p>I find where AI can make work simpler, build the tools and practice people need, and check whether it made a difference.</p>
+  <div class="acts"><a class="btn gold" href="#work">See my work</a><a class="btn line" href="#contact">Contact me</a></div></div>
 </div></header>
 
 <main id="main">
-<section class="band" id="focus"><div class="in">
-  <h2>What I do</h2>
-  <div class="three">
-    <div><h3>AI enablement</h3><p>I find the work AI can simplify, build apps and agents that help, and support AI products from the spec to rollout.</p><a href="ai-enablement.html">See how I do it</a></div>
-    <div><h3>Leadership development</h3><p>I design leadership programs, help managers coach the skill their team needs most, and help leaders use AI in their own work.</p><a href="run-the-day.html">Play a leadership game</a></div>
-    <div><h3>Skill building</h3><p>I give people realistic practice and hands-on programs, then measure whether the work changed.</p><a href="why-it-works.html">See the evidence behind it</a></div>
-  </div>
+<section class="wide film" aria-label="Overview video"><div class="in"><div class="screen">
+  <video id="overview" controls playsinline preload="none" width="1920" height="1080" poster="images/home-video.jpg" aria-label="Portfolio overview video, with captions">
+    <source src="overview.mp4" type="video/mp4">
+    <track kind="captions" src="overview.vtt" srclang="en" label="English" default>
+  </video>
+  <button class="btn gold" id="play" type="button" hidden><i class="play" aria-hidden="true"></i>Watch the overview</button>
+</div></div></section>
+
+<section class="wide picks" id="work"><div class="in">
+  <h2>Start with these three</h2>
+  <article class="pick">
+    <a class="stage day" href="run-the-day.html" tabindex="-1" aria-hidden="true"><img class="floor" src="images/run-the-day-scene.svg" width="1520" height="768" alt=""><img class="tab" src="images/home-tablet.webp" width="940" height="1580" alt=""></a>
+    <div><h3>Run the Day</h3><p>A leadership game. Run one working day from a tablet and see what every choice causes.</p><p>Leaders can practice the hard moments, such as explaining a change, before they face them at work.</p><a class="btn" href="run-the-day.html">Play the game</a></div>
+  </article>
+  <article class="pick">
+    <a class="stage lab" href="ai-proficiency-lab.html" tabindex="-1" aria-hidden="true"><img class="q" src="images/home-lab-question.webp" width="1200" height="1371" alt="" loading="lazy"><img class="m" src="images/home-lab-meters.webp" width="1000" height="421" alt="" loading="lazy"></a>
+    <div><h3>AI Proficiency Lab</h3><p>Your boss needs one page for a 3:00 meeting, and AI can write it in seconds.</p><p>Decide what gets sent, then see what happens.</p><a class="btn" href="ai-proficiency-lab.html">Try the lab</a></div>
+  </article>
+  <article class="pick">
+    <a class="stage bots" href="ai-lab-village.html" tabindex="-1" aria-hidden="true"><span><svg viewBox="0 0 62 74" style="color:#6fdcff"><use href="#bot"/></svg>Prompt Coaching</span><span><svg viewBox="0 0 62 74" style="color:#6fdcff"><use href="#bot"/></svg>Simulation Builder</span><span><svg viewBox="0 0 62 74" style="color:#c9a6ff"><use href="#bot"/></svg>Pilot vs Control Tracker</span><span><svg viewBox="0 0 62 74" style="color:#6fdcff"><use href="#bot"/></svg>Audit Insights</span><span><svg viewBox="0 0 62 74" style="color:#6fdcff"><use href="#bot"/></svg>Course Designer</span><span><svg viewBox="0 0 62 74" style="color:#6fdcff"><use href="#bot"/></svg>AI Adoption Report</span><span><svg viewBox="0 0 62 74" style="color:#c9a6ff"><use href="#bot"/></svg>Mentoring Program App</span><span><svg viewBox="0 0 62 74" style="color:#6fdcff"><use href="#bot"/></svg>Video Producer</span><span><svg viewBox="0 0 62 74" style="color:#c9a6ff"><use href="#bot"/></svg>AI Practice Tracker</span></a>
+    <div><h3>AI Lab Village</h3><p>AI helpers that coach people, build practice and show what works, including fourteen apps I built with AI.</p><p>Each one takes on a step that repeats, and a person can check the result.</p><a class="btn" href="ai-lab-village.html">Meet the helpers</a></div>
+  </article>
 </div></section>
 
-<section class="band about" id="work"><div class="in">
-  <h2>Try my work</h2>
-  <p class="lead">I built these games and labs to demonstrate my work.</p>
-  <div class="cards">
-    <a class="card" href="run-the-day.html"><img src="images/run-the-day.png" width="1000" height="640" alt="" loading="lazy"><div><small>Leadership game</small><b>Run the Day</b><span>Run one working day from a tablet and see what your choices cause.</span></div></a>
-    <a class="card" href="run-the-day-virtual.html"><img src="images/run-the-day-virtual.png" width="1000" height="640" alt="" loading="lazy"><div><small>Leadership game</small><b>Run the Day: Virtual support team</b><span>Lead eight people who work from home while customers line up.</span></div></a>
-    <a class="card" href="ai-proficiency-lab.html"><img src="images/ai-proficiency-lab.png" width="1000" height="640" alt="" loading="lazy"><div><small>AI lab</small><b>AI Proficiency Lab</b><span>Make five decisions about using AI before a Friday leadership meeting.</span></div></a>
-    <a class="card" href="ai-tech-lab.html"><img src="images/ai-tech-lab-card.png" width="1000" height="640" alt="" loading="lazy"><div><small>AI lab</small><b>AI Tech Lab</b><span>Visit four short stations with Nova, the robot lab coach.</span></div></a>
-  </div>
+<section class="wide dark story" id="stories"><div class="in">
+  <div class="top"><h2>Helping leaders support every person on their team</h2>
+  <div class="tell"><h3>The problem</h3><p>Each leader supports a large team of people with different skills, across regions and specialties. Knowing how to help each person in the moment was overwhelming.</p></div></div>
+  <div class="built"><h3>What I built</h3><p>A three-level leadership program built on real stories. I own it from design to teaching to proving it works.</p>
+  <ul class="parts">
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9h22v15H16l-6 6v-6H6z"/><path d="M33 17h9v14h-4v6l-6-6H20v-3"/></svg><div><h4>Learn from real leaders</h4><p>Scenarios come from leaders who do the job: what they did, how, and what changed.</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="24" r="5"/><path d="M15 24h7M22 24C28 24 27 11 34 11M22 24C28 24 27 37 34 37"/><circle cx="39" cy="11" r="5"/><circle cx="39" cy="37" r="5"/></svg><div><h4>Make real decisions</h4><p>Leaders decide what to do for their own team. A new simulation adds coaching, quality reviews and a full week to prioritize.</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="25" rx="6"/><path d="M24 14V7M18 25v3M30 25v3M18 34h12"/></svg><div><h4>Build AI tools</h4><p>In live labs, leaders build tools that show who needs help with what and cut repeated work.</p></div></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><circle cx="9" cy="10" r="4"/><circle cx="39" cy="10" r="4"/><circle cx="9" cy="38" r="4"/><circle cx="39" cy="38" r="4"/><path d="M12 13l7 7M36 13l-7 7M12 35l7-7M36 35l-7-7"/></svg><div><h4>Prove it and spread it</h4><p>Clear checkpoints before anyone moves on, and a guide so other regions can run it.</p></div></li>
+    </ul></div>
+  <div class="tell choice"><h3>The hard choice</h3><p>Some leaders couldn't finish it on top of their daily work. I could push them harder or change the program. I changed it and designed a one-week version as the starting point for new leaders.</p></div>
+  <div class="won"><h3>What changed</h3><p class="say">Teams whose leaders completed the program solved more problems on the first try than similar teams.</p><p>They also did better than similar teams on reopened cases and transfers.</p>
+    <div class="proof"><h4>How I proved it worked</h4><ul><li>KPIs chosen before launch</li><li>Surveys before and after</li><li>Kirkpatrick Levels 3 and 4</li><li>Difference-in-differences</li></ul></div><a class="btn" href="case-study.html">Read the story</a></div>
+  <p class="also">Want to see how I work with AI? <a href="ai-enablement.html">Read three AI projects, start to finish</a></p>
 </div></section>
 
-<section class="band" id="more"><div class="in">
-  <h2>Get to know me</h2>
-  <ul class="rows">
-    <li id="stories"><a href="work.html#stories"><b>Product stories</b><span>Two problems, what I built and how it proves itself</span></a></li>
-    <li id="research"><a href="research.html"><b>Research</b><span>My publications, and the studies behind my designs</span></a></li>
-    <li id="about"><a href="about.html"><b>About me</b><span>My background, how I collaborate and how I use AI at home</span></a></li>
+<section class="wide me" id="about"><div class="in">
+  <div><h2>Hello, I'm Nicole</h2>
+  <p>I love exploring AI. I try different tools and models, start small, and share what I learn to lift other people up.</p>
+  <p>At home I build travel bots and cooking bots. When I'm not building, I'm playing flag football, volleyball or softball.</p>
+  <dl><div><dt>Ph.D., Curriculum and Instruction</dt><dd>Florida Atlantic University</dd></div><div><dt>M.S., Instructional Systems and Learning Technologies</dt><dd>Florida State University</dd></div></dl>
+  <a href="about.html">More about me</a></div>
+  <svg viewBox="0 0 520 520" role="img" aria-label="Drawings of a flag football, a volleyball and a softball"><defs><linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c26a3a"/><stop offset="1" stop-color="#8c4121"/></linearGradient><radialGradient id="vb" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9dcda"/></radialGradient><radialGradient id="sb" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f4f58a"/><stop offset="1" stop-color="#cfc93c"/></radialGradient><clipPath id="vc"><circle cx="338" cy="190" r="150"/></clipPath><clipPath id="sc"><circle cx="372" cy="418" r="82"/></clipPath></defs><circle cx="260" cy="270" r="245" fill="#ffd27a"/>
+<circle cx="338" cy="190" r="150" fill="url(#vb)"/><g clip-path="url(#vc)" fill="none" stroke="#0b3f45" stroke-width="5"><g transform="translate(338 190) rotate(12)"><path d="M0 0C-38 -48 -44 -105 -18 -156M46 -27C18 -66 10 -110 28 -154M92 -52C70 -78 64 -106 76 -142"/><g transform="rotate(120)"><path d="M0 0C-38 -48 -44 -105 -18 -156M46 -27C18 -66 10 -110 28 -154M92 -52C70 -78 64 -106 76 -142"/></g><g transform="rotate(240)"><path d="M0 0C-38 -48 -44 -105 -18 -156M46 -27C18 -66 10 -110 28 -154M92 -52C70 -78 64 -106 76 -142"/></g></g></g>
+<g transform="rotate(-24 168 350)"><path d="M10 350C70 250 266 250 326 350C266 450 70 450 10 350Z" fill="url(#fb)"/><path d="M62 295Q82 350 62 405M274 295Q254 350 274 405" fill="none" stroke="#fff" stroke-width="11"/><path d="M116 350H220M132 334V366M155 334V366M181 334V366M204 334V366" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<circle cx="372" cy="418" r="82" fill="url(#sb)"/><g clip-path="url(#sc)" fill="none" stroke="#c43c2b"><path d="M318 340Q360 418 318 496M426 340Q384 418 426 496" stroke-width="4"/><path d="M322 348Q364 418 322 488M422 348Q380 418 422 488" stroke-width="14" stroke-dasharray="3 11"/></g></svg>
+</div></section>
+
+<section class="wide more" id="more"><div class="in">
+  <h2>More work</h2>
+  <ul>
+    <li><a href="run-the-day-virtual.html"><b>Run the Day: Virtual support team</b><span>Lead eight people who work from home</span></a></li>
+    <li><a href="ai-tech-lab.html"><b>AI Tech Lab</b><span>See how AI behaves with Nova, the robot lab coach</span></a></li>
+    <li><a href="work.html#stories"><b>Stories from my work</b><span>What I did, the hard choices and what changed in five projects</span></a></li>
+    <li id="research"><a href="research.html"><b>Research</b><span>My dissertation and publications on online learning</span></a></li>
   </ul>
 </div></section>
 </main>
 
-<footer class="band top contact" id="contact"><div class="in">
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a></p>
-  <p><a href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></p>
+<footer class="wide dark talk" id="contact"><div class="in">
+  <h2>Let's talk</h2>
+  <div class="acts"><a class="btn gold" href="mailto:nicolereid5678@gmail.com">nicolereid5678@gmail.com</a><a class="btn line" href="https://www.linkedin.com/in/nicole-reid-ph-d-8565b1a0/">LinkedIn</a></div>
   <p class="fine"><a href="about.html#ai-note">How I used AI on this site</a></p>
 </div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bot" viewBox="0 0 62 74"><ellipse cx="31" cy="70" rx="17" ry="3" fill="#4dd0ff" opacity=".45"/><path d="M31 9V4" stroke="#a9bed2" stroke-width="2"/><circle cx="31" cy="4" r="3.5" fill="currentColor"/><rect x="5" y="20" width="6" height="14" rx="3" fill="currentColor"/><rect x="51" y="20" width="6" height="14" rx="3" fill="currentColor"/><rect x="8" y="8" width="46" height="37" rx="17" fill="#f3f7fa"/><rect x="13" y="14" width="36" height="25" rx="12" fill="#0d2440" stroke="#8ea8c1"/><rect x="21" y="20" width="5.5" height="9" rx="2.7" fill="#7fe6ff"/><rect x="35.5" y="20" width="5.5" height="9" rx="2.7" fill="#7fe6ff"/><path d="M27 32Q31 35.5 35 32" stroke="#8be9ff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M19 50C13 51 12 56 13 61M43 50C49 51 50 56 49 61" stroke="#dce6ef" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 50C18 45 44 45 44 50C44 60 38 66 31 67C24 66 18 60 18 50Z" fill="#f3f7fa"/><circle cx="31" cy="54" r="5" fill="#17385a"/><circle cx="31" cy="54" r="3.2" fill="currentColor"/></symbol></svg>
+<script>
+{
+  const old={'#home-ai':'about.html#home-ai'}[location.hash];if(old)location.replace(old);
+  const v=document.getElementById('overview'),b=document.getElementById('play');
+  b.hidden=false;v.controls=false;
+  b.addEventListener('click',()=>{v.controls=true;b.hidden=true;v.parentElement.classList.add('on');v.focus();v.play()});
+}
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run the Day</title>
+<title>Run the Day | Nicole Reid, Ph.D.</title>
 <meta name="claude:search" content="An animated operations leadership game with no quiz questions. You run a working day at a made-up furniture company from a tablet: messages, team, calendar and an AI assistant called Nova. Eight people on the floor react to what you do. Day 2 repeats the same three behaviors with new problems and fewer hints. It ends with a plan for work and short challenges for days 3, 10 and 30.">
 <meta name="description" content="A working day you run from a tablet. Open messages, move people, set how much the AI does and watch what happens on the floor.">
 <meta property="og:type" content="website">
@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 .stage{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:28px;padding:20px max(24px,calc(50vw - 680px));align-items:center}
 .floor{color:#fff;align-self:center}
-.topline{display:flex;justify-content:space-between;align-items:baseline;flex-direction:row-reverse;margin-bottom:12px}
+.topline{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .topline a{color:#cfe6e4;display:inline-flex;min-height:44px;align-items:center}
 .topline h1{font-size:2rem}
 .scene{border-radius:14px;overflow:hidden;background:#f3e6d0;line-height:0}
@@ -273,7 +273,7 @@ table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6
 <a class="skip" href="#tab">Skip to the tablet</a>
 <div id="stage" class="stage" role="main">
   <section class="floor" aria-label="The order floor">
-    <div class="topline"><a href="index.html">Nicole Reid, Ph.D.</a><h1>Run the Day</h1></div>
+    <div class="topline"><a href="work.html#run-the-day">Back to Work</a><h1>Run the Day</h1></div>
     <div class="scene" id="scene"></div>
     <dl class="gauges">
       <div><dt>Orders waiting</dt><dd id="g-left">13</dd><dd class="aim" id="goal">Goal: 40 or fewer at 4:00</dd></div>
@@ -604,7 +604,7 @@ table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6
     $('#stage').classList.toggle('stopped',paused||!running);
     effects(quiet&&opening);draw(opening,to);drawScene(opening&&quiet);light();if(news)say(news.t,news.at||'all',news.good)};
   let trail=[];
-  const goBack=()=>{if(!running){location.href='index.html#work';return}if(view==='home'){running=false;view='start';save();return sync(true)}if(sheet){sheet=null;return sync(true,view==='team'?'pairo':'fwdo')}const t=trail.pop()||['home',null];open(t[0],t[1],true)};
+  const goBack=()=>{if(!running){location.href='work.html#run-the-day';return}if(view==='home'){running=false;view='start';save();return sync(true)}if(sheet){sheet=null;return sync(true,view==='team'?'pairo':'fwdo')}const t=trail.pop()||['home',null];open(t[0],t[1],true)};
   /* If nobody taps for two and a half seconds, say what can be done here and point at it. It names the controls, never the best choice. */
   const nextStep=()=>{const q=k=>'[data-k="'+k+'"]';
     if(view==='start')return ['',q('go')];
@@ -697,7 +697,7 @@ table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6
       +(DAY===1?'<section class="plan"><h2>What would you change?</h2><textarea id="chg" rows="2" aria-label="What would you change?" placeholder="Next time, I would..."></textarea><div class="acts"><button class="btn" type="button" id="two">Try it on Day 2</button></div><p class="lead small">New problems, same team, fewer hints.</p></section><details class="more"><summary>Stop here and make my plan</summary>'+planBox(hb)+'</details>'
         :DAY===2?'<h2>What carried over</h2><table class="carry"><tr><th></th><th>Day 1</th><th>Day 2</th></tr>'+Object.keys(SKILL).map(q=>'<tr><th>'+SKILL[q]+'</th><td>'+(past[1]?yes(past[1][q]):'\u2013')+'</td><td>'+yes(hb[q])+'</td></tr>').join('')+'</table>'+planBox(hb)
         :'<section class="plan"><h2>Back at work</h2><p class="lead">'+(plan?'When '+esc(plan.when)+' happens at work, I will '+esc(plan.will)+'.':'You haven\'t made a plan yet. Day 2 ends with one.')+'</p><p class="lead"><b>Talk about this with your manager:</b> '+ASK[DAY]+'</p></section>'+(plan?'<details class="more"><summary>Change my plan</summary>'+planBox({[D.uses[0]]:false})+'</details>':''))
-      +'</div><div class="acts"><button class="btn alt" type="button" id="again">'+(full?'Start over from Day 1':'Play this again')+'</button><a class="btn alt" href="index.html#work">Back to the portfolio</a></div>'
+      +'</div><div class="acts"><button class="btn alt" type="button" id="again">'+(full?'Start over from Day 1':'Play this again')+'</button><a class="btn alt" href="work.html#run-the-day">Back to Work</a></div>'
       +'<p class="fine">Wrenfield Home, its people and its numbers are made up, and so are the rules that decide what happens. They don\'t predict a real workplace. What you write stays in this browser. Designed by Nicole Reid, Ph.D.</p></div></div>';
     scrollTo(0,0);$('#rh').focus({preventScroll:true});
     $('#up').addEventListener('click',()=>startDay(DAY));$('#again').addEventListener('click',()=>startDay(full?1:DAY));
@@ -720,7 +720,7 @@ table{border-collapse:collapse;font-size:.95rem}th,td{text-align:right;padding:6
     return '<section class="plan" aria-labelledby="ph"><h2 id="ph">Your plan for work</h2><div class="opts" role="group" aria-label="What the plan is about">'+Object.keys(PLANS).map(x=>'<button class="act" type="button" data-plan="'+x+'" aria-pressed="'+(x===k)+'">'+LAB[x][0].toUpperCase()+LAB[x].slice(1)+'</button>').join('')+'</div>'
       +'<div class="fields"><label for="p-where">Where does this happen in your job?</label><input id="p-where" autocomplete="off" placeholder="Our Monday team meeting"><label for="p-when">When</label><textarea id="p-when" rows="2">'+PLANS[k][0]+'</textarea><label for="p-will">happens at work, I will</label><textarea id="p-will" rows="3">'+PLANS[k][1]+'</textarea></div>'
       +'<div class="acts"><button class="btn" type="button" id="p-copy">Save my plan</button>'+(canSave?'<button class="btn alt" type="button" id="p-cal">Add reminders to my calendar</button>':'')+'</div><p id="p-msg" role="status"></p><textarea id="p-out" rows="9" readonly hidden aria-label="Your plan, ready to copy"></textarea>'
-      +'<h3>Keep it going</h3><ul class="chk">'+FOLLOW.map(n=>'<li><b>'+dayFrom(n)+'</b><span>Your manager can ask: "'+ASK[n]+'"</span><button class="act" type="button" data-day="'+n+'">Day '+n+' challenge</button></li>').join('')+'</ul><p><a href="run-the-day-guide.html">Guide for your manager</a></p></section>'};
+      +'<h3>Keep it going</h3><ul class="chk">'+FOLLOW.map(n=>'<li><b>'+dayFrom(n)+'</b><span>Your manager can ask: "'+ASK[n]+'"</span><button class="act" type="button" data-day="'+n+'">Day '+n+' challenge</button></li>').join('')+'</ul><p>There is a one-page guide for your manager on the Work page, under Run the Day.</p></section>'};
   const val=q=>$(q).value.trim().replace(/[.\s]+$/,'');
   const planLine=()=>'When '+val('#p-when')+' happens at work, I will '+val('#p-will')+'.';
   const planText=()=>planLine()+(val('#p-where')?'\nWhere: '+val('#p-where'):'')+'\n\n'+FOLLOW.map(n=>'Day '+n+', '+dayFrom(n)+': '+ASK[n]).join('\n');

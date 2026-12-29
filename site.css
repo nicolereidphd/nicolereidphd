@@ -119,3 +119,67 @@ nav a:hover,nav a[aria-current]{text-decoration-color:var(--gold);text-decoratio
   .card>div{padding:12px 14px 14px}.card b{font-size:1.1rem}.card span{font-size:1rem;line-height:1.45}
   .bar{margin-bottom:24px}nav{gap:0;justify-content:space-between;width:100%;max-width:420px;font-size:.95rem}
 }
+
+/* ---------- tables, steps, calculator ---------- */
+table{border-collapse:collapse;width:100%;margin-top:24px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--teal)}
+tbody th{width:15%}
+td:nth-child(3){font-weight:600}
+@media(max-width:760px){thead{position:absolute;left:-9999px}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}tbody th,td{display:block;width:auto;border:0;padding:4px 0}tbody th{font-size:1.15rem}td::before{content:attr(data-l) ": ";font-weight:600;color:var(--teal)}}
+
+.life{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px);counter-reset:s}
+.life li{counter-increment:s;border-top:4px solid var(--teal);padding-top:14px;position:relative}
+.life h3{font-size:1.35rem;font-weight:800}.life h3::before{content:counter(s) ". "}
+.life p{margin-top:8px}.life.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ask{font-weight:600;color:var(--teal)}.out{color:var(--soft)}
+.calc{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:24px}
+.calc label{display:block;font-weight:600;margin-top:18px}
+.calc input{width:100%;height:44px;accent-color:var(--teal);margin:0;display:block}
+.calc output{font-weight:800}
+.res{background:var(--teal);color:#fff;border-radius:10px;padding:28px}
+.res b{display:block;font-size:clamp(2.6rem,6vw,4rem);line-height:1.05;font-weight:800}
+.res p+p{margin-top:12px}
+@media(max-width:900px){.life,.life.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.life,.life.four,.calc{grid-template-columns:minmax(0,1fr)}}
+/* ---------- case study ---------- */
+.feature{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:36px clamp(24px,4vw,56px);max-width:980px}
+.steps h2{font-size:1.4rem}.steps p+p,.steps ul+p{margin-top:12px}.steps ul{margin:12px 0 0;padding-left:20px}.steps li{margin:6px 0}
+.blank{border:2px dashed #b98313;background:#fff7e2;border-radius:10px;padding:14px 18px}
+.blank b{display:block;color:#7a5200}
+.big{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.4;font-weight:600;max-width:46ch;margin-top:14px}
+@media(max-width:900px){.feature{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:10px}.steps>div{margin-bottom:26px}}
+.plain{margin:18px 0 0;padding-left:20px;max-width:68ch}.plain li{margin:10px 0}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:#fff;font-weight:600}
+.fold .sub{margin-top:28px}.sub{font-size:1.2rem;font-weight:800;margin-top:32px}.fold .lead{margin-top:6px}.fold .lead+*,.fold *+.lead{margin-top:18px}
+.steps .parts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}.steps .parts li{margin:0;display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;align-items:start;background:#eaf3f1;border-radius:14px;padding:20px}
+.parts svg{width:48px;height:48px;fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.parts h3{font-size:1.2rem;font-weight:800}.steps .parts p{margin-top:4px}
+.how{margin:0}.how dt{font-size:1.1rem;font-weight:800;margin-top:20px}.how dt:first-child{margin-top:0}.how dd{color:var(--ink)}
+.did{margin:28px 0 0;background:#eaf3f1;border-radius:14px;padding:20px}.did svg{display:block;width:100%;max-width:520px;margin:0 auto}.did figcaption{margin-top:12px;color:var(--soft);font-size:1rem}
+
+.study h4{font-size:1.05rem;font-weight:800;margin:0}
+
+.cols h3+p{margin-top:8px}
+
+/* ---------- project stories ---------- */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,3vw,44px);padding:24px;margin:0 0 clamp(36px,4vw,56px);background:#eaf3f1;border-radius:14px}
+.facts dt{margin:0;color:var(--teal);font-weight:800}.facts dd{color:var(--ink);margin-top:4px}
+.steps ol.did-list{list-style:none;margin:0;padding:0;counter-reset:d}
+.did-list li{counter-increment:d;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px}.steps .did-list li{margin:0 0 22px}.steps .did-list li:last-child{margin:0}
+.did-list li::before{content:counter(d);grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
+.did-list h3{font-size:1.15rem;font-weight:800;padding-top:6px}.did-list p{grid-column:2;margin-top:4px}
+.steps ul.won{margin:0}.steps .won li{margin:0 0 10px}
+.exf{margin:clamp(36px,4vw,56px) 0;background:var(--teal);border-radius:18px;padding:clamp(16px,3vw,36px)}
+.exf figcaption{color:#e3f0f0;margin-top:16px;font-size:1rem}
+.ex{display:grid;gap:16px}.ex>div{background:#fff;border-radius:14px;padding:22px}
+.ex b{color:var(--teal);font-weight:800}.ex p{margin-top:6px}.ex p+b{display:block;margin-top:18px}.ex hr{border:0;border-top:2px dashed #9fb5b3;margin:12px 0 0}
+.ex.two{grid-template-columns:repeat(2,minmax(0,1fr))}.ex.path{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ex ul{list-style:none;margin:10px 0 0;padding:0}.ex ul+p{margin-top:16px}
+.rep li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rep i{font-style:normal;font-weight:700;font-size:.95rem;border-radius:999px;padding:3px 14px}.ok{background:#d5ebe4;color:#0b4a50}.go{background:var(--gold);color:#14252b}
+.ex .pick li{justify-content:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px}.ex .pick .on{border-color:var(--teal);background:#eaf3f1;font-weight:700}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.ex.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.facts,.ex.two,.ex.path{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}}
