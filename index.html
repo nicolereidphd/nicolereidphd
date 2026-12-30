@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://nicolereidphd.github.io/nicolereidphd/">
 <meta property="og:image" content="https://nicolereidphd.github.io/nicolereidphd/images/home-video.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -99,7 +99,8 @@
   const old={'#home-ai':'about.html#home-ai'}[location.hash];if(old)location.replace(old);
   const v=document.getElementById('overview'),b=document.getElementById('play');
   b.hidden=false;v.controls=false;
-  b.addEventListener('click',()=>{v.controls=true;b.hidden=true;v.parentElement.classList.add('on');v.focus();v.play()});
+  v.addEventListener('play',()=>{v.controls=true;b.remove()});
+  b.addEventListener('click',()=>{v.controls=true;b.remove();v.parentElement.classList.add('on');v.focus();v.play()});
 }
 </script>
 </body>
