@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ready to fly | Nicole Reid, Ph.D.</title>
+<meta name="description" content="Get a satellite ready for launch in 3D. Inspect it, bolt it to the rocket, connect the cable and decide if you can sign.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="sim.css">
+</head>
+<body data-home="../work.html#ready-to-fly">
+<header>
+  <button type="button" id="back" class="plain">Back</button>
+  <h1>Ready to fly</h1>
+  <ol id="rail" aria-label="Steps"></ol>
+  <span id="clock"></span>
+  <button type="button" id="about" class="plain">About</button>
+</header>
+<main>
+  <section id="view" aria-label="3D view">
+    <canvas id="c" tabindex="0" aria-label="3D view. Drag to turn it, or use the arrow keys. Plus and minus zoom."></canvas>
+    <video id="film" src="intro.mp4" poster="intro.jpg" preload="metadata" controls playsinline hidden aria-label="Introduction, 47 seconds, with captions"></video>
+    <div id="spots"></div>
+    <p id="cap" hidden></p>
+    <div id="cam" role="group" aria-label="Move the view">
+      <button type="button" data-m="l" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button>
+      <button type="button" data-m="r" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6v2"/></svg></button>
+      <button type="button" data-m="i" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" data-m="o" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-m="h" class="wide">Reset view</button>
+    </div>
+  </section>
+  <section id="panel" aria-live="off"><p>Loading the clean room.</p></section>
+</main>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh"></div>
+<div id="log" hidden role="dialog" aria-modal="true" aria-labelledby="lh"></div>
+<p id="say" class="sr" aria-live="polite"></p>
+<script src="three.min.js"></script>
+<script src="world.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>
